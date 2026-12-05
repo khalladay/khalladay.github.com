@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commonplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Social-feed layout: nav rail | timeline | sidebar. Own palette and marks. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0f1419,#e7e9ea);--mute:light-dark(#5b6470,#8b949e);--line:light-dark(#e6e8eb,#232a33);--hover:light-dark(rgba(15,20,25,.03),rgba(255,255,255,.03));--hover2:light-dark(rgba(15,20,25,.07),rgba(255,255,255,.08));--soft:light-dark(#f2f4f6,#161b22);--acc:light-dark(#2f5bea,#7b93ff);--heart:light-dark(#e0245e,#ff5c8a);--L:light-dark(#17855a,#5fd39c);--P:light-dark(#2f5bea,#8ea2ff);--G:light-dark(#d4431f,#ff8a6e);--V:light-dark(#b0287a,#ff8fcf);--X:light-dark(#5b6470,#8b949e)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:270px minmax(0,620px) 350px;justify-content:center;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:8px 12px}
+.left{display:flex;justify-content:flex-end}
+.left .in{width:240px;display:flex;flex-direction:column;gap:2px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;padding:10px 12px;margin-bottom:4px}
+.logo{width:34px;height:34px;flex:none}
+.tab{display:flex;align-items:center;gap:18px;padding:12px 16px;border:0;background:none;border-radius:999px;cursor:pointer;font-size:19px;font-weight:500;text-align:left;width:fit-content;color:var(--ink)}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tab:hover{background:var(--hover2)}
+.tab[aria-current=page]{font-weight:800}
+.tab[aria-current=page] svg{stroke-width:2.5}
+.tab[aria-current=page][data-m=favourites] svg{fill:currentColor}
+.tab em{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:1px 8px;margin-left:-6px}
+.tab em:empty{display:none}
+.tab:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.credit{margin-top:auto;font-size:13px;color:var(--mute);padding:12px 16px 16px}
+.credit a,.box a{color:inherit}
+.col{border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh}
+.head{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.htop{display:flex;align-items:center;gap:12px;padding:12px 16px 8px}
+.htop h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;flex:1}
+.mlogo{display:none}
+.hstat{font-size:13px;color:var(--mute);text-align:right;line-height:1.3}
+.hstat b{display:block;font-weight:600;color:var(--ink)}
+#chips{display:flex;overflow-x:auto;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips .chip{flex:1 0 auto;background:none;border:0;padding:12px 16px 0;font-size:15px;font-weight:500;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:11px;min-height:50px;white-space:nowrap}
+#chips .chip::after{content:"";height:4px;width:0;border-radius:4px;background:var(--acc)}
+#chips .chip:hover{background:var(--hover2)}
+#chips .chip[aria-pressed=true]{color:var(--ink);font-weight:700}
+#chips .chip[aria-pressed=true]::after{width:52px}
+#chips .chip i{display:none}
+.sub{padding:2px 16px 12px;display:flex;flex-direction:column;gap:10px}
+#flist{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+#flist>.chip,.wr{display:inline-flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:999px;min-height:36px;background:var(--bg)}
+#flist .chip{gap:8px;border-radius:999px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;background:none;border:0}
+#flist>.chip{border:1px solid var(--line)}
+#flist>.chip[aria-pressed=true],.wr:has(.chip[aria-pressed=true]){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wr .chip{padding:0 2px 0 4px!important;color:inherit}
+.wr .av{width:26px;height:26px;font-size:10px}
+.wr small{font-weight:500;opacity:.65}
+.x{border:0;background:none;min-width:32px;min-height:34px;border-radius:999px;cursor:pointer;color:inherit;opacity:.6;font-size:17px;line-height:1}
+.x:hover{opacity:1}
+#addf,.vrow{display:flex;gap:8px;flex-wrap:wrap}
+#addname,#vq,#vsort{font-size:16px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--soft);padding:0 16px}
+#addname,#vq{flex:1 1 200px}
+#addname:focus,#vq:focus,#vsort:focus{outline:2px solid var(--acc);outline-offset:0;background:var(--bg)}
+.btn,#lib button{min-height:38px;border-radius:999px;border:1px solid var(--ink);padding:0 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
+.btn.ghost,#lib button{background:none;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover,#lib button:hover{background:var(--hover2)}
+.btn:disabled{opacity:.4;cursor:default}
+#lib{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--mute)}
+#lib b{color:var(--ink)}
+#lib button{min-height:32px;font-size:13px;padding:0 12px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px 4px;border-bottom:1px solid var(--line);transition:background .15s}
+.q:hover{background:var(--hover)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:hsl(var(--h) 52% 44%);color:#fff;font-weight:700;font-size:15px;flex:none;user-select:none}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;background:var(--soft)}
+.hd{display:flex;align-items:center;gap:8px;min-height:26px}
+.nm{flex:1;display:flex;gap:5px;align-items:baseline;overflow:hidden;white-space:nowrap}
+.nm b{font-weight:700;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:70%}
+.nm .w{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.cat{font-size:12px;font-weight:600;color:var(--c);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.cat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.fol{min-height:30px;padding:0 14px;font-weight:700;font-size:13px;border-radius:999px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);cursor:pointer;white-space:nowrap;flex:none}
+.fol[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--line)}
+.fol:hover{opacity:.88}
+.body{display:block;color:inherit;text-decoration:none;margin-top:1px;border-radius:6px}
+.txt{font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.txt.big{font-size:21px;line-height:1.35;font-weight:500;letter-spacing:-.012em}
+.ptitle{margin:0 0 6px;font-weight:700;font-size:15px}
+.poemtxt{border-left:3px solid color-mix(in srgb,var(--V) 45%,transparent);padding:2px 0 2px 12px;margin:2px 0}
+.bar{display:flex;align-items:center;gap:2px;margin:4px 0 2px -9px}
+.ib{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;font-size:13px;text-decoration:none;white-space:nowrap}
+.ib svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib:hover{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.fav:hover,.fav[aria-pressed=true]{color:var(--heart)}
+.fav:hover{background:color-mix(in srgb,var(--heart) 12%,transparent)}
+.fav[aria-pressed=true] svg{fill:currentColor}
+@media(prefers-reduced-motion:no-preference){.fav[aria-pressed=true] svg{animation:pop .3s ease}}
+@keyframes pop{50%{transform:scale(1.3)}}
+.saved{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.loop,.wait{text-align:center;font-size:14px;color:var(--mute);padding:22px 16px;border-bottom:1px solid var(--line)}
+.wait{border:0}
+.empty{padding:56px 28px;max-width:460px;margin:0 auto}
+.empty h2{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0 0 10px}
+.empty p{color:var(--mute);margin:0 0 8px;font-size:15px}
+#sentinel{height:1px}
+.right{display:flex;flex-direction:column;gap:16px;padding:12px 20px 20px 28px;overflow-y:auto}
+.box{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.box h2{font-size:19px;font-weight:800;margin:0;padding:12px 16px 6px;letter-spacing:-.01em}
+.sg{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.sg:hover{background:var(--hover)}
+.sg>div{flex:1;overflow:hidden}
+.sg b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg small{color:var(--mute);font-size:13px}
+#more-sugg,#editw2{width:100%;text-align:left;padding:14px 16px;border:0;background:none;color:var(--acc);cursor:pointer;font-size:15px}
+#more-sugg:hover,#editw2:hover{background:var(--hover)}
+.box p{padding:0 16px 14px;margin:0;color:var(--mute);font-size:13px}
+.back{border:0;background:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;margin:-4px 0 -4px -8px;flex:none}
+.back:hover{background:var(--hover2)}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.profile-mode .mlogo{display:none!important}
+.hbtn{border:0;background:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink);margin:-4px -8px -4px 0}
+.hbtn:hover{background:var(--hover2)}
+.hbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#wdlg{padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(620px,calc(100vw - 20px));max-height:min(88vh,900px);box-shadow:0 12px 48px rgba(0,0,0,.32)}
+#wdlg::backdrop{background:rgba(10,14,20,.5)}
+.din{display:flex;flex-direction:column;max-height:min(88vh,900px)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 2px 16px}
+.dh h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.dsub{margin:0;padding:0 16px 12px;color:var(--mute);font-size:14px}
+#wadd{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+#wname,#wfind,#wcat{font-size:16px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--soft);padding:0 14px}
+#wname{flex:1 1 220px}
+#wfind{margin:0 16px 10px}
+#wname:focus,#wfind:focus,#wcat:focus{outline:2px solid var(--acc);outline-offset:0;background:var(--bg)}
+#wlist{flex:1;min-height:0;overflow-y:auto;padding:0 16px 12px;border-top:1px solid var(--line)}
+#wlist h3{font-size:15px;font-weight:800;margin:14px 0 8px}
+#wlist h3 small{color:var(--mute);font-weight:600;margin-left:4px}
+.wgrid{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 2px 3px 4px;font-size:14px;font-weight:600;max-width:100%}
+.wchip .av{width:24px;height:24px;font-size:10px}
+.wchip a{color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wchip a:hover{text-decoration:underline}
+.wchip .tag{font-size:11px;color:var(--acc);font-weight:700;white-space:nowrap}
+.wchip .tag.warn{color:var(--G)}
+.wchip .x{min-width:28px;min-height:28px}
+.wchip .un{border:0;background:none;color:var(--acc);font-weight:700;cursor:pointer;padding:0 10px;min-height:28px;border-radius:999px;font-size:13px}
+.wchip .un:hover{background:var(--hover2)}
+.none{color:var(--mute);font-size:14px;margin:0}
+.dfoot{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.who-link{color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:70%}
+.who-link:hover b{text-decoration:underline}
+.nm .who-link b{max-width:none}
+.av-link{display:block;height:fit-content;border-radius:50%}
+.av-link:hover .av{filter:brightness(.92)}
+.prof{border-bottom:1px solid var(--line)}
+.banner{height:150px;background:linear-gradient(135deg,hsl(var(--h) 55% 45%),hsl(calc(var(--h) + 50) 55% 28%))}
+.pmain{padding:0 16px 16px}
+.ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:-64px}
+.pav .av{width:128px;height:128px;font-size:40px;border:4px solid var(--bg);background-clip:padding-box}
+.pacts{display:flex;gap:8px;padding-bottom:4px;flex-wrap:wrap;justify-content:flex-end}
+.pacts .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;min-height:36px}
+.pacts .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pacts .fol{min-height:36px;padding:0 18px;font-size:14px}
+.pname{font-size:23px;font-weight:800;margin:12px 0 0;letter-spacing:-.015em;line-height:1.2}
+.pdesc{color:var(--mute);margin:2px 0 12px}
+.pdesc:empty{display:none}
+.pext{margin:0 0 12px;font-size:15px;line-height:1.55;max-width:60ch}
+.pstats{display:flex;gap:18px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.pstats b{color:var(--ink);font-weight:700}
+.bottom{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--acc);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:1120px){.app{grid-template-columns:88px minmax(0,620px)}.right{display:none}.left .in{width:auto;align-items:center}.brand span,.left .tab span,.left .tab em,.credit{display:none}.left .tab{padding:12px}}
+@media(max-width:700px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .left{display:none}
+ .col{border:0}
+ .mlogo{display:block;width:30px;height:30px}
+ .htop h1{font-size:18px}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bottom .tab{flex:1;width:auto;justify-content:center;flex-direction:column;gap:3px;padding:8px 4px;font-size:11px;border-radius:0}
+ .bottom .tab svg{width:24px;height:24px}
+ .q{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:12px 12px 2px}
+ .av{width:40px;height:40px}
+ .txt.big{font-size:19px}
+ .banner{height:110px}
+ .ptop{margin-top:-46px}
+ .pav .av{width:92px;height:92px;font-size:30px}
+ .ib span{display:none}
+ #toast{bottom:84px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-logo" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="var(--acc)"/><path d="M9.5 22.5v-3.8c0-3.6 1.7-6.2 5-7.7l.9 1.6c-1.8 1-2.7 2.3-2.9 4h2.9v5.9zm9.6 0v-3.8c0-3.6 1.7-6.2 5-7.7l.9 1.6c-1.8 1-2.7 2.3-2.9 4H25v5.9z" fill="#fff"/></symbol>
+ <symbol id="i-discover" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol>
+ <symbol id="i-following" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.6 19.5c.8-3.5 3.3-5.3 6.4-5.3s5.6 1.8 6.4 5.3"/><path d="M16 4.6a3.4 3.4 0 010 6.6M18.2 14.6c1.7.8 2.8 2.4 3.3 4.9"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.6-9.4-9.3C1.3 7.9 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.7 3.4 4.4 6.7-1.8 4.7-9.4 9.3-9.4 9.3z"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0013 4H6.5A2.5 2.5 0 004 6.5V13a2.5 2.5 0 002.5 2.5h2"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></symbol>
+</svg>
+<div class="app">
+<aside class="side left"><div class="in">
+ <div class="brand"><svg class="logo"><use href="#i-logo"/></svg><span>Commonplace</span></div>
+ <nav aria-label="Feeds">
+  <button class="tab" data-m="discover" aria-label="Discover" id="tab-discover"><svg><use href="#i-discover"/></svg><span>Discover</span></button>
+  <button class="tab" data-m="following" aria-label="Following" id="tab-following"><svg><use href="#i-following"/></svg><span>Following</span><em id="fcount"></em></button>
+  <button class="tab" data-m="favourites" aria-label="Favourites" id="tab-favourites"><svg><use href="#i-heart"/></svg><span>Favourites</span><em id="vcount"></em></button>
+ </nav>
+ <p class="credit">Quotes from <a href="https://en.wikiquote.org/" target="_blank" rel="noopener">Wikiquote</a> and poems from <a href="https://poetrydb.org/" target="_blank" rel="noopener">PoetryDB</a>.</p>
+</div></aside>
+<main class="col">
+ <header class="head">
+  <div class="htop"><button id="back" class="back" type="button" aria-label="Back" title="Back" hidden><svg><use href="#i-back"/></svg></button><svg class="mlogo"><use href="#i-logo"/></svg><h1 id="vtitle">Discover</h1><span class="hstat"><b id="status">Connecting…</b><span id="count"></span></span><button id="editw" class="hbtn" type="button" aria-label="Edit Discover writers" title="Edit Discover writers"><svg><use href="#i-sliders"/></svg></button></div>
+  <div id="chips">
+   <button class="chip" data-c="" aria-pressed="true">For you</button>
+   <button class="chip" data-c="L" aria-pressed="false"><i></i>Literature</button>
+   <button class="chip" data-c="P" aria-pressed="false"><i></i>Philosophy</button>
+   <button class="chip" data-c="G" aria-pressed="false"><i></i>Politics</button>
+   <button class="chip" data-c="V" aria-pressed="false"><i></i>Poetry</button>
+  </div>
+  <div id="fbar" class="sub" hidden>
+   <div id="flist"></div>
+   <form id="addf" autocomplete="off"><input id="addname" type="text" placeholder="Follow a writer by name" aria-label="Writer's name"><button class="btn" type="submit">Follow</button></form>
+  </div>
+  <div id="vbar" class="sub" hidden>
+   <div class="vrow">
+    <input id="vq" type="search" placeholder="Search your favourites" aria-label="Search favourites" autocomplete="off">
+    <select id="vsort" aria-label="Sort favourites"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="author">By writer</option></select>
+    <button id="vcopy" class="btn ghost" type="button">Copy all</button>
+   </div>
+   <div id="lib"></div>
+   <input id="impf" type="file" accept=".json,application/json" hidden>
+  </div>
+ </header>
+ <div id="feedD"></div>
+ <div id="feedF" hidden></div>
+ <div id="feedV" hidden></div>
+ <div id="feedA" hidden></div>
+ <div id="wait" class="wait" hidden>Fetching more from the library…</div>
+ <div id="sentinel"></div>
+</main>
+<aside class="side right">
+ <section class="box"><h2>Writers to follow</h2><div id="sugg"></div><button id="more-sugg" type="button">Show more</button><button id="editw2" type="button">Edit Discover writers</button></section>
+ <section class="box"><h2>About</h2><p>Quotes come live from <a href="https://en.wikiquote.org/" target="_blank" rel="noopener">Wikiquote</a> (CC BY-SA), using only its sourced sections, and short poems from <a href="https://poetrydb.org/" target="_blank" rel="noopener">PoetryDB</a>. Portraits come from Wikipedia. Tap any post to read about where it came from. Your follows, favourites and Discover writers are saved in this browser.</p></section>
+</aside>
+</div>
+<nav class="bottom" aria-label="Feeds">
+ <button class="tab" data-m="discover" aria-label="Discover"><svg><use href="#i-discover"/></svg><span>Discover</span></button>
+ <button class="tab" data-m="following" aria-label="Following"><svg><use href="#i-following"/></svg><span>Following</span></button>
+ <button class="tab" data-m="favourites" aria-label="Favourites"><svg><use href="#i-heart"/></svg><span>Favourites</span></button>
+</nav>
+<dialog id="wdlg" aria-labelledby="wdlg-h"><div class="din">
+ <div class="dh"><h2 id="wdlg-h">Discover writers</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+ <p class="dsub">Discover draws quotes from these writers' Wikiquote pages. Add anyone Wikiquote has a page for. Removing a writer keeps their quotes and poems out of Discover; you can still follow them.</p>
+ <form id="wadd" autocomplete="off"><input id="wname" type="text" placeholder="Writer's name, as Wikipedia spells it" aria-label="Writer's name"><select id="wcat" aria-label="Section"><option value="L">Literature</option><option value="P">Philosophy</option><option value="G">Politics</option></select><button class="btn" type="submit">Add</button></form>
+ <input id="wfind" type="search" placeholder="Filter these lists" aria-label="Filter writers" autocomplete="off">
+ <div id="wlist"></div>
+ <div class="dfoot"><button id="wreset" class="btn ghost" type="button">Reset to defaults</button><button class="btn" type="button" data-close>Done</button></div>
+</div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const Q=[
+["L","It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.","Jane Austen","Pride and Prejudice","Pride_and_Prejudice"],
+["L","I declare after all there is no enjoyment like reading!","Jane Austen","Pride and Prejudice","Pride_and_Prejudice"],
+["L","The person, be it gentleman or lady, who has not pleasure in a good novel, must be intolerably stupid.","Jane Austen","Northanger Abbey","Northanger_Abbey"],
+["L","You pierce my soul. I am half agony, half hope.","Jane Austen","Persuasion","Persuasion_(novel)"],
+["L","Happy families are all alike; every unhappy family is unhappy in its own way.","Leo Tolstoy","Anna Karenina","Anna_Karenina"],
+["L","The strongest of all warriors are these two — Time and Patience.","Leo Tolstoy","War and Peace","War_and_Peace"],
+["L","It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness.","Charles Dickens","A Tale of Two Cities","A_Tale_of_Two_Cities"],
+["L","It is a far, far better thing that I do, than I have ever done; it is a far, far better rest that I go to than I have ever known.","Charles Dickens","A Tale of Two Cities","A_Tale_of_Two_Cities"],
+["L","Suffering has been stronger than all other teaching, and has taught me to understand what your heart used to be. I have been bent and broken, but — I hope — into a better shape.","Charles Dickens","Great Expectations","Great_Expectations"],
+["L","Annual income twenty pounds, annual expenditure nineteen nineteen and six, result happiness. Annual income twenty pounds, annual expenditure twenty pounds ought and six, result misery.","Charles Dickens","David Copperfield","David_Copperfield"],
+["L","So we beat on, boats against the current, borne back ceaselessly into the past.","F. Scott Fitzgerald","The Great Gatsby","The_Great_Gatsby"],
+["L","Reserving judgments is a matter of infinite hope.","F. Scott Fitzgerald","The Great Gatsby","The_Great_Gatsby"],
+["L","It is not down in any map; true places never are.","Herman Melville","Moby-Dick","Moby-Dick"],
+["L","Better sleep with a sober cannibal than a drunken Christian.","Herman Melville","Moby-Dick","Moby-Dick"],
+["L","I would prefer not to.","Herman Melville","Bartleby, the Scrivener","Bartleby,_the_Scrivener"],
+["L","It is better to fail in originality than to succeed in imitation.","Herman Melville","Hawthorne and His Mosses","Hawthorne_and_His_Mosses"],
+["L","All animals are equal, but some animals are more equal than others.","George Orwell","Animal Farm","Animal_Farm"],
+["L","Who controls the past controls the future: who controls the present controls the past.","George Orwell","Nineteen Eighty-Four","Nineteen_Eighty-Four"],
+["L","Freedom is the freedom to say that two plus two make four. If that is granted, all else follows.","George Orwell","Nineteen Eighty-Four","Nineteen_Eighty-Four"],
+["L","Don't you see that the whole aim of Newspeak is to narrow the range of thought?","George Orwell","Nineteen Eighty-Four","Nineteen_Eighty-Four"],
+["L","I am no bird; and no net ensnares me: I am a free human being with an independent will.","Charlotte Brontë","Jane Eyre","Jane_Eyre"],
+["L","Reader, I married him.","Charlotte Brontë","Jane Eyre","Jane_Eyre"],
+["L","Whatever our souls are made of, his and mine are the same.","Emily Brontë","Wuthering Heights","Wuthering_Heights"],
+["L","Beware; for I am fearless, and therefore powerful.","Mary Shelley","Frankenstein","Frankenstein"],
+["L","Nothing is so painful to the human mind as a great and sudden change.","Mary Shelley","Frankenstein","Frankenstein"],
+["L","I am malicious because I am miserable.","Mary Shelley","Frankenstein","Frankenstein"],
+["L","The world is full of obvious things which nobody by any chance ever observes.","Arthur Conan Doyle","The Hound of the Baskervilles","The_Hound_of_the_Baskervilles"],
+["L","Pain and suffering are always inevitable for a large intelligence and a deep heart.","Fyodor Dostoevsky","Crime and Punishment","Crime_and_Punishment"],
+["L","The man who lies to himself and listens to his own lie comes to a point that he cannot distinguish the truth within him, or around him, and so loses all respect for himself and for others.","Fyodor Dostoevsky","The Brothers Karamazov","The_Brothers_Karamazov"],
+["L","Man is a creature that can get accustomed to anything, and I think that is the best definition of him.","Fyodor Dostoevsky","The House of the Dead","The_House_of_the_Dead_(novel)"],
+["L","To be too conscious is an illness — a real thorough-going illness.","Fyodor Dostoevsky","Notes from Underground","Notes_from_Underground"],
+["L","I am not afraid of storms, for I am learning how to sail my ship.","Louisa May Alcott","Little Women","Little_Women"],
+["L","The only way to get rid of a temptation is to yield to it.","Oscar Wilde","The Picture of Dorian Gray","The_Picture_of_Dorian_Gray"],
+["L","There is no such thing as a moral or an immoral book. Books are well written, or badly written. That is all.","Oscar Wilde","The Picture of Dorian Gray","The_Picture_of_Dorian_Gray"],
+["L","We are all in the gutter, but some of us are looking at the stars.","Oscar Wilde","Lady Windermere's Fan","Lady_Windermere%27s_Fan"],
+["L","For the growing good of the world is partly dependent on unhistoric acts; and that things are not so ill with you and me as they might have been, is half owing to the number who lived faithfully a hidden life, and rest in unvisited tombs.","George Eliot","Middlemarch","Middlemarch"],
+["L","If we had a keen vision and feeling of all ordinary human life, it would be like hearing the grass grow and the squirrel's heart beat, and we should die of that roar which lies on the other side of silence.","George Eliot","Middlemarch","Middlemarch"],
+["L","We must cultivate our garden.","Voltaire","Candide","Candide"],
+["L","All is for the best in the best of all possible worlds.","Voltaire","Candide","Candide"],
+["L","He who reads much and walks much, sees much and knows much.","Miguel de Cervantes","Don Quixote","Don_Quixote"],
+["L","Someone must have slandered Josef K., for one morning, without having done anything truly wrong, he was arrested.","Franz Kafka","The Trial","The_Trial"],
+["L","As Gregor Samsa awoke one morning from uneasy dreams he found himself transformed in his bed into a gigantic insect.","Franz Kafka","The Metamorphosis","The_Metamorphosis"],
+["L","Mother died today. Or maybe yesterday; I can't be sure.","Albert Camus","The Stranger","The_Stranger_(Camus_novel)"],
+["L","But I don't want comfort. I want God, I want poetry, I want real danger, I want freedom, I want goodness. I want sin.","Aldous Huxley","Brave New World","Brave_New_World"],
+["L","There must be something in books, things we can't imagine, to make a woman stay in a burning house; there must be something there.","Ray Bradbury","Fahrenheit 451","Fahrenheit_451"],
+["L","A woman must have money and a room of her own if she is to write fiction.","Virginia Woolf","A Room of One's Own","A_Room_of_One%27s_Own"],
+["L","Mrs. Dalloway said she would buy the flowers herself.","Virginia Woolf","Mrs Dalloway","Mrs_Dalloway"],
+["L","History, Stephen said, is a nightmare from which I am trying to awake.","James Joyce","Ulysses","Ulysses_(novel)"],
+["L","And now that you don't have to be perfect, you can be good.","John Steinbeck","East of Eden","East_of_Eden_(novel)"],
+["L","Human speech is like a cracked kettle on which we tap crude rhythms for bears to dance to, while we long to make music that will melt the stars.","Gustave Flaubert","Madame Bovary","Madame_Bovary"],
+["L","We live, as we dream — alone.","Joseph Conrad","Heart of Darkness","Heart_of_Darkness"],
+["L","All right, then, I'll go to hell.","Mark Twain","Adventures of Huckleberry Finn","Adventures_of_Huckleberry_Finn"],
+["L","Knowledge can be communicated, but not wisdom.","Hermann Hesse","Siddhartha","Siddhartha_(novel)"],
+["L","If we want things to stay as they are, things will have to change.","Giuseppe Tomasi di Lampedusa","The Leopard","The_Leopard"],
+["L","When a true genius appears in the world, you may know him by this sign, that the dunces are all in confederacy against him.","Jonathan Swift","Thoughts on Various Subjects","Jonathan_Swift"],
+["P","The unexamined life is not worth living.","Socrates","Plato, Apology","Apology_(Plato)"],
+["P","All men by nature desire to know.","Aristotle","Metaphysics","Metaphysics_(Aristotle)"],
+["P","For as it is not one swallow or a fine day that makes a spring, so it is not one day or a short time that makes a man blessed and happy.","Aristotle","Nicomachean Ethics","Nicomachean_Ethics"],
+["P","The impediment to action advances action. What stands in the way becomes the way.","Marcus Aurelius","Meditations","Meditations"],
+["P","Waste no more time arguing about what a good man should be. Be one.","Marcus Aurelius","Meditations","Meditations"],
+["P","Men are disturbed not by things, but by the opinions about things.","Epictetus","Enchiridion","Enchiridion_of_Epictetus"],
+["P","It is not that we have a short time to live, but that we waste a lot of it.","Seneca the Younger","On the Shortness of Life","De_Brevitate_Vitae_(Seneca)"],
+["P","We suffer more often in imagination than in reality.","Seneca the Younger","Letters to Lucilius","Epistulae_Morales_ad_Lucilium"],
+["P","No man ever steps in the same river twice.","Heraclitus","Fragments","Heraclitus"],
+["P","Real knowledge is to know the extent of one's ignorance.","Confucius","Analects","Analects"],
+["P","The journey of a thousand miles begins beneath one's feet.","Laozi","Tao Te Ching","Tao_Te_Ching"],
+["P","I think, therefore I am.","René Descartes","Discourse on the Method","Discourse_on_the_Method"],
+["P","It is not enough to have a good mind; the main thing is to use it well.","René Descartes","Discourse on the Method","Discourse_on_the_Method"],
+["P","All of humanity's problems stem from man's inability to sit quietly in a room alone.","Blaise Pascal","Pensées","Pensées"],
+["P","The heart has its reasons which reason knows nothing of.","Blaise Pascal","Pensées","Pensées"],
+["P","I have made this longer than usual because I have not had time to make it shorter.","Blaise Pascal","Provincial Letters","Lettres_provinciales"],
+["P","All things excellent are as difficult as they are rare.","Baruch Spinoza","Ethics","Ethics_(Spinoza_book)"],
+["P","Reason is, and ought only to be the slave of the passions.","David Hume","A Treatise of Human Nature","A_Treatise_of_Human_Nature"],
+["P","No man's knowledge here can go beyond his experience.","John Locke","An Essay Concerning Human Understanding","An_Essay_Concerning_Human_Understanding"],
+["P","Two things fill the mind with ever new and increasing admiration and awe: the starry heavens above me and the moral law within me.","Immanuel Kant","Critique of Practical Reason","Critique_of_Practical_Reason"],
+["P","Enlightenment is man's emergence from his self-imposed immaturity. Sapere aude! Have courage to use your own understanding!","Immanuel Kant","What Is Enlightenment?","Answering_the_Question:_What_Is_Enlightenment%3F"],
+["P","Out of the crooked timber of humanity, no straight thing was ever made.","Immanuel Kant","Idea for a Universal History","Idea_for_a_Universal_History_with_a_Cosmopolitan_Purpose"],
+["P","He who has a why to live for can bear almost any how.","Friedrich Nietzsche","Twilight of the Idols","Twilight_of_the_Idols"],
+["P","What does not kill me makes me stronger.","Friedrich Nietzsche","Twilight of the Idols","Twilight_of_the_Idols"],
+["P","He who fights with monsters should look to it that he himself does not become a monster. And if you gaze long into an abyss, the abyss also gazes into you.","Friedrich Nietzsche","Beyond Good and Evil","Beyond_Good_and_Evil"],
+["P","God is dead. God remains dead. And we have killed him.","Friedrich Nietzsche","The Gay Science","The_Gay_Science"],
+["P","Life can only be understood backwards; but it must be lived forwards.","Søren Kierkegaard","Journals","Søren_Kierkegaard"],
+["P","Anxiety is the dizziness of freedom.","Søren Kierkegaard","The Concept of Anxiety","The_Concept_of_Anxiety"],
+["P","The limits of my language mean the limits of my world.","Ludwig Wittgenstein","Tractatus Logico-Philosophicus","Tractatus_Logico-Philosophicus"],
+["P","Whereof one cannot speak, thereof one must be silent.","Ludwig Wittgenstein","Tractatus Logico-Philosophicus","Tractatus_Logico-Philosophicus"],
+["P","Philosophy is a battle against the bewitchment of our intelligence by means of language.","Ludwig Wittgenstein","Philosophical Investigations","Philosophical_Investigations"],
+["P","Man is condemned to be free.","Jean-Paul Sartre","Existentialism Is a Humanism","Existentialism_Is_a_Humanism"],
+["P","Hell is other people.","Jean-Paul Sartre","No Exit","No_Exit"],
+["P","One is not born, but rather becomes, a woman.","Simone de Beauvoir","The Second Sex","The_Second_Sex"],
+["P","One must imagine Sisyphus happy.","Albert Camus","The Myth of Sisyphus","The_Myth_of_Sisyphus"],
+["P","The fundamental cause of the trouble is that in the modern world the stupid are cocksure while the intelligent are full of doubt.","Bertrand Russell","The Triumph of Stupidity","Bertrand_Russell"],
+["P","Reading maketh a full man; conference a ready man; and writing an exact man.","Francis Bacon","Of Studies","Essays_(Francis_Bacon)"],
+["P","Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.","Francis Bacon","Of Studies","Essays_(Francis_Bacon)"],
+["P","Every man bears the whole form of the human condition.","Michel de Montaigne","Essays","Essays_(Montaigne)"],
+["P","There is no desire more natural than the desire for knowledge.","Michel de Montaigne","Of Experience","Essays_(Montaigne)"],
+["P","A foolish consistency is the hobgoblin of little minds.","Ralph Waldo Emerson","Self-Reliance","Self-Reliance"],
+["P","The mass of men lead lives of quiet desperation.","Henry David Thoreau","Walden","Walden"],
+["P","I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.","Henry David Thoreau","Walden","Walden"],
+["P","Read the best books first, or you may not have a chance to read them at all.","Henry David Thoreau","A Week on the Concord and Merrimack Rivers","A_Week_on_the_Concord_and_Merrimack_Rivers"],
+["P","Talent is like a marksman who hits a target which others cannot reach; genius is like a marksman who hits a target which others cannot even see.","Arthur Schopenhauer","The World as Will and Representation","The_World_as_Will_and_Representation"],
+["P","When we read, another person thinks for us: we merely repeat his mental process.","Arthur Schopenhauer","Parerga and Paralipomena","Parerga_and_Paralipomena"],
+["P","The longer one listened to him, the more obvious it became that his inability to speak was closely connected with an inability to think, namely, to think from the standpoint of somebody else.","Hannah Arendt","Eichmann in Jerusalem","Eichmann_in_Jerusalem"],
+["P","The sad truth is that most evil is done by people who never make up their minds to be good or evil.","Hannah Arendt","The Life of the Mind","The_Life_of_the_Mind"],
+["G","The ideal subject of totalitarian rule is not the convinced Nazi or the convinced Communist, but people for whom the distinction between fact and fiction and the distinction between true and false no longer exist.","Hannah Arendt","The Origins of Totalitarianism","The_Origins_of_Totalitarianism"],
+["G","If thought corrupts language, language can also corrupt thought.","George Orwell","Politics and the English Language","Politics_and_the_English_Language"],
+["G","Political language is designed to make lies sound truthful and murder respectable, and to give an appearance of solidity to pure wind.","George Orwell","Politics and the English Language","Politics_and_the_English_Language"],
+["G","Man is by nature a political animal.","Aristotle","Politics","Politics_(Aristotle)"],
+["G","Until philosophers are kings, or the kings and princes of this world have the spirit and power of philosophy, cities will never have rest from their evils.","Plato","The Republic","Republic_(Plato)"],
+["G","The strong do what they can and the weak suffer what they must.","Thucydides","The Melian Dialogue","Melian_dialogue"],
+["G","We alone regard a man who takes no interest in public affairs, not as a harmless, but as a useless character.","Pericles","Funeral Oration, via Thucydides","Pericles%27_Funeral_Oration"],
+["G","To be ignorant of what occurred before you were born is to remain always a child.","Cicero","Orator","Cicero"],
+["G","It is much safer to be feared than loved, if one must be lacking in one of the two.","Niccolò Machiavelli","The Prince","The_Prince"],
+["G","Men are so simple and so much inclined to obey immediate needs that a deceiver will never lack victims for his deceptions.","Niccolò Machiavelli","The Prince","The_Prince"],
+["G","And the life of man, solitary, poor, nasty, brutish, and short.","Thomas Hobbes","Leviathan","Leviathan_(Hobbes_book)"],
+["G","Words are wise men's counters, they do but reckon by them: but they are the money of fools.","Thomas Hobbes","Leviathan","Leviathan_(Hobbes_book)"],
+["G","Wherever law ends, tyranny begins.","John Locke","Second Treatise of Government","Two_Treatises_of_Government"],
+["G","Man is born free, and everywhere he is in chains.","Jean-Jacques Rousseau","The Social Contract","The_Social_Contract"],
+["G","To prevent the abuse of power, it is necessary that by the very disposition of things, power should be a check to power.","Montesquieu","The Spirit of the Laws","The_Spirit_of_Law"],
+["G","It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from their regard to their own interest.","Adam Smith","The Wealth of Nations","The_Wealth_of_Nations"],
+["G","People of the same trade seldom meet together, even for merriment and diversion, but the conversation ends in a conspiracy against the public, or in some contrivance to raise prices.","Adam Smith","The Wealth of Nations","The_Wealth_of_Nations"],
+["G","How selfish soever man may be supposed, there are evidently some principles in his nature, which interest him in the fortune of others.","Adam Smith","The Theory of Moral Sentiments","The_Theory_of_Moral_Sentiments"],
+["G","Society is indeed a contract... a partnership not only between those who are living, but between those who are living, those who are dead, and those who are to be born.","Edmund Burke","Reflections on the Revolution in France","Reflections_on_the_Revolution_in_France"],
+["G","Society in every state is a blessing, but government even in its best state is but a necessary evil.","Thomas Paine","Common Sense","Common_Sense"],
+["G","These are the times that try men's souls.","Thomas Paine","The American Crisis","The_American_Crisis"],
+["G","If men were angels, no government would be necessary.","James Madison","Federalist No. 51","Federalist_No._51"],
+["G","I do not wish them to have power over men; but over themselves.","Mary Wollstonecraft","A Vindication of the Rights of Woman","A_Vindication_of_the_Rights_of_Woman"],
+["G","In democracies, each new generation is a new people.","Alexis de Tocqueville","Democracy in America","Democracy_in_America"],
+["G","If all mankind minus one, were of one opinion, and only one person were of the contrary opinion, mankind would be no more justified in silencing that one person, than he, if he had the power, would be justified in silencing mankind.","John Stuart Mill","On Liberty","On_Liberty"],
+["G","He who knows only his own side of the case, knows little of that.","John Stuart Mill","On Liberty","On_Liberty"],
+["G","It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied.","John Stuart Mill","Utilitarianism","Utilitarianism_(book)"],
+["G","The philosophers have only interpreted the world, in various ways. The point, however, is to change it.","Karl Marx","Theses on Feuerbach","Theses_on_Feuerbach"],
+["G","Men make their own history, but they do not make it as they please; they do not make it under self-selected circumstances, but under circumstances existing already, given and transmitted from the past.","Karl Marx","The Eighteenth Brumaire of Louis Bonaparte","The_Eighteenth_Brumaire_of_Louis_Bonaparte"],
+["G","All that is solid melts into air, all that is holy is profaned.","Karl Marx and Friedrich Engels","The Communist Manifesto","The_Communist_Manifesto"],
+["G","If there is no struggle, there is no progress.","Frederick Douglass","West India Emancipation speech","Frederick_Douglass"],
+["G","Under a government which imprisons any unjustly, the true place for a just man is also a prison.","Henry David Thoreau","Civil Disobedience","Civil_Disobedience_(Thoreau)"],
+["G","Power tends to corrupt, and absolute power corrupts absolutely.","Lord Acton","Letter to Bishop Creighton","John_Dalberg-Acton,_1st_Baron_Acton"],
+["G","The crisis consists precisely in the fact that the old is dying and the new cannot be born; in this interregnum a great variety of morbid symptoms appear.","Antonio Gramsci","Prison Notebooks","Prison_Notebooks"],
+["G","Politics is a strong and slow boring of hard boards.","Max Weber","Politics as a Vocation","Politics_as_a_Vocation"],
+["G","Freedom is always the freedom of the one who thinks differently.","Rosa Luxemburg","The Russian Revolution","Rosa_Luxemburg"],
+["G","Freedom for the pike is death for the minnows.","Isaiah Berlin","Two Concepts of Liberty","Two_Concepts_of_Liberty"],
+["G","Injustice anywhere is a threat to justice everywhere.","Martin Luther King Jr.","Letter from Birmingham Jail","Letter_from_Birmingham_Jail"],
+["G","Not everything that is faced can be changed, but nothing can be changed until it is faced.","James Baldwin","As Much Truth As One Can Bear","James_Baldwin"]
+];
+const POEMS=[
+["Sonnet 18: Shall I compare thee to a summer's day?","William Shakespeare","Shall I compare thee to a summer's day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer's lease hath all too short a date;\nSometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimm'd;\nAnd every fair from fair sometime declines,\nBy chance or nature's changing course untrimm'd;\nBut thy eternal summer shall not fade,\nNor lose possession of that fair thou ow'st;\nNor shall Death brag thou wander'st in his shade,\nWhen in eternal lines to time thou grow'st:\nSo long as men can breathe or eyes can see,\nSo long lives this, and this gives life to thee."],
+["Sonnet 116: Let me not to the marriage of true minds","William Shakespeare","Let me not to the marriage of true minds\nAdmit impediments. Love is not love\nWhich alters when it alteration finds,\nOr bends with the remover to remove:\nO no! it is an ever-fixed mark\nThat looks on tempests and is never shaken;\nIt is the star to every wand'ring bark,\nWhose worth's unknown, although his height be taken.\nLove's not Time's fool, though rosy lips and cheeks\nWithin his bending sickle's compass come;\nLove alters not with his brief hours and weeks,\nBut bears it out even to the edge of doom.\nIf this be error and upon me prov'd,\nI never writ, nor no man ever lov'd."],
+["Ozymandias","Percy Bysshe Shelley","I met a traveller from an antique land,\nWho said—Two vast and trunkless legs of stone\nStand in the desert. . . . Near them, on the sand,\nHalf sunk a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed;\nAnd on the pedestal, these words appear:\nMy name is Ozymandias, King of Kings;\nLook on my Works, ye Mighty, and despair!\nNothing beside remains. Round the decay\nOf that colossal Wreck, boundless and bare\nThe lone and level sands stretch far away."],
+["Hope is the thing with feathers","Emily Dickinson","Hope is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words,\nAnd never stops at all,\n\nAnd sweetest in the gale is heard;\nAnd sore must be the storm\nThat could abash the little bird\nThat kept so many warm.\n\nI've heard it in the chillest land,\nAnd on the strangest sea;\nYet, never, in extremity,\nIt asked a crumb of me."]
+];
+const SOURCES={
+L:["Jane Austen","Leo Tolstoy","Charles Dickens","F. Scott Fitzgerald","Herman Melville","George Orwell","Charlotte Brontë","Emily Brontë","Mary Shelley","Fyodor Dostoevsky","Oscar Wilde","George Eliot","Voltaire","Miguel de Cervantes","Franz Kafka","Albert Camus","Aldous Huxley","Virginia Woolf","James Joyce","John Steinbeck","Gustave Flaubert","Joseph Conrad","Mark Twain","Hermann Hesse","Jonathan Swift","Victor Hugo","Thomas Hardy","Henry James","Edith Wharton","Nathaniel Hawthorne","Ivan Turgenev","Anton Chekhov","Honoré de Balzac","Stendhal","Marcel Proust","Thomas Mann","Johann Wolfgang von Goethe","Laurence Sterne","Henry Fielding","Daniel Defoe","Samuel Johnson","Edgar Allan Poe","Nikolai Gogol","Boris Pasternak","Vladimir Nabokov","Ralph Ellison","Chinua Achebe","Jorge Luis Borges","Italo Calvino","Robert Louis Stevenson","Lewis Carroll","Jack London","Willa Cather","E. M. Forster","D. H. Lawrence","Evelyn Waugh","Graham Greene","William Faulkner","Ernest Hemingway","Zora Neale Hurston","Alexandre Dumas","Mikhail Bulgakov","Alexander Pushkin","G. K. Chesterton","Samuel Beckett","Aleksandr Solzhenitsyn"],
+P:["Socrates","Plato","Aristotle","Marcus Aurelius","Epictetus","Seneca the Younger","Heraclitus","Confucius","Laozi","Zhuangzi","René Descartes","Blaise Pascal","Baruch Spinoza","David Hume","John Locke","Immanuel Kant","Friedrich Nietzsche","Søren Kierkegaard","Ludwig Wittgenstein","Jean-Paul Sartre","Simone de Beauvoir","Bertrand Russell","Francis Bacon","Michel de Montaigne","Ralph Waldo Emerson","Henry David Thoreau","Arthur Schopenhauer","Simone Weil","Georg Wilhelm Friedrich Hegel","William James","John Dewey","Epicurus","Lucretius","Diogenes of Sinope","Gottfried Wilhelm Leibniz","George Berkeley","Iris Murdoch","Boethius","Augustine of Hippo","Thomas Aquinas","Desiderius Erasmus","Plutarch","Albert Schweitzer","Alfred North Whitehead","Karl Popper","Ludwig Feuerbach","Martin Buber","Erich Fromm"],
+G:["Hannah Arendt","Niccolò Machiavelli","Thomas Hobbes","Jean-Jacques Rousseau","Montesquieu","Adam Smith","Edmund Burke","Thomas Paine","James Madison","Alexander Hamilton","Thomas Jefferson","Mary Wollstonecraft","Alexis de Tocqueville","John Stuart Mill","Karl Marx","Friedrich Engels","Frederick Douglass","Antonio Gramsci","Max Weber","Rosa Luxemburg","Isaiah Berlin","Martin Luther King Jr.","James Baldwin","Thucydides","Cicero","John Dalberg-Acton, 1st Baron Acton","Friedrich Hayek","John Maynard Keynes","Abraham Lincoln","Edward Gibbon","W. E. B. Du Bois","Emma Goldman","Peter Kropotkin","Pierre-Joseph Proudhon","Benjamin Constant","John Rawls","Walter Lippmann","Joseph Schumpeter","Mikhail Bakunin","Mahatma Gandhi","Simón Bolívar","Frantz Fanon","Carl von Clausewitz","Sun Tzu","Polybius","Algernon Sidney"]
+};
+const NAME={L:"Literature",P:"Philosophy",G:"Politics",V:"Poetry",X:"Quotes"};
+const UA={"Api-User-Agent":"Commonplace-reader/1.0 (standalone quote page)"};
+const $=id=>document.getElementById(id);
+const feeds={discover:$("feedD"),following:$("feedF"),favourites:$("feedV"),profile:$("feedA")};
+const sent=$("sentinel"),waitEl=$("wait"),statusEl=$("status"),countEl=$("count");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const search=n=>"https://en.wikipedia.org/wiki/Special:Search?go=Go&search="+encodeURIComponent(n);
+const okWP=h=>/^https:\/\/en\.wikipedia\.org\/wiki\/[^?#\s"<>]+$/.test(h||"")?h:"";
+const keyOf=t=>t.toLowerCase().replace(/[^a-z]/g,"").slice(0,70);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function poemLink(title,author){const m=/^Sonnet\s+(\d+)\b/.exec(title);if(/Shakespeare/.test(author)&&m)return "https://en.wikipedia.org/wiki/Sonnet_"+m[1];return search(author)}
+/* ---------- your Discover writers: the built-in lists, minus writers you hid, plus writers you added ---------- */
+const lo=s=>String(s).toLowerCase();
+const cleanName=s=>typeof s==="string"?s.replace(/\s+/g," ").trim().slice(0,120):"";
+function loadSrc(v){
+ const o={added:[],removed:[]};if(!v||typeof v!=="object")return o;
+ if(Array.isArray(v.added))for(const x of v.added){const n=cleanName(x?.n);if(n&&["L","P","G"].includes(x.c)&&!o.added.some(y=>lo(y.n)===lo(n)))o.added.push({n,c:x.c})}
+ if(Array.isArray(v.removed))for(const x of v.removed){const n=cleanName(x);if(n&&!o.removed.some(r=>lo(r)===lo(n)))o.removed.push(n)}
+ return o;
+}
+let src=loadSrc(store.get("cp:src"));
+const DEFAULT_CAT=new Map();for(const c of "LPG")for(const n of SOURCES[c])DEFAULT_CAT.set(lo(n),c);
+const hiddenSet=()=>new Set(src.removed.map(lo));
+function lists(){
+ const hid=hiddenSet(),o={L:[],P:[],G:[]};
+ for(const c of "LPG")for(const n of SOURCES[c])if(!hid.has(lo(n)))o[c].push(n);
+ for(const x of src.added)if(!hid.has(lo(x.n))&&!DEFAULT_CAT.has(lo(x.n)))o[x.c].push(x.n);
+ return o;
+}
+const isHiddenItem=(it,hid)=>hid.has(lo(it.a))||(!!it.f&&hid.has(lo(it.f)));
+/* "L"/"P"/"G" when Discover draws from them, "hidden" when you removed them, "" otherwise */
+function discState(n){const k=lo(n);if(hiddenSet().has(k))return "hidden";const L=lists();for(const c of "LPG")if(L[c].some(x=>lo(x)===k))return c;return ""}
+const catOf=n=>{const s=discState(n);return s&&s!=="hidden"?s:DEFAULT_CAT.get(lo(n))||src.added.find(x=>lo(x.n)===lo(n))?.c||"X"};
+
+/* ---------- avatars: Wikipedia portrait where there is one, coloured initials otherwise ---------- */
+const avCache=store.get("cp:av2")||{};
+const avQueue=new Set();let avTimer=0,avBusy=false;
+const hue=n=>{let h=0;for(const ch of n)h=(h*31+ch.codePointAt(0))%360;return h};
+const initials=n=>{const w=n.replace(/[^\p{L}\s.-]/gu,"").split(/\s+/).filter(x=>x&&!/^(of|the|de|von|van|da|di|du|la|le|and|jr\.?)$/i.test(x));return ((w[0]||"?")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
+function avatar(n){
+ const u=avCache[n];
+ if(u===undefined&&!avQueue.has(n)){avQueue.add(n);clearTimeout(avTimer);avTimer=setTimeout(loadAvatars,250)}
+ return `<span class="av" data-av="${esc(n)}" style="--h:${hue(n)}" aria-hidden="true">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:esc(initials(n))}</span>`;
+}
+async function loadAvatars(){
+ if(avBusy)return;
+ const names=[...avQueue].slice(0,40);if(!names.length)return;
+ avBusy=true;
+ try{
+  const url="https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=120&redirects=1&titles="+encodeURIComponent(names.join("|"));
+  const r=await fetch(url,{headers:UA});if(!r.ok)throw new Error("HTTP "+r.status);
+  const q=(await r.json()).query||{};
+  const back=new Map(names.map(n=>[n,n]));
+  for(const x of q.normalized||[])back.set(x.to,back.get(x.from)||x.from);
+  for(const x of q.redirects||[])back.set(x.to,back.get(x.from)||x.from);
+  const got={};for(const p of q.pages||[]){const o=back.get(p.title);if(o)got[o]=p.thumbnail?.source||""}
+  for(const n of names){const u=got[n]||"";avCache[n]=/^https:\/\/(upload|thumb)\.wikimedia\.org\/[^"<>\s]+$/.test(u)?u:"";avQueue.delete(n)}
+  store.set("cp:av2",avCache);
+  for(const el of document.querySelectorAll(".av[data-av]")){const u=avCache[el.dataset.av];if(u&&!el.querySelector("img"))el.innerHTML=`<img src="${esc(u)}" alt="">`}
+ }catch(e){console.warn("avatars",e);names.forEach(n=>avQueue.delete(n))}
+ finally{avBusy=false}
+ if(avQueue.size)setTimeout(loadAvatars,300);
+}
+/* a broken portrait falls back to initials */
+document.addEventListener("error",e=>{const img=e.target;if(img.tagName==="IMG"&&img.parentElement?.classList.contains("av")){const n=img.parentElement.dataset.av;avCache[n]="";img.parentElement.textContent=initials(n)}},true);
+
+/* ---------- writers to follow ---------- */
+const profHref=n=>"#writer:"+encodeURIComponent(n);
+function renderSugg(){
+ const el=$("sugg");if(!el)return;
+ const pool=shuffle(Object.entries(lists()).flatMap(([c,a])=>a.map(n=>[c,n])).filter(([c,n])=>!isF(n))).slice(0,5);
+ el.innerHTML=pool.map(([c,n])=>`<div class="sg"><a class="av-link" href="${profHref(n)}" tabindex="-1" aria-hidden="true">${avatar(n)}</a><div><a class="who-link" href="${profHref(n)}"><b>${esc(n)}</b></a><small>${NAME[c]}</small></div><button class="fol" type="button" data-a="${esc(n)}" aria-pressed="false">Follow</button></div>`).join("");
+}
+let toastTimer=0;
+function toast(msg){const t=$("toast"),d=$("wdlg"),home=d.open?d:document.body;if(t.parentElement!==home)home.append(t); /* stay above the editor when it is open */
+ t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),1800)}
+const ICON=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+/* item: {k:"q"|"p", c:cat, t:text, a:author shown, w:work or poem title, u:link, src:"live"|"seed", f:followed name it was loaded for} */
+const all=[];const buf={L:[],P:[],G:[],V:[],X:[]};const known=new Map();
+function add(it,toBuf=true){const k=keyOf(it.t);if(!k)return;const had=known.get(k);if(had){if(it.f&&!had.f)had.f=it.f;return}known.set(k,it);all.push(it);if(toBuf)buf[it.c].push(it)}
+const seedItems=Q.map(([c,t,a,w,u])=>({k:"q",c,t,a,w,u:"https://en.wikipedia.org/wiki/"+u,src:"seed"}))
+ .concat(POEMS.map(([w,a,t])=>({k:"p",c:"V",t,a,w,u:poemLink(w,a),src:"seed"})));
+{const hid=hiddenSet();shuffle(seedItems).forEach(it=>add(it,!isHiddenItem(it,hid)))}
+
+/* ---------- following state ---------- */
+let follows=(store.get("cp:follows")||[]).filter(x=>typeof x==="string");
+const lc=s=>s.toLowerCase();
+const isF=n=>!!n&&follows.some(f=>lc(f)===lc(n));
+const fName=it=>it.f&&isF(it.f)?it.f:it.a;
+const matches=(it,n)=>lc(it.a)===lc(n)||(it.f&&lc(it.f)===lc(n));
+const loadedF=new Set(),nothingF=new Set();
+let fFilter="";
+function setFollow(n,on){
+ if(on&&!isF(n)){follows.push(n);S.following.ended=false;feeds.following.querySelector(".loop:last-child")?.remove()}
+ if(!on){follows=follows.filter(f=>lc(f)!==lc(n));if(lc(fFilter)===lc(n))fFilter=""}
+ saveLibrary();
+ for(const b of document.querySelectorAll(".fol"))if(lc(b.dataset.a)===lc(n)){b.setAttribute("aria-pressed",String(on));b.textContent=on?"Following":"Follow"}
+ renderF();pump();
+ if(mode==="following"){if(!on&&!follows.length)resetFeed();else fill()}
+}
+
+/* ---------- favourites ---------- */
+let favs=(store.get("cp:favs")||[]).filter(f=>f&&typeof f.t==="string"&&typeof f.a==="string");
+let favSet=new Set(favs.map(f=>keyOf(f.t)));
+const rendered=new Map(); /* key -> item for every card on screen, so a heart can be re-ticked */
+function setFavBtn(b,on){b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Remove from favourites":"Add to favourites");b.title=on?"Remove from favourites":"Add to favourites";const s=b.querySelector("span");if(s)s.textContent=on?"Saved":"Save"}
+function toggleFav(k){
+ const i=favs.findIndex(f=>keyOf(f.t)===k);let on;
+ if(i>=0){favs.splice(i,1);on=false}
+ else{const it=rendered.get(k)||known.get(k);if(!it)return;favs.push({k:it.k,c:it.c,t:it.t,a:it.a,w:it.w||"",u:it.u,at:Date.now()});on=true}
+ favSet=new Set(favs.map(f=>keyOf(f.t)));saveLibrary();
+ for(const b of document.querySelectorAll(".fav"))if(b.dataset.k===k)setFavBtn(b,on);
+ status();toast(on?"Added to favourites":"Removed from favourites");
+}
+
+/* ---------- library: browser storage, plus an optional save file on disk ---------- */
+const libData=()=>({app:"commonplace",v:1,savedAt:new Date().toISOString(),follows,favourites:favs,discover:src});
+function mergeLibrary(d){
+ if(!d||typeof d!=="object")return false;
+ const fl=Array.isArray(d.follows)?d.follows.filter(x=>typeof x==="string"&&x.trim()):[];
+ const fv=Array.isArray(d.favourites)?d.favourites.filter(f=>f&&typeof f.t==="string"&&typeof f.a==="string"):[];
+ for(const n of fl)if(!isF(n))follows.push(n.trim());
+ for(const f of fv){const k=keyOf(f.t);if(!k||favSet.has(k))continue;favSet.add(k);
+  favs.push({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||Date.now()})}
+ const ds=loadSrc(d.discover);
+ for(const x of ds.added)if(!src.added.some(y=>lo(y.n)===lo(x.n)))src.added.push(x);
+ for(const n of ds.removed)if(!src.removed.some(r=>lo(r)===lo(n)))src.removed.push(n);
+ return true;
+}
+let fileHandle=null,fileState="none",writeTimer=0;
+const canFile="showSaveFilePicker" in window;
+const idb=(op,val)=>new Promise(res=>{try{const r=indexedDB.open("commonplace",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onerror=()=>res(null);r.onsuccess=()=>{const tx=r.result.transaction("kv",op==="get"?"readonly":"readwrite"),s=tx.objectStore("kv");const q=op==="get"?s.get("file"):op==="del"?s.delete("file"):s.put(val,"file");q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}}catch(e){res(null)}});
+function saveLibrary(){
+ store.set("cp:follows",follows);store.set("cp:favs",favs);store.set("cp:src",src);
+ if(fileHandle&&fileState==="linked"){clearTimeout(writeTimer);writeTimer=setTimeout(writeFile,400)}
+}
+async function writeFile(){
+ try{const w=await fileHandle.createWritable();await w.write(JSON.stringify(libData(),null,1));await w.close();fileState="linked"}
+ catch(e){console.warn(e);fileState="needs"}
+ renderLib();
+}
+async function readFile(){const f=await fileHandle.getFile();const txt=await f.text();if(txt.trim())mergeLibrary(JSON.parse(txt))}
+async function linkFile(){
+ try{
+  fileHandle=await showSaveFilePicker({suggestedName:"commonplace-library.json",types:[{description:"Commonplace library",accept:{"application/json":[".json"]}}]});
+  try{await readFile()}catch(e){/* new or empty file */}
+  await idb("put",fileHandle);fileState="linked";await writeFile();afterLibraryChange();
+ }catch(e){if(e.name!=="AbortError")console.warn(e)}
+}
+async function reconnectFile(){
+ try{if((await fileHandle.requestPermission({mode:"readwrite"}))==="granted"){fileState="linked";await readFile();await writeFile();afterLibraryChange()}}catch(e){console.warn(e)}
+}
+async function unlinkFile(){fileHandle=null;fileState="none";await idb("del");renderLib()}
+async function restoreFile(){
+ if(!canFile)return;
+ const h=await idb("get");if(!h)return;fileHandle=h;
+ try{const p=await h.queryPermission({mode:"readwrite"});if(p==="granted"){fileState="linked";await readFile();saveLibrary();afterLibraryChange()}else fileState="needs"}
+ catch(e){fileState="needs"}
+ renderLib();
+}
+function exportLibrary(){
+ const blob=new Blob([JSON.stringify(libData(),null,1)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="commonplace-library.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function afterLibraryChange(persist=true){
+ favSet=new Set(favs.map(f=>keyOf(f.t)));if(persist)saveLibrary();
+ for(const b of document.querySelectorAll(".fav"))setFavBtn(b,favSet.has(b.dataset.k));
+ for(const b of document.querySelectorAll(".fol")){const on=isF(b.dataset.a);b.setAttribute("aria-pressed",String(on));b.textContent=on?"Following":"Follow"}
+ renderF();if(mode==="favourites")renderV();rebuildDiscover();updateWriterUI();pump();if(mode==="following")fill();renderLib();
+}
+function renderLib(){
+ const el=$("lib");if(!el)return;
+ let h="";
+ if(canFile){
+  if(fileState==="linked")h+=`<span>Saving to <b>${esc(fileHandle.name)}</b> as you go.</span> <button type="button" data-l="unlink">Stop</button>`;
+  else if(fileState==="needs")h+=`<span>Your save file <b>${esc(fileHandle.name)}</b> needs permission again.</span> <button type="button" data-l="reconnect">Reconnect</button>`;
+  else h+=`<span>Saved in this browser.</span> <button type="button" data-l="link">Keep a save file on disk</button>`;
+ }else h+=`<span>Saved in this browser. To move or back up your library, export it.</span>`;
+ h+=` <button type="button" data-l="export">Export</button> <button type="button" data-l="import">Import</button>`;
+ el.innerHTML=h;
+}
+
+/* ---------- fetching ---------- */
+const queue={},fetchedD=new Set(),emptyD=new Set(),urgentD=[];{const L=lists();for(const c of "LPG")queue[c]=shuffle(L[c].slice())}
+let offline=false,busy=false,failStreak=0,sonnetTurn=false,sonnetPool=null;
+const SKIP=/unsourced|attributed|disputed|about|external links|see also|references|bibliograph|cast|misquot|related|criticism|quotes about/i;
+const GENERIC=/^(quotes|quotations|sourced|sourced quotes|general)$/i;
+function parseWQ(html,c,author){
+ const doc=new DOMParser().parseFromString(html,"text/html");
+ const root=doc.querySelector(".mw-parser-output")||doc.body;
+ let authorLink="";
+ for(const p of root.querySelectorAll(":scope > p")){const a=p.querySelector('a.extiw[title^="w:"]');if(a&&okWP(a.getAttribute("href"))){authorLink=a.getAttribute("href");break}}
+ authorLink=authorLink||search(author);
+ const out=[];let skip=false,work="",workLink="";
+ for(const el of root.children){
+  if(el.classList.contains("mw-heading")||/^H[234]$/.test(el.tagName)){
+   const h=/^H/.test(el.tagName)?el:el.querySelector("h2,h3,h4");if(!h)continue;
+   const t=h.textContent.replace(/\[edit\]/,"").trim();const a=h.querySelector("a.extiw");
+   const clean=t.replace(/\s*\([^)]*\d[^)]*\)\s*$/,"").trim();
+   if(h.tagName==="H2"){skip=SKIP.test(t);work=GENERIC.test(clean)?"":clean;workLink=work&&a?okWP(a.getAttribute("href")):""}
+   else if(!skip&&h.tagName==="H3"){work=SKIP.test(t)?"":clean;workLink=a?okWP(a.getAttribute("href")):""}
+   continue}
+  if(skip||el.tagName!=="UL")continue;
+  for(const li of el.children){
+   if(li.tagName!=="LI")continue;
+   const cl=li.cloneNode(true);let srcWork="";
+   const sub=cl.querySelector("ul,dl");
+   if(sub){const i=sub.querySelector("i");if(i)srcWork=i.textContent.trim();sub.remove()}
+   cl.querySelectorAll("sup,.reference,style,.mw-editsection").forEach(x=>x.remove());
+   cl.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));
+   const t=cl.textContent.replace(/[ \t ]+/g," ").replace(/ *\n */g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+   if(t.length<40||t.length>420)continue;
+   /* skip passages that aren't English: enough common English words overall, and in the opening words too */
+   const EN=/\b(the|and|of|to|is|that|it|we|be|not|for|with|as|he|you|was|are|have|this|my|they)\b/gi;
+   const words=t.split(/\s+/),fw=(t.match(EN)||[]).length,fw0=(words.slice(0,15).join(" ").match(EN)||[]).length;
+   if(fw<3||fw/words.length<.1||fw0<2)continue;
+   out.push({k:"q",c,t,a:author,w:(work||srcWork||"").slice(0,90),u:workLink||authorLink,src:"live"});
+  }
+ }
+ return shuffle(out).slice(0,150);
+}
+/* all quotes on one Wikiquote page, cached for a week */
+async function getWQ(title,c){
+ const ck="cp5:wq:"+lc(title),hit=store.get(ck);
+ if(hit&&Date.now()-hit.at<7*864e5)return hit.items;
+ const url="https://en.wikiquote.org/w/api.php?action=parse&prop=text&redirects=1&formatversion=2&format=json&origin=*&page="+encodeURIComponent(title);
+ const r=await fetch(url,{headers:UA});if(!r.ok)throw new Error("HTTP "+r.status);
+ const j=await r.json();
+ const items=j.error?[]:parseWQ(j.parse.text,c,j.parse.title||title);
+ store.set(ck,{at:Date.now(),items});return items;
+}
+const poemItem=(p,max)=>{const n=+p.linecount||p.lines.length;if(n<4||n>max||p.lines.some(l=>l.length>95))return null;const t=p.lines.join("\n").replace(/\n{3,}/g,"\n\n").trim();return t?{k:"p",c:"V",t,a:p.author,w:p.title,u:poemLink(p.title,p.author),src:"live"}:null};
+async function fetchDiscoverPage(c,name){
+ let title;
+ if(name){const i=queue[c].findIndex(n=>lo(n)===lo(name));if(i<0)return;title=queue[c].splice(i,1)[0]}
+ else title=queue[c].shift();
+ if(!title)return;
+ let items;
+ try{items=await getWQ(title,c)}catch(e){queue[c].unshift(title);throw e}
+ fetchedD.add(lo(title));
+ const hid=hiddenSet();
+ items.forEach((it,i)=>add({...it,c},i<30&&!isHiddenItem(it,hid)));
+ if(!items.length){emptyD.add(lo(title));if(src.added.some(x=>lo(x.n)===lo(title)))toast(`Wikiquote has no quotes under “${title}”`);updateWriterUI()}
+}
+async function fetchPoems(){
+ sonnetTurn=!sonnetTurn;let arr;
+ if(sonnetTurn){
+  if(!sonnetPool){const r=await fetch("https://poetrydb.org/linecount/14");if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();let s=0;sonnetPool=shuffle(Array.isArray(j)?j:[]).filter(p=>!/Shakespeare/.test(p.author)||s++<25)}
+  arr=sonnetPool.splice(0,12);
+ }else{const r=await fetch("https://poetrydb.org/random/30");if(!r.ok)throw new Error("HTTP "+r.status);arr=await r.json();if(!Array.isArray(arr))arr=[]}
+ const hid=hiddenSet();for(const p of arr){const it=poemItem(p,22);if(it)add(it,!isHiddenItem(it,hid))}
+}
+/* a followed writer: their whole Wikiquote page plus any poems PoetryDB has */
+async function loadFollowed(n){
+ let reached=false;
+ try{const items=await getWQ(n,catOf(n));reached=true;items.forEach(it=>add({...it,f:n},false))}catch(e){console.warn(e)}
+ try{const r=await fetch("https://poetrydb.org/author/"+encodeURIComponent(n));reached=true;if(r.ok){const j=await r.json();if(Array.isArray(j))for(const p of j){const it=poemItem(p,40);if(it){it.f=n;add(it,false)}}}}catch(e){console.warn(e)}
+ if(!reached)throw new Error("offline");
+ loadedF.add(lc(n));
+ if(!all.some(it=>matches(it,n)))nothingF.add(lc(n));
+ renderF();
+}
+const wantCats=()=>cat?[cat]:["L","P","G","V"];
+async function pump(){
+ if(busy)return;
+ let job=null;
+ const pendingF=follows.find(n=>!loadedF.has(lc(n)));
+ if(mode==="following"&&pendingF)job=()=>loadFollowed(pendingF);
+ else if(urgentD.length){const [c,n]=urgentD.shift();job=()=>fetchDiscoverPage(c,n)} /* a writer you just added: fetch them now */
+ else if(mode==="discover"){
+  const authors=c=>new Set(buf[c].map(x=>x.a)).size;
+  const need=wantCats().filter(c=>(buf[c].length<(c==="V"?12:30)||authors(c)<(c==="V"?6:8))&&(c==="V"||queue[c].length));
+  if(need.length){const c=need.sort((x,y)=>authors(x)-authors(y))[0];job=c==="V"?fetchPoems:()=>fetchDiscoverPage(c)}
+ }
+ if(!job&&pendingF)job=()=>loadFollowed(pendingF); /* warm followed writers in the background */
+ if(!job)return;
+ busy=true;
+ try{await job();failStreak=0;offline=false}
+ catch(e){failStreak++;if(failStreak>=3)offline=true;console.warn("fetch failed",e)}
+ finally{busy=false}
+ status();if(waiting)fill();
+ setTimeout(pump,offline?20000:failStreak?4000:350);
+}
+
+/* ---------- picking ---------- */
+let mode=["following","favourites"].includes(store.get("cp:mode"))?store.get("cp:mode"):"discover";
+let cat="",waiting=false;
+const S={discover:{round:1,shown:0,recent:[]},following:{round:1,shown:0,recent:[],seen:new Set()},favourites:{round:1,shown:0},profile:{round:1,shown:0,list:null,i:0,ended:false}};
+function pickD(){
+ const st=S.discover;let cs=wantCats();
+ if(!cat){const q=cs.filter(c=>c!=="V"&&buf[c].length);const v=buf.V.length&&Math.random()<.2;cs=v||!q.length?(buf.V.length?["V"]:q):q}
+ cs=cs.filter(c=>buf[c].length);if(!cs.length)return null;
+ const b=buf[cs[Math.floor(Math.random()*cs.length)]];
+ const fresh=b.map((x,i)=>i).filter(i=>!st.recent.includes(b[i].a));
+ const from=fresh.length?fresh:b.map((x,i)=>i);
+ const it=b.splice(from[Math.floor(Math.random()*from.length)],1)[0];
+ st.recent.push(it.a);if(st.recent.length>10)st.recent.shift();return it;
+}
+const exhaustedD=()=>wantCats().every(c=>!buf[c].length&&(c==="V"?offline:(!queue[c].length||offline)));
+const fPool=()=>all.filter(it=>(fFilter?matches(it,fFilter):follows.some(n=>matches(it,n)))&&!S.following.seen.has(keyOf(it.t)));
+function pickF(){
+ const st=S.following,pool=fPool();if(!pool.length)return null;
+ const by=new Map();for(const it of pool){const n=lc(fName(it));if(!by.has(n))by.set(n,[]);by.get(n).push(it)}
+ let names=[...by.keys()].filter(n=>!st.recent.includes(n));if(!names.length)names=[...by.keys()];
+ const arr=by.get(names[Math.floor(Math.random()*names.length)]);
+ /* prefer quotes and poems shown less, mixing kinds */
+ const it=arr[Math.floor(Math.random()*arr.length)];
+ st.seen.add(keyOf(it.t));st.recent.push(lc(fName(it)));
+ const lim=Math.min(3,Math.max(0,(fFilter?1:follows.length)-1));while(st.recent.length>lim)st.recent.shift();
+ return it;
+}
+const exhaustedF=()=>(fFilter?[fFilter]:follows).every(n=>loadedF.has(lc(n))||offline);
+
+/* ---------- rendering ---------- */
+const fmtDate=t=>new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+function card(it,showSaved){
+ const fa=fName(it),on=isF(fa),k=keyOf(it.t),fv=favSet.has(k);rendered.set(k,it);
+ const lab=fv?"Remove from favourites":"Add to favourites",href=esc(it.u);
+ const poem=it.k==="p";
+ const meta=!poem&&it.w?`<span class="w">· ${esc(it.w)}</span>`:"";
+ const body=poem?`<p class="ptitle">${esc(it.w)}</p><div class="txt poemtxt">${esc(it.t)}</div>`:`<div class="txt${it.t.length<110?" big":""}">${esc(it.t)}</div>`;
+ const saved=showSaved&&it.at?`<span class="saved">Saved ${esc(fmtDate(it.at))}</span>`:"";
+ const ph=profHref(fa);
+ return `<article class="q" data-a="${esc(lc(fa))}" data-b="${esc(lc(it.a))}"><a class="av-link" href="${ph}" tabindex="-1" aria-hidden="true">${avatar(it.a)}</a><div>
+<div class="hd"><span class="nm"><a class="who-link" href="${ph}" title="See ${esc(it.a)}'s page"><b>${esc(it.a)}</b></a>${meta}</span><span class="cat" style="--c:var(--${it.c})">${NAME[it.c]}</span><button class="fol" type="button" data-a="${esc(fa)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div>
+<a class="body" href="${href}" target="_blank" rel="noopener">${body}</a>
+<div class="bar"><button class="ib fav" type="button" data-k="${k}" aria-pressed="${fv}" aria-label="${lab}" title="${lab}">${ICON("heart")}<span>${fv?"Saved":"Save"}</span></button><button class="ib cpy" type="button" data-k="${k}" aria-label="Copy text" title="Copy text">${ICON("copy")}<span>Copy</span></button><a class="ib" href="${href}" target="_blank" rel="noopener" title="Open on Wikipedia">${ICON("out")}<span>Wikipedia</span></a>${saved}</div>
+</div></article>`;
+}
+const asText=f=>f.k==="p"?`${f.w}\n\n${f.t}\n\n— ${f.a}`:`“${f.t}”\n— ${f.a}${f.w?", "+f.w:""}`;
+const emptyV=`<div class="empty"><h2>Nothing saved yet.</h2><p>Tap the heart on any quote or poem in Discover or Following and it will be kept here.</p></div>`;
+function favList(){
+ const q=lc($("vq").value.trim()),sort=$("vsort").value;
+ let list=favs.slice();
+ if(q)list=list.filter(f=>lc(f.t+" "+f.a+" "+(f.w||"")).includes(q));
+ if(sort==="old")list.sort((a,b)=>a.at-b.at);
+ else if(sort==="author")list.sort((a,b)=>a.a.localeCompare(b.a)||b.at-a.at);
+ else list.sort((a,b)=>b.at-a.at);
+ return list;
+}
+function renderV(){
+ const list=favList(),q=$("vq").value.trim();
+ feeds.favourites.innerHTML=!favs.length?emptyV:!list.length?`<div class="empty"><h2>No matches.</h2><p>None of your favourites mention “${esc(q)}”.</p></div>`:list.map(f=>card(f,true)).join("");
+ $("vcopy").disabled=!list.length;status();
+}
+async function copyText(txt){
+ try{await navigator.clipboard.writeText(txt);return true}catch(e){}
+ const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.append(ta);ta.select();
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok;
+}
+const emptyF=`<div class="empty"><h2>Your writers, all in one place.</h2><p>Tap <b>Follow</b> on any card in Discover, or type a name above, and their quotes and poems will gather here.</p><p>Following pulls each writer's full Wikiquote page and any poems PoetryDB holds for them.</p></div>`;
+function more(k=8){
+ const st=S[mode],feed=feeds[mode];let html="";
+ if(mode==="profile"){
+  if(!st.list){waitEl.hidden=false;return}
+  for(let n=0;n<k&&st.i<st.list.length;n++){html+=card(st.list[st.i++]);st.shown++}
+  if(st.i>=st.list.length&&!st.ended){st.ended=true;html+=st.list.length?`<div class="loop">That's everything from ${esc(profile)} on Commonplace.</div>`:`<div class="empty"><h2>No passages yet.</h2><p>Wikiquote and PoetryDB don't have anything under this name. Writers are matched by the name Wikipedia uses, so a fuller name may work better.</p></div>`}
+  if(html)feed.insertAdjacentHTML("beforeend",html);
+  waitEl.hidden=true;status();return;
+ }
+ if(mode==="following"&&!follows.length){if(!feed.querySelector(".empty"))feed.innerHTML=emptyF;waiting=false;waitEl.hidden=true;status();return}
+ feed.querySelector(".empty")?.remove();
+ for(let n=0;n<k;n++){
+  let it=mode==="discover"?pickD():pickF();
+  if(!it&&(mode==="discover"?exhaustedD():exhaustedF())){
+   const any=mode==="discover"?all.some(x=>!cat||x.c===cat):fPool().length||all.some(x=>fFilter?matches(x,fFilter):follows.some(f=>matches(x,f)));
+   if(!any)break;
+   /* a handful of quotes shouldn't loop forever: end the Following feed instead */
+   if(mode==="following"&&all.filter(x=>fFilter?matches(x,fFilter):follows.some(f=>matches(x,f))).length<30){
+    if(!st.ended){st.ended=true;html+=`<div class="loop">That's everything from ${fFilter?esc(fFilter):"the writers you follow"} for now. Follow a few more writers to keep this feed going.</div>`}
+    break;
+   }
+   st.round++;
+   if(mode==="discover"){const hid=hiddenSet();for(const x of shuffle(all.slice()))if((!cat||x.c===cat)&&!isHiddenItem(x,hid))buf[x.c].push(x)}else st.seen.clear();
+   html+=`<div class="loop">You've read everything loaded here. Shuffling for round ${st.round}.</div>`;
+   it=mode==="discover"?pickD():pickF();
+  }
+  if(!it){waiting=true;break}
+  waiting=false;st.shown++;html+=card(it);
+ }
+ if(html)feed.insertAdjacentHTML("beforeend",html);
+ const stuck=mode==="following"&&!waiting&&!html&&!feed.querySelector(".q");
+ waitEl.textContent=mode==="following"?"Fetching your writers…":"Fetching more from the library…";
+ if(stuck){feed.innerHTML=`<div class="empty"><h2>Nothing found yet.</h2><p>None of the writers you follow turned up on Wikiquote or PoetryDB. Try their full name as Wikipedia spells it.</p></div>`}
+ waitEl.hidden=!waiting;status();pump();
+}
+const fill=()=>{if(mode==="favourites")return;let g=0;while(sent.getBoundingClientRect().top<innerHeight+1200&&g++<20){const f=feeds[mode],before=f.childElementCount;more();if(f.childElementCount===before)break}};
+function status(){
+ const live=all.filter(i=>i.src==="live").length,st=S[mode];
+ statusEl.textContent=offline?"Offline · built-in quotes":live?"Live · "+live.toLocaleString()+" passages loaded":"Connecting…";
+ countEl.textContent=mode==="favourites"?favs.length+" saved":mode==="profile"?(st.list?st.list.length+(st.list.length===1?" passage":" passages"):"Loading…"):st.shown+" read"+(st.round>1?" · round "+st.round:"");
+ $("fcount").textContent=follows.length?" "+follows.length:"";
+ $("vcount").textContent=favs.length?" "+favs.length:"";
+}
+function renderF(){
+ const fl=$("flist");
+ fl.innerHTML=`<button class="chip" data-n="" aria-pressed="${!fFilter}">All writers</button>`+follows.map(n=>{
+  const note=nothingF.has(lc(n))?"<small>nothing found</small>":!loadedF.has(lc(n))?"<small>loading</small>":"";
+  return `<span class="wr"><button class="chip" data-n="${esc(n)}" aria-pressed="${lc(fFilter)===lc(n)}">${avatar(n)}${esc(n)}${note}</button><button class="x" data-x="${esc(n)}" aria-label="Unfollow ${esc(n)}" title="Unfollow">×</button></span>`}).join("");
+ status();
+}
+function resetFeed(){feeds[mode].innerHTML="";if(mode==="following"){S.following.seen.clear();S.following.ended=false}window.scrollTo({top:0});fill()}
+const scrollPos={discover:0,following:0,favourites:0,profile:0};
+function setMode(m){
+ if(m===mode&&m!=="favourites"&&m!=="profile"&&feeds[m].childElementCount)return;
+ if(mode!=="profile")scrollPos[mode]=scrollY;
+ if(m!=="profile"){prevMode=m;store.set("cp:mode",m)}
+ mode=m;
+ for(const t of document.querySelectorAll(".tab"))if(t.dataset.m===m)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");
+ $("vtitle").textContent=m==="profile"?profile:{discover:"Discover",following:"Following",favourites:"Favourites"}[m];
+ $("back").hidden=m!=="profile";$("editw").hidden=m!=="discover";document.body.classList.toggle("profile-mode",m==="profile");
+ for(const k in feeds)feeds[k].hidden=k!==m;
+ $("chips").hidden=m!=="discover";$("fbar").hidden=m!=="following";$("vbar").hidden=m!=="favourites";
+ waitEl.hidden=true;sent.hidden=m==="favourites";
+ renderF();
+ if(m==="favourites"){renderV();renderLib();window.scrollTo({top:0})}
+ else if(m==="profile")window.scrollTo({top:0});
+ else{if(!feeds[m].childElementCount||(m==="following"&&feeds[m].querySelector(".empty")))fill();window.scrollTo({top:scrollPos[m]})}
+ status();pump();
+}
+
+/* ---------- writer profiles ---------- */
+let profile="",prevMode="discover",openedInApp=false,profToken=0;
+async function getBio(n){
+ const ck="cp:wp3:"+lc(n),hit=store.get(ck);
+ if(hit&&Date.now()-hit.at<14*864e5)return hit.s;
+ const url="https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts|pageimages|description|info|pageprops&exintro=1&explaintext=1&exsentences=3&piprop=thumbnail&pithumbsize=400&inprop=url&ppprop=disambiguation&titles="+encodeURIComponent(n);
+ const r=await fetch(url,{headers:UA});if(!r.ok)throw new Error("HTTP "+r.status);
+ const p=((await r.json()).query?.pages||[])[0];
+ let s=null;
+ if(p&&!p.missing&&!(p.pageprops&&"disambiguation" in p.pageprops)){
+  const img=p.thumbnail?.source||"";
+  s={title:p.title,description:p.description||"",extract:(p.extract||"").replace(/\s*\(\s*[^)]*?(listen|pronunciation|IPA)[^)]*\)/gi,"").replace(/\s*\([^()]*\[[^\]]*\][^()]*\)/g,"").replace(/\(\s*[;,]\s*/g,"(").replace(/\s*\(\s*\)/g,"").trim(),url:okWP(p.fullurl||""),img:/^https:\/\/(upload|thumb)\.wikimedia\.org\/[^"<>\s]+$/.test(img)?img:""};
+ }
+ store.set(ck,{at:Date.now(),s});return s;
+}
+function profHead(n){
+ const on=isF(n),saved=favs.filter(f=>lc(f.a)===lc(n)).length;
+ return `<section class="prof">
+<div class="banner" style="--h:${hue(n)}"></div>
+<div class="pmain">
+<div class="ptop"><div class="pav">${avatar(n)}</div><div class="pacts"><button class="btn ghost" id="pdisc" type="button"></button><a class="btn ghost" id="pwiki" href="${esc(search(n))}" target="_blank" rel="noopener">${ICON("out")}Wikipedia</a><button class="fol" type="button" data-a="${esc(n)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div></div>
+<h2 class="pname">${esc(n)}</h2>
+<p class="pdesc" id="pdesc"></p>
+<p class="pext" id="pext">Looking them up on Wikipedia…</p>
+<div class="pstats"><span><b id="pcount">…</b> passages</span><span><b>${saved}</b> in your favourites</span></div>
+</div></section>`;
+}
+async function openProfile(n){
+ const tok=++profToken;
+ profile=n;Object.assign(S.profile,{shown:0,list:null,i:0,ended:false});
+ feeds.profile.innerHTML=profHead(n);updateProfBtn();
+ setMode("profile");
+ waitEl.textContent="Gathering their quotes and poems…";waitEl.hidden=false;
+ getBio(n).then(s=>{
+  if(tok!==profToken)return;
+  const d=$("pdesc"),x=$("pext"),w=$("pwiki");
+  if(!s){d.textContent="";x.textContent="Wikipedia doesn't have a single article under this name.";return}
+  d.textContent=s.description;x.textContent=s.extract||"";
+  if(s.url)w.href=s.url;
+  const av=feeds.profile.querySelector(".pav .av");if(s.img&&av)av.innerHTML=`<img src="${esc(s.img)}" alt="">`;
+ }).catch(()=>{if(tok===profToken)$("pext").textContent="Couldn't reach Wikipedia just now."});
+ if(!loadedF.has(lc(n))){try{await loadFollowed(n)}catch(e){console.warn(e)}}
+ if(tok!==profToken)return;
+ /* poems and quotes mixed, most recently added first is meaningless here, so shuffle */
+ S.profile.list=shuffle(all.filter(it=>matches(it,n)));
+ $("pcount").textContent=S.profile.list.length;
+ waitEl.hidden=true;fill();
+}
+function route(){
+ if($("wdlg").open)$("wdlg").close();
+ const m=/^#writer:(.+)$/.exec(location.hash);
+ if(m){let n="";try{n=decodeURIComponent(m[1])}catch(e){}n=n.replace(/\s+/g," ").trim().slice(0,120);if(n){openProfile(n);return}}
+ if(mode==="profile")setMode(prevMode);
+}
+addEventListener("hashchange",route);
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab[data-m]");
+ if(t){if(location.hash){history.pushState(null,"",location.pathname+location.search);openedInApp=false}setMode(t.dataset.m);if(scrollY>0&&t.closest(".bottom"))window.scrollTo({top:0});return}
+ if(e.target.closest('a[href^="#writer:"]'))openedInApp=true;
+});
+$("back").addEventListener("click",()=>{if(openedInApp){openedInApp=false;history.back()}else{history.pushState(null,"",location.pathname+location.search);setMode(prevMode)}});
+$("more-sugg").addEventListener("click",renderSugg);
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;for(const x of $("chips").querySelectorAll(".chip"))x.setAttribute("aria-pressed",String(x===b));resetFeed()});
+$("flist").addEventListener("click",e=>{
+ const x=e.target.closest(".x");if(x){setFollow(x.dataset.x,false);return}
+ const b=e.target.closest(".chip");if(b){fFilter=b.dataset.n;renderF();resetFeed()}
+});
+$("addf").addEventListener("submit",e=>{e.preventDefault();const inp=$("addname"),n=inp.value.trim().replace(/\s+/g," ");if(!n)return;inp.value="";if(!isF(n))setFollow(n,true)});
+document.addEventListener("click",async e=>{
+ const v=e.target.closest(".fav");if(v){toggleFav(v.dataset.k);return}
+ const c=e.target.closest(".cpy");if(c){const it=rendered.get(c.dataset.k);if(it)toast(await copyText(asText(it))?"Copied to clipboard":"Couldn't copy");return}
+ const b=e.target.closest(".fol");if(b){const on=b.getAttribute("aria-pressed")!=="true";setFollow(b.dataset.a,on);toast(on?"Following "+b.dataset.a:"Unfollowed "+b.dataset.a)}
+});
+$("vq").addEventListener("input",renderV);
+$("vsort").value=store.get("cp:vsort")||"new";
+$("vsort").addEventListener("change",()=>{store.set("cp:vsort",$("vsort").value);renderV()});
+$("vcopy").addEventListener("click",async()=>{
+ const list=favList();if(!list.length)return;
+ const txt=list.map(asText).join("\n\n\n");
+ const b=$("vcopy"),ok=await copyText(txt);b.textContent=ok?`Copied ${list.length}`:"Copy failed";setTimeout(()=>{b.textContent="Copy all"},2200);
+});
+$("lib").addEventListener("click",e=>{
+ const a=e.target.closest("button")?.dataset.l;
+ if(a==="link")linkFile();else if(a==="reconnect")reconnectFile();else if(a==="unlink")unlinkFile();
+ else if(a==="export")exportLibrary();else if(a==="import")$("impf").click();
+});
+$("impf").addEventListener("change",async()=>{
+ const f=$("impf").files[0];$("impf").value="";if(!f)return;
+ try{if(mergeLibrary(JSON.parse(await f.text())))afterLibraryChange()}catch(e){console.warn(e);$("lib").insertAdjacentHTML("beforeend","<span>That file isn't a Commonplace library.</span>")}
+});
+/* another tab of this page changed the library: show it, but never write back (that would clobber the other tab) */
+addEventListener("storage",e=>{
+ try{
+  if(e.key==="cp:follows"&&e.newValue)follows=JSON.parse(e.newValue).filter(x=>typeof x==="string");
+  else if(e.key==="cp:favs"&&e.newValue)favs=JSON.parse(e.newValue).filter(f=>f&&typeof f.t==="string"&&typeof f.a==="string");
+  else if(e.key==="cp:src")src=loadSrc(JSON.parse(e.newValue));
+  else return;
+ }catch(err){return}
+ afterLibraryChange(false);
+});
+/* ---------- editing the Discover writers ---------- */
+function rebuildDiscover(fresh=[]){
+ const L=lists(),hid=hiddenSet(),fr=new Set(fresh.map(lo));
+ for(const c of "LPG"){
+  const want=new Set(L[c].map(lo));
+  queue[c]=queue[c].filter(n=>want.has(lo(n))&&!fr.has(lo(n)));
+  const queued=new Set(queue[c].map(lo));
+  for(const n of L[c]){const k=lo(n);if(fetchedD.has(k)||queued.has(k))continue;if(fr.has(k)){queue[c].unshift(n);urgentD.push([c,n])}else queue[c].splice(Math.floor(Math.random()*(queue[c].length+1)),0,n)}
+ }
+ for(const c in buf)buf[c]=buf[c].filter(x=>!isHiddenItem(x,hid));
+ if(fr.size){
+  /* writers you just added or restored: anything already loaded for them goes straight into Discover */
+  const inBuf=new Set(Object.values(buf).flat().map(x=>keyOf(x.t)));
+  for(const x of all)if((fr.has(lo(x.a))||(x.f&&fr.has(lo(x.f))))&&!isHiddenItem(x,hid)&&!inBuf.has(keyOf(x.t))){if(x.k==="q")x.c=catOf(x.f||x.a);buf[x.c].push(x)}
+ }
+ for(const el of feeds.discover.querySelectorAll("article.q"))if(hid.has(el.dataset.a)||hid.has(el.dataset.b))el.remove();
+ S.discover.recent=S.discover.recent.filter(a=>!hid.has(lo(a)));
+ renderSugg();pump();if(mode==="discover")fill();
+}
+function addDiscover(n,c){
+ n=cleanName(n);if(!n)return;
+ const k=lo(n),st=discState(n);
+ if(st&&st!=="hidden"){toast(`${n} is already in ${NAME[st]}`);return}
+ src.removed=src.removed.filter(r=>lo(r)!==k);
+ const dc=DEFAULT_CAT.get(k);let msg;
+ if(dc){n=SOURCES[dc].find(x=>lo(x)===k);msg=dc!==c?`${n} is back in ${NAME[dc]}, their usual section`:`${n} is back in Discover`}
+ else{const ex=src.added.find(x=>lo(x.n)===k);if(ex)ex.c=c;else src.added.push({n,c});emptyD.delete(k);msg=`Added ${n} to ${NAME[c]}`}
+ saveLibrary();rebuildDiscover([n]);updateWriterUI();toast(msg);
+}
+function removeDiscover(n){
+ if(!src.removed.some(r=>lo(r)===lo(n)))src.removed.push(n);
+ saveLibrary();rebuildDiscover();updateWriterUI();toast(`${n} won't appear in Discover`);
+}
+function unhide(n){
+ src.removed=src.removed.filter(r=>lo(r)!==lo(n));
+ saveLibrary();rebuildDiscover([n]);updateWriterUI();toast(`${n} is back in Discover`);
+}
+function resetDiscover(){
+ const back=src.removed.slice();src={added:[],removed:[]};
+ saveLibrary();rebuildDiscover(back);updateWriterUI();toast("Discover writers reset to the defaults");
+}
+function renderWDlg(){
+ const q=lo($("wfind").value.trim()),L=lists(),added=new Set(src.added.map(x=>lo(x.n)));
+ const chip=(n,extra,btn)=>`<span class="wchip">${avatar(n)}<a href="${profHref(n)}" title="See ${esc(n)}'s page">${esc(n)}</a>${extra}${btn}</span>`;
+ let h="";
+ for(const c of "LPG"){
+  const ns=L[c].filter(n=>!q||lo(n).includes(q)).sort((a,b)=>a.localeCompare(b));
+  h+=`<section><h3>${NAME[c]}<small>${L[c].length}</small></h3>${ns.length?`<div class="wgrid">${ns.map(n=>chip(n,(emptyD.has(lo(n))?'<small class="tag warn">no quotes found</small>':"")+(added.has(lo(n))?'<small class="tag">added</small>':""),`<button class="x" type="button" data-rm="${esc(n)}" aria-label="Remove ${esc(n)} from Discover" title="Remove from Discover">×</button>`)).join("")}</div>`:`<p class="none">${q?"No matches.":"No writers here yet."}</p>`}</section>`;
+ }
+ if(src.removed.length){
+  const hn=src.removed.filter(n=>!q||lo(n).includes(q));
+  h+=`<section><h3>Hidden from Discover<small>${src.removed.length}</small></h3>${hn.length?`<div class="wgrid">${hn.map(n=>chip(n,"",`<button class="un" type="button" data-un="${esc(n)}" aria-label="Restore ${esc(n)} to Discover">Restore</button>`)).join("")}</div>`:'<p class="none">No matches.</p>'}</section>`;
+ }
+ const top=$("wlist").scrollTop;$("wlist").innerHTML=h;$("wlist").scrollTop=top;
+ $("wreset").disabled=!src.added.length&&!src.removed.length;
+}
+function openWDlg(name=""){
+ $("wname").value=name;$("wfind").value="";
+ if(name)$("wcat").value=DEFAULT_CAT.get(lo(name))||src.added.find(x=>lo(x.n)===lo(name))?.c||"L";
+ renderWDlg();$("wlist").scrollTop=0;$("wdlg").showModal();(name?$("wcat"):$("wname")).focus();
+}
+function updateProfBtn(){
+ const b=$("pdisc");if(!b||!profile)return;
+ const s=discState(profile);
+ b.dataset.s=s==="hidden"?"hidden":s?"in":"out";
+ b.textContent=s==="hidden"?"Show in Discover":s?"Remove from Discover":"Add to Discover";
+ b.title=s==="hidden"?"You hid this writer from Discover":s?`In Discover under ${NAME[s]}`:"Discover doesn't draw from this writer yet";
+}
+function updateWriterUI(){if($("wdlg").open)renderWDlg();updateProfBtn()}
+$("editw").addEventListener("click",()=>openWDlg());
+$("editw2").addEventListener("click",()=>openWDlg());
+$("wdlg").addEventListener("click",e=>{
+ if(e.target===$("wdlg")||e.target.closest("[data-close]")){$("wdlg").close();return}
+ const r=e.target.closest("[data-rm]");if(r){removeDiscover(r.dataset.rm);return}
+ const u=e.target.closest("[data-un]");if(u){unhide(u.dataset.un);return}
+});
+$("wadd").addEventListener("submit",e=>{e.preventDefault();const n=cleanName($("wname").value);if(!n){$("wname").focus();return}addDiscover(n,$("wcat").value);$("wname").value=""});
+$("wfind").addEventListener("input",renderWDlg);
+let resetArm=0;
+$("wreset").addEventListener("click",()=>{
+ const b=$("wreset");
+ if(!resetArm){b.textContent="Click again to reset";resetArm=setTimeout(()=>{resetArm=0;b.textContent="Reset to defaults"},3000);return}
+ clearTimeout(resetArm);resetArm=0;b.textContent="Reset to defaults";resetDiscover();
+});
+feeds.profile.addEventListener("click",e=>{
+ const b=e.target.closest("#pdisc");if(!b)return;
+ if(b.dataset.s==="in")removeDiscover(profile);else if(b.dataset.s==="hidden")unhide(profile);else openWDlg(profile);
+});
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))fill()},{rootMargin:"1200px 0px"});
+io.observe(sent);
+const nearEnd=()=>sent.getBoundingClientRect().top<innerHeight+600;
+addEventListener("scroll",()=>{if(nearEnd())fill()},{passive:true});
+/* safety net: if a load finished without anything noticing, keep the feed topped up */
+const watchdog=setInterval(()=>{if(!document.hidden&&nearEnd())fill()},1500);
+const start=mode;mode="discover";setMode(start);if(start==="discover"&&!feeds.discover.childElementCount)fill();
+renderLib();restoreFile();renderSugg();if(location.hash)route();
+/* ask the browser not to evict this page's storage when space runs low */
+try{navigator.storage?.persist?.()}catch(e){}
+}
+</script>
+</body>
+</html>
