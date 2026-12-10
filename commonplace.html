@@ -48,27 +48,46 @@ button,input,select{font:inherit;color:inherit}
 #chips .chip[aria-pressed=true]::after{width:52px}
 #chips .chip i{display:none}
 .sub{padding:2px 16px 12px;display:flex;flex-direction:column;gap:10px}
-#flist{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
-#flist>.chip,.wr{display:inline-flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:999px;min-height:36px;background:var(--bg)}
-#flist .chip{gap:8px;border-radius:999px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;background:none;border:0}
-#flist>.chip{border:1px solid var(--line)}
-#flist>.chip[aria-pressed=true],.wr:has(.chip[aria-pressed=true]){background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.wr .chip{padding:0 2px 0 4px!important;color:inherit}
-.wr .av{width:26px;height:26px;font-size:10px}
-.wr small{font-weight:500;opacity:.65}
+.fctl{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.fctl b{color:var(--ink)}
+.fctl .lnk{border:0;background:none;color:var(--acc);font-weight:700;cursor:pointer;font-size:14px;padding:4px 2px}
+#fmanage{min-height:34px;font-size:14px}
+#fdlg{padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:min(88vh,900px);box-shadow:0 12px 48px rgba(0,0,0,.32)}
+#fdlg::backdrop{background:rgba(10,14,20,.5)}
+#fdlg #addf2{padding:8px 16px 10px}
+#ffind{margin:0 16px 10px;font-size:16px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--soft);padding:0 14px}
+#ffind:focus{outline:2px solid var(--acc);outline-offset:0;background:var(--bg)}
+#flist2{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--line);padding:4px 0}
+.fi{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.fi:hover{background:var(--hover)}
+.fi>a{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:inherit;text-decoration:none}
+.fi>a b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi>a:hover b{text-decoration:underline}
+.fi small{color:var(--mute);font-size:13px;white-space:nowrap}
+.fi .av{width:36px;height:36px;font-size:13px}
+.fi button{flex:none;min-height:32px;font-size:13px;padding:0 12px}
+.unf .i{display:none;font-size:17px;line-height:1}
+.fi .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acw{position:relative;flex:1 1 200px;display:flex}
+.acw>input{flex:1;min-width:0}
+.ac{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:4px 0;max-height:300px;overflow-y:auto}
+.ac[hidden]{display:none}
+.ac>div{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer;font-size:15px}
+.ac>div>.av{width:28px;height:28px;font-size:11px;flex:none}
+.ac .acn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac>div>small{color:var(--mute);font-size:12px}
+.ac>div[aria-selected=true],.ac>div:hover{background:var(--hover2)}
+.ac mark{background:none;color:inherit;font-weight:800}
 .x{border:0;background:none;min-width:32px;min-height:34px;border-radius:999px;cursor:pointer;color:inherit;opacity:.6;font-size:17px;line-height:1}
 .x:hover{opacity:1}
-#addf,.vrow{display:flex;gap:8px;flex-wrap:wrap}
-#addname,#vq,#vsort{font-size:16px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--soft);padding:0 16px}
-#addname,#vq{flex:1 1 200px}
-#addname:focus,#vq:focus,#vsort:focus{outline:2px solid var(--acc);outline-offset:0;background:var(--bg)}
-.btn,#lib button{min-height:38px;border-radius:999px;border:1px solid var(--ink);padding:0 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
-.btn.ghost,#lib button{background:none;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover,#lib button:hover{background:var(--hover2)}
+#addf,#addf2,.vrow{display:flex;gap:8px;flex-wrap:wrap}
+#addname,#addname2,#vq,#vsort{font-size:16px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--soft);padding:0 16px}
+#vq{flex:1 1 200px}
+#addname:focus,#addname2:focus,#vq:focus,#vsort:focus{outline:2px solid var(--acc);outline-offset:0;background:var(--bg)}
+.btn{min-height:38px;border-radius:999px;border:1px solid var(--ink);padding:0 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--hover2)}
 .btn:disabled{opacity:.4;cursor:default}
-#lib{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--mute)}
-#lib b{color:var(--ink)}
-#lib button{min-height:32px;font-size:13px;padding:0 12px}
 .q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px 4px;border-bottom:1px solid var(--line);transition:background .15s}
 .q:hover{background:var(--hover)}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:hsl(var(--h) 52% 44%);color:#fff;font-weight:700;font-size:15px;flex:none;user-select:none}
@@ -86,6 +105,9 @@ button,input,select{font:inherit;color:inherit}
 .txt{font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
 .txt.big{font-size:21px;line-height:1.35;font-weight:500;letter-spacing:-.012em}
 .ptitle{margin:0 0 6px;font-weight:700;font-size:15px}
+.txt.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
+.more-t{border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;padding:4px 0 0;cursor:pointer;display:block}
+.more-t:hover{text-decoration:underline}
 .poemtxt{border-left:3px solid color-mix(in srgb,var(--V) 45%,transparent);padding:2px 0 2px 12px;margin:2px 0}
 .bar{display:flex;align-items:center;gap:2px;margin:4px 0 2px -9px}
 .ib{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;font-size:13px;text-decoration:none;white-space:nowrap}
@@ -111,8 +133,8 @@ button,input,select{font:inherit;color:inherit}
 .sg>div{flex:1;overflow:hidden}
 .sg b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sg small{color:var(--mute);font-size:13px}
-#more-sugg,#more-dsugg,#editw2{width:100%;text-align:left;padding:14px 16px;border:0;background:none;color:var(--acc);cursor:pointer;font-size:15px}
-#more-sugg:hover,#more-dsugg:hover,#editw2:hover{background:var(--hover)}
+#more-sugg{width:100%;text-align:left;padding:14px 16px;border:0;background:none;color:var(--acc);cursor:pointer;font-size:15px}
+#more-sugg:hover{background:var(--hover)}
 .addd{min-height:30px;padding:0 14px;font-weight:700;font-size:13px;border-radius:999px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);cursor:pointer;white-space:nowrap;flex:none}
 .addd:hover{opacity:.88}
 .box p{padding:0 16px 14px;margin:0;color:var(--mute);font-size:13px}
@@ -122,9 +144,27 @@ button,input,select{font:inherit;color:inherit}
 .profile-mode .mlogo{display:none!important}
 .hbtn{border:0;background:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink);margin:-4px -8px -4px 0}
 .hbtn:hover{background:var(--hover2)}
+.stab svg,#msync svg{overflow:visible}
+.page-mode .hstat{display:none}
+
+.sdot{display:none}
+.warn .sdot{display:block;fill:var(--G);stroke:var(--bg);stroke-width:2.5}
+#msync{display:none;margin:-4px 0 -4px -8px}
+#mcust{display:none;margin:-4px 0 -4px -10px}
+.sbody h3{font-size:17px;font-weight:800;margin:22px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.sbody h3:first-child{margin-top:4px;padding-top:0;border:0}
 .hbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#wdlg{padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(620px,calc(100vw - 20px));max-height:min(88vh,900px);box-shadow:0 12px 48px rgba(0,0,0,.32)}
-#wdlg::backdrop{background:rgba(10,14,20,.5)}
+.sbody{padding:16px 16px 32px;font-size:15px;max-width:560px}
+.sbody p{margin:0 0 12px}.sbody ol{margin:0 0 14px;padding-left:22px}.sbody li{margin-bottom:6px}
+.sbody a{color:var(--acc)}
+.sbody .note{color:var(--mute);font-size:13px}
+.sbody .bad{color:var(--G);font-weight:600}
+.sbody .sst{font-weight:700}
+#sform{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#stok{flex:1 1 220px;font-size:16px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--soft);padding:0 14px}
+#btext{width:100%;min-height:84px;font:13px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);padding:10px 12px;resize:vertical;word-break:break-all;margin:0 0 8px;box-sizing:border-box}
+#btext:focus,#stok:focus{outline:2px solid var(--acc);outline-offset:0;background:var(--bg)}
+.srow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .din{display:flex;flex-direction:column;max-height:min(88vh,900px)}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 2px 16px}
 .dh h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
@@ -136,7 +176,10 @@ button,input,select{font:inherit;color:inherit}
 #wstat.ok{color:var(--ok,#1a8a4a)}#wstat.bad{color:var(--G)}
 #wfind{margin:0 16px 10px}
 #wname:focus,#wfind:focus,#wcat:focus{outline:2px solid var(--acc);outline-offset:0;background:var(--bg)}
-#wlist{flex:1;min-height:0;overflow-y:auto;padding:0 16px 12px;border-top:1px solid var(--line)}
+#wlist{padding:0 16px 12px;border-top:1px solid var(--line)}
+.wpage{display:flex;flex-direction:column;padding-top:14px}
+.wpage>h3{font-size:17px;font-weight:800;margin:0 16px 6px}
+.wpage .dfoot{border-top:1px solid var(--line);padding-bottom:28px}
 #wlist h3{font-size:15px;font-weight:800;margin:14px 0 8px}
 #wlist h3 small{color:var(--mute);font-weight:600;margin-left:4px}
 .wgrid{display:flex;flex-wrap:wrap;gap:6px}
@@ -187,6 +230,12 @@ button,input,select{font:inherit;color:inherit}
  .left{display:none}
  .col{border:0}
  .mlogo{display:block;width:30px;height:30px}
+ #msync,#mcust{display:grid}
+ .unf .t{display:none}.unf .i{display:inline}.fi .unf{padding:0 11px}
+ .fi{gap:8px;padding:8px 12px}
+ /* the phone header is tight: keep the count, drop the "Live · N passages" line unless offline */
+ .hstat b:not(.off){display:none}
+ .profile-mode #msync,.profile-mode #mcust{display:none}
  .htop h1{font-size:18px}
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
  .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -213,6 +262,8 @@ button,input,select{font:inherit;color:inherit}
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol>
  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
  <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+ <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 005.3 7.2L4 8.6M4 4v4.6h4.6M4.5 15a8 8 0 0014.2 1.8l1.3-1.4M20 20v-4.6h-4.6"/></symbol>
+ <symbol id="i-custom" viewBox="0 0 24 24"><path d="M4 20L14.5 9.5M12.5 7.5l4 4M17 2.5v3M15.5 4h3M20.5 8v2.5M19.2 9.2h2.6M8 3.5v2M7 4.5h2"/></symbol>
  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></symbol>
 </svg>
 <div class="app">
@@ -222,12 +273,14 @@ button,input,select{font:inherit;color:inherit}
   <button class="tab" data-m="discover" aria-label="Discover" id="tab-discover"><svg><use href="#i-discover"/></svg><span>Discover</span></button>
   <button class="tab" data-m="following" aria-label="Following" id="tab-following"><svg><use href="#i-following"/></svg><span>Following</span><em id="fcount"></em></button>
   <button class="tab" data-m="favourites" aria-label="Favourites" id="tab-favourites"><svg><use href="#i-heart"/></svg><span>Favourites</span><em id="vcount"></em></button>
+  <button class="tab stab" type="button" data-m="sync" id="tab-sync" aria-label="Sync"><svg viewBox="0 0 24 24"><use href="#i-sync"/><circle class="sdot" cx="20" cy="4.5" r="3.6"/></svg><span>Sync</span></button>
+  <button class="tab" type="button" data-m="customize" id="tab-customize" aria-label="Customize"><svg><use href="#i-custom"/></svg><span>Customize</span></button>
  </nav>
  <p class="credit">Quotes from <a href="https://en.wikiquote.org/" target="_blank" rel="noopener">Wikiquote</a> and poems from <a href="https://poetrydb.org/" target="_blank" rel="noopener">PoetryDB</a>.</p>
 </div></aside>
 <main class="col">
  <header class="head">
-  <div class="htop"><button id="back" class="back" type="button" aria-label="Back" title="Back" hidden><svg><use href="#i-back"/></svg></button><svg class="mlogo"><use href="#i-logo"/></svg><h1 id="vtitle">Discover</h1><span class="hstat"><b id="status">Connecting…</b><span id="count"></span></span><button id="editw" class="hbtn" type="button" aria-label="Edit Discover writers" title="Edit Discover writers"><svg><use href="#i-sliders"/></svg></button></div>
+  <div class="htop"><button id="back" class="back" type="button" aria-label="Back" title="Back" hidden><svg><use href="#i-back"/></svg></button><button id="msync" class="hbtn" type="button" aria-label="Sync" title="Sync"><svg viewBox="0 0 24 24"><use href="#i-sync"/><circle class="sdot" cx="20" cy="4.5" r="3.6"/></svg></button><button id="mcust" class="hbtn" type="button" aria-label="Customize" title="Customize"><svg><use href="#i-custom"/></svg></button><svg class="mlogo"><use href="#i-logo"/></svg><h1 id="vtitle">Discover</h1><span class="hstat"><b id="status">Connecting…</b><span id="count"></span></span><button id="editw" class="hbtn" type="button" aria-label="Edit Discover writers" title="Edit Discover writers"><svg><use href="#i-sliders"/></svg></button></div>
   <div id="chips">
    <button class="chip" data-c="" aria-pressed="true">For you</button>
    <button class="chip" data-c="L" aria-pressed="false"><i></i>Literature</button>
@@ -236,8 +289,8 @@ button,input,select{font:inherit;color:inherit}
    <button class="chip" data-c="V" aria-pressed="false"><i></i>Poetry</button>
   </div>
   <div id="fbar" class="sub" hidden>
-   <div id="flist"></div>
-   <form id="addf" autocomplete="off"><input id="addname" type="text" placeholder="Follow a writer by name" aria-label="Writer's name"><button class="btn" type="submit">Follow</button></form>
+   <form id="addf" autocomplete="off"><span class="acw"><input id="addname" type="text" placeholder="Follow a writer by name" aria-label="Writer's name"></span><button class="btn" type="submit">Follow</button></form>
+   <div class="fctl"><span id="fshow"></span><button id="fmanage" class="btn ghost" type="button">Writers you follow</button></div>
   </div>
   <div id="vbar" class="sub" hidden>
    <div class="vrow">
@@ -245,21 +298,27 @@ button,input,select{font:inherit;color:inherit}
     <select id="vsort" aria-label="Sort favourites"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="author">By writer</option></select>
     <button id="vcopy" class="btn ghost" type="button">Copy all</button>
    </div>
-   <div id="lib"></div>
-   <input id="impf" type="file" accept=".json,application/json" hidden>
   </div>
  </header>
  <div id="feedD"></div>
  <div id="feedF" hidden></div>
  <div id="feedV" hidden></div>
  <div id="feedA" hidden></div>
+ <div id="feedC" hidden><div class="wpage">
+  <h3>Discover writers</h3>
+  <p class="dsub">Discover draws quotes from these writers' Wikiquote pages. Add anyone Wikiquote has a page for. Removing a writer keeps their quotes and poems out of Discover (you can still follow them). To bring one back, add them by name again.</p>
+  <form id="wadd" autocomplete="off"><input id="wname" type="text" placeholder="Writer's name, as Wikipedia spells it" aria-label="Writer's name"><select id="wcat" aria-label="Section"><option value="L">Literature</option><option value="P">Philosophy</option><option value="G">Politics</option></select><button class="btn" type="submit">Add</button><p id="wstat" aria-live="polite"></p></form>
+  <input id="wfind" type="search" placeholder="Filter these lists" aria-label="Filter writers" autocomplete="off">
+  <div id="wlist"></div>
+  <div class="dfoot"><button id="wreset" class="btn ghost" type="button">Reset to defaults</button></div>
+ </div></div>
+ <div id="feedS" hidden><div id="sbody" class="sbody"></div></div>
  <div id="wait" class="wait" hidden>Fetching more from the library…</div>
  <div id="sentinel"></div>
 </main>
 <aside class="side right">
  <section class="box"><h2>Writers to follow</h2><div id="sugg"></div><button id="more-sugg" type="button">Show more</button></section>
- <section class="box"><h2>Add to Discover</h2><div id="dsugg"></div><button id="more-dsugg" type="button">Show more</button><button id="editw2" type="button">Edit Discover writers</button></section>
- <section class="box"><h2>About</h2><p>Quotes come live from <a href="https://en.wikiquote.org/" target="_blank" rel="noopener">Wikiquote</a> (CC BY-SA), using only its sourced sections, and short poems from <a href="https://poetrydb.org/" target="_blank" rel="noopener">PoetryDB</a>. Portraits come from Wikipedia. Tap any post to read about where it came from. Your follows, favourites and Discover writers are saved in this browser.</p></section>
+ <section class="box"><h2>About</h2><p>Quotes come live from <a href="https://en.wikiquote.org/" target="_blank" rel="noopener">Wikiquote</a> (CC BY-SA), using only its sourced sections, and short poems from <a href="https://poetrydb.org/" target="_blank" rel="noopener">PoetryDB</a>. Portraits come from Wikipedia. Tap any post to read about where it came from. Your follows, favourites and Discover writers are saved in this browser, and Sync can keep them the same on all your devices.</p></section>
 </aside>
 </div>
 <nav class="bottom" aria-label="Feeds">
@@ -267,14 +326,14 @@ button,input,select{font:inherit;color:inherit}
  <button class="tab" data-m="following" aria-label="Following"><svg><use href="#i-following"/></svg><span>Following</span></button>
  <button class="tab" data-m="favourites" aria-label="Favourites"><svg><use href="#i-heart"/></svg><span>Favourites</span></button>
 </nav>
-<dialog id="wdlg" aria-labelledby="wdlg-h"><div class="din">
- <div class="dh"><h2 id="wdlg-h">Discover writers</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
- <p class="dsub">Discover draws quotes from these writers' Wikiquote pages. Add anyone Wikiquote has a page for. Removing a writer keeps their quotes and poems out of Discover; you can still follow them.</p>
- <form id="wadd" autocomplete="off"><input id="wname" type="text" placeholder="Writer's name, as Wikipedia spells it" aria-label="Writer's name"><select id="wcat" aria-label="Section"><option value="L">Literature</option><option value="P">Philosophy</option><option value="G">Politics</option></select><button class="btn" type="submit">Add</button><p id="wstat" aria-live="polite"></p></form>
- <input id="wfind" type="search" placeholder="Filter these lists" aria-label="Filter writers" autocomplete="off">
- <div id="wlist"></div>
- <div class="dfoot"><button id="wreset" class="btn ghost" type="button">Reset to defaults</button><button class="btn" type="button" data-close>Done</button></div>
+<dialog id="fdlg" aria-labelledby="fdlg-h"><div class="din">
+ <div class="dh"><h2 id="fdlg-h">Following</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+ <form id="addf2" autocomplete="off"><span class="acw"><input id="addname2" type="text" placeholder="Follow a writer by name" aria-label="Writer's name"></span><button class="btn" type="submit">Follow</button></form>
+ <input id="ffind" type="search" placeholder="Filter the writers you follow" aria-label="Filter writers you follow" autocomplete="off">
+ <div id="flist2"></div>
+ <div class="dfoot"><span></span><button class="btn" type="button" data-close>Done</button></div>
 </div></dialog>
+<input id="impf" type="file" accept=".json,application/json" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
@@ -436,7 +495,7 @@ G:["Hannah Arendt","Niccolò Machiavelli","Thomas Hobbes","Jean-Jacques Rousseau
 const NAME={L:"Literature",P:"Philosophy",G:"Politics",V:"Poetry",X:"Quotes"};
 const UA={"Api-User-Agent":"Commonplace-reader/1.0 (standalone quote page)"};
 const $=id=>document.getElementById(id);
-const feeds={discover:$("feedD"),following:$("feedF"),favourites:$("feedV"),profile:$("feedA")};
+const feeds={discover:$("feedD"),following:$("feedF"),favourites:$("feedV"),profile:$("feedA"),sync:$("feedS"),customize:$("feedC")};
 const sent=$("sentinel"),waitEl=$("wait"),statusEl=$("status"),countEl=$("count");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -510,7 +569,7 @@ function renderSugg(){
  el.innerHTML=pool.map(([c,n])=>`<div class="sg"><a class="av-link" href="${profHref(n)}" tabindex="-1" aria-hidden="true">${avatar(n)}</a><div><a class="who-link" href="${profHref(n)}"><b>${esc(n)}</b></a><small>${NAME[c]}</small></div><button class="fol" type="button" data-a="${esc(n)}" aria-pressed="false">Follow</button></div>`).join("");
 }
 let toastTimer=0;
-function toast(msg,act){const t=$("toast"),d=$("wdlg"),home=d.open?d:document.body;if(t.parentElement!==home)home.append(t); /* stay above the editor when it is open */
+function toast(msg,act){const t=$("toast"),home=document.querySelector("dialog[open]")||document.body;if(t.parentElement!==home)home.append(t); /* stay above the editor when it is open */
  t.textContent=msg;
  /* an optional action, such as Undo, keeps the message up long enough to use it */
  if(act){const b=document.createElement("button");b.type="button";b.textContent=act.label;b.onclick=()=>{t.classList.remove("on");act.fn()};t.append(b)}
@@ -558,7 +617,7 @@ function setFollow(n,on){
  }
  saveLibrary();
  for(const b of document.querySelectorAll(".fol"))if(lc(b.dataset.a)===lc(n)){b.setAttribute("aria-pressed",String(on));b.textContent=on?"Following":"Follow"}
- renderF();pump();renderDiscSugg();
+ renderF();pump();if(mode==="customize")renderWDlg();
  if(mode==="following"){if(!on&&!follows.length)resetFeed();else fill()}
 }
 
@@ -576,6 +635,33 @@ function toggleFav(k){
  status();toast(on?"Added to favourites":"Removed from favourites");
 }
 
+/* ---------- change times: when two devices' libraries meet, the later change to each item wins ---------- */
+let stamps=store.get("cp:stamps");if(!stamps||typeof stamps!=="object"||Array.isArray(stamps))stamps={};
+/* one entry per follow (o), favourite (f), writer added to Discover (a) and writer hidden from it (r) */
+function libItems(fl,fv,ds){
+ const m=new Map();
+ for(const n of fl)m.set("o:"+lo(n),n);
+ for(const f of fv)m.set("f:"+hkey(f.t),f);
+ for(const x of ds.added)m.set("a:"+lo(x.n),x);
+ for(const n of ds.removed)m.set("r:"+lo(n),n);
+ return m;
+}
+const curItems=()=>libItems(follows,favs,src);
+const sig=v=>typeof v==="string"?v:v.n?v.n+"|"+v.c:v.t;
+let snap=curItems();
+function stampChanges(){
+ const now=Date.now(),cur=curItems();let ch=false;
+ for(const [k,v] of cur){const o=snap.get(k);if(o===undefined||sig(o)!==sig(v)){stamps[k]=[now,1];ch=true}}
+ for(const k of snap.keys())if(!cur.has(k)){stamps[k]=[now,0];ch=true}
+ snap=cur;if(ch)saveStamps();return ch;
+}
+function saveStamps(){
+ /* keep the newest 4000 removals; older ones only matter to a device offline for a very long time */
+ const dead=Object.entries(stamps).filter(([,s])=>!s[1]).sort((a,b)=>a[1][0]-b[1][0]);
+ for(const [k] of dead.slice(0,Math.max(0,dead.length-4000)))delete stamps[k];
+ store.set("cp:stamps",stamps);
+}
+
 /* ---------- library: browser storage, plus an optional save file on disk ---------- */
 const libData=()=>({app:"commonplace",v:1,savedAt:new Date().toISOString(),follows,favourites:favs,discover:src});
 function mergeLibrary(d){
@@ -590,36 +676,9 @@ function mergeLibrary(d){
  for(const n of ds.removed)if(!src.removed.some(r=>lo(r)===lo(n)))src.removed.push(n);
  return true;
 }
-let fileHandle=null,fileState="none",writeTimer=0;
-const canFile="showSaveFilePicker" in window;
-const idb=(op,val)=>new Promise(res=>{try{const r=indexedDB.open("commonplace",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onerror=()=>res(null);r.onsuccess=()=>{const tx=r.result.transaction("kv",op==="get"?"readonly":"readwrite"),s=tx.objectStore("kv");const q=op==="get"?s.get("file"):op==="del"?s.delete("file"):s.put(val,"file");q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}}catch(e){res(null)}});
 function saveLibrary(){
  store.set("cp:follows",follows);store.set("cp:favs",favs);store.set("cp:src",src);
- if(fileHandle&&fileState==="linked"){clearTimeout(writeTimer);writeTimer=setTimeout(writeFile,400)}
-}
-async function writeFile(){
- try{const w=await fileHandle.createWritable();await w.write(JSON.stringify(libData(),null,1));await w.close();fileState="linked"}
- catch(e){console.warn(e);fileState="needs"}
- renderLib();
-}
-async function readFile(){const f=await fileHandle.getFile();const txt=await f.text();if(txt.trim())mergeLibrary(JSON.parse(txt))}
-async function linkFile(){
- try{
-  fileHandle=await showSaveFilePicker({suggestedName:"commonplace-library.json",types:[{description:"Commonplace library",accept:{"application/json":[".json"]}}]});
-  try{await readFile()}catch(e){/* new or empty file */}
-  await idb("put",fileHandle);fileState="linked";await writeFile();afterLibraryChange();
- }catch(e){if(e.name!=="AbortError")console.warn(e)}
-}
-async function reconnectFile(){
- try{if((await fileHandle.requestPermission({mode:"readwrite"}))==="granted"){fileState="linked";await readFile();await writeFile();afterLibraryChange()}}catch(e){console.warn(e)}
-}
-async function unlinkFile(){fileHandle=null;fileState="none";await idb("del");renderLib()}
-async function restoreFile(){
- if(!canFile)return;
- const h=await idb("get");if(!h)return;fileHandle=h;
- try{const p=await h.queryPermission({mode:"readwrite"});if(p==="granted"){fileState="linked";await readFile();saveLibrary();afterLibraryChange()}else fileState="needs"}
- catch(e){fileState="needs"}
- renderLib();
+ if(stampChanges())scheduleSync();
 }
 function exportLibrary(){
  const blob=new Blob([JSON.stringify(libData(),null,1)],{type:"application/json"});
@@ -631,17 +690,181 @@ function afterLibraryChange(persist=true){
  for(const b of document.querySelectorAll(".fol")){const on=isF(b.dataset.a);b.setAttribute("aria-pressed",String(on));b.textContent=on?"Following":"Follow"}
  renderF();if(mode==="favourites")renderV();rebuildDiscover();updateWriterUI();pump();if(mode==="following")fill();renderLib();
 }
-function renderLib(){
- const el=$("lib");if(!el)return;
- let h="";
- if(canFile){
-  if(fileState==="linked")h+=`<span>Saving to <b>${esc(fileHandle.name)}</b> as you go.</span> <button type="button" data-l="unlink">Stop</button>`;
-  else if(fileState==="needs")h+=`<span>Your save file <b>${esc(fileHandle.name)}</b> needs permission again.</span> <button type="button" data-l="reconnect">Reconnect</button>`;
-  else h+=`<span>Saved in this browser.</span> <button type="button" data-l="link">Keep a save file on disk</button>`;
- }else h+=`<span>Saved in this browser. To move or back up your library, export it.</span>`;
- h+=` <button type="button" data-l="export">Export</button> <button type="button" data-l="import">Import</button>`;
- el.innerHTML=h;
+/* the Sync buttons get a red dot while sync is paused */
+function renderLib(){for(const b of [$("tab-sync"),$("msync")])b.classList.toggle("warn",sync&&syncState==="auth")}
+
+/* ---------- sync through a secret GitHub gist: each person's own token and gist, no server ---------- */
+const GH="https://api.github.com",SYNCF="commonplace-sync.json",TOKEN_URL="https://github.com/settings/tokens/new?scopes=gist&description=Commonplace%20sync";
+let sync=store.get("cp:sync");if(!sync||typeof sync.token!=="string")sync=null;
+let syncState=sync?"idle":"off",syncMsg="",syncBusy=null,syncAgain=false,syncTimer=0,syncPending=false;
+function saveSync(p){sync={...sync,...p};store.set("cp:sync",sync)}
+function ago(t){const s=(Date.now()-t)/1000;return s<60?"just now":s<3600?`${Math.round(s/60)} min ago`:s<86400?`${Math.round(s/3600)} h ago`:new Date(t).toLocaleDateString()}
+function syncLine(){
+ if(syncState==="auth")return "Sync paused: "+syncMsg;
+ if(syncState==="busy"||syncState==="pending")return "Syncing…";
+ if(syncState==="retry")return syncMsg;
+ return sync?.at?`Synced ${ago(sync.at)}`:"Sync on";
 }
+function setSync(st,msg=""){syncState=st;syncMsg=msg;renderLib();if(mode==="sync")renderSDlg()}
+async function gh(path,opt={}){
+ const r=await fetch(GH+path,{...opt,cache:"no-store",headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+sync.token,...(opt.body?{"Content-Type":"application/json"}:{})}});
+ if(!r.ok){const e=new Error("GitHub "+r.status);e.status=r.status;e.rate=r.headers.get("x-ratelimit-remaining")==="0";throw e}
+ return r.json();
+}
+const payload=()=>JSON.stringify({...libData(),v:2,stamps});
+async function readGist(g){
+ const f=g.files?.[SYNCF];if(!f)return null;
+ let t=f.content;if(f.truncated)t=await(await fetch(f.raw_url,{cache:"no-store"})).text();
+ return t&&t.trim()?JSON.parse(t):null;
+}
+async function findGist(){
+ for(let p=1;p<=10;p++){const l=await gh(`/gists?per_page=100&page=${p}`);const g=l.find(x=>x.files&&x.files[SYNCF]);if(g)return g.id;if(l.length<100)break}
+ return null;
+}
+const cleanFav=f=>({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||0});
+/* merge the gist's copy into this one; returns whether this device and the gist each need updating */
+function mergeSync(d){
+ const rf=Array.isArray(d.follows)?d.follows.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim()):[];
+ const rv=(Array.isArray(d.favourites)?d.favourites:[]).filter(f=>f&&typeof f.t==="string"&&typeof f.a==="string").map(cleanFav);
+ const rd=loadSrc(d.discover),rs=d.stamps&&typeof d.stamps==="object"&&!Array.isArray(d.stamps)?d.stamps:{};
+ const L=curItems(),R=libItems(rf,rv,rd),out=new Map(),ns={};
+ const st=(s,has)=>Array.isArray(s)&&typeof s[0]==="number"?s:has?[0,1]:[-1,0];
+ for(const k of new Set([...L.keys(),...R.keys(),...Object.keys(stamps),...Object.keys(rs)])){
+  const a=st(stamps[k],L.has(k)),b=st(rs[k],R.has(k));
+  /* the later change wins; with no record either way, keep anything either side has */
+  const has=a[0]===b[0]?L.has(k)||R.has(k):a[0]>b[0]?L.has(k):R.has(k);
+  if(has)out.set(k,(b[0]>a[0]?R.get(k):L.get(k))??R.get(k)??L.get(k));
+  const t=Math.max(a[0],b[0]);if(t>0)ns[k]=[t,has?1:0];
+ }
+ const differ=(A,B)=>A.size!==B.size||[...A].some(([k,v])=>!B.has(k)||sig(B.get(k))!==sig(v));
+ const pick=p=>[...out].filter(([k])=>k.startsWith(p)).map(([,v])=>v);
+ const local=differ(L,out),remote=differ(R,out)||Object.keys(ns).some(k=>JSON.stringify(ns[k])!==JSON.stringify(rs[k]));
+ if(local){follows=pick("o:");favs=pick("f:").sort((x,y)=>x.at-y.at);src={added:pick("a:"),removed:pick("r:")}}
+ stamps=ns;saveStamps();
+ return {local,remote};
+}
+function runSync(){
+ if(!sync)return Promise.resolve();
+ if(syncBusy){syncAgain=true;return syncBusy}
+ syncBusy=doSync().finally(()=>{syncBusy=null;if(syncAgain){syncAgain=false;runSync()}});
+ return syncBusy;
+}
+async function doSync(){
+ clearTimeout(syncTimer);syncPending=false;setSync("busy");
+ try{
+  let g=null;
+  if(sync.id){try{g=await gh("/gists/"+sync.id)}catch(e){if(e.status!==404)throw e}}
+  if(!g){const id=await findGist();if(id)g=await gh("/gists/"+id)}
+  if(!g){
+   g=await gh("/gists",{method:"POST",body:JSON.stringify({description:"Commonplace sync: favourites, follows and Discover writers",public:false,files:{[SYNCF]:{content:payload()}}})});
+   saveSync({id:g.id,at:Date.now()});setSync("ok");return;
+  }
+  let remote=null;try{remote=await readGist(g)}catch(e){console.warn("sync file unreadable; rewriting it",e)}
+  const r=mergeSync(remote||{});
+  if(r.local){snap=curItems();afterLibraryChange()}
+  if(r.remote||!remote)await gh("/gists/"+g.id,{method:"PATCH",body:JSON.stringify({files:{[SYNCF]:{content:payload()}}})});
+  saveSync({id:g.id,at:Date.now()});setSync("ok");
+ }catch(e){
+  console.warn(e);
+  if(e.status===401)setSync("auth","your GitHub token has expired or been revoked.");
+  else if((e.status===403||e.status===404)&&!e.rate)setSync("auth","this token isn't allowed to use gists.");
+  else{setSync("retry",navigator.onLine===false?"Offline: will sync when you're back":"Couldn't reach GitHub: will retry");syncTimer=setTimeout(runSync,60000)}
+ }
+}
+function scheduleSync(){
+ if(!sync||syncState==="auth")return;
+ syncPending=true;clearTimeout(syncTimer);syncTimer=setTimeout(runSync,2500);
+ if(syncState!=="busy")setSync("pending");
+}
+async function connectSync(tok){
+ tok=tok.trim();if(!tok)return;
+ const was=sync;sync={...(sync||{}),token:tok};
+ await runSync();
+ if(syncState==="auth"){
+  /* a token that doesn't work never replaces one that might */
+  const msg=syncMsg;sync=was;
+  if(sync){store.set("cp:sync",sync);runSync()}else{localStorage.removeItem("cp:sync");setSync("off")}
+  renderSDlg("That token didn't work: "+msg);return;
+ }
+ store.set("cp:sync",sync);renderSDlg();toast("Sync is on");
+}
+function stopSync(){clearTimeout(syncTimer);sync=null;localStorage.removeItem("cp:sync");setSync("off");toast("Sync turned off on this device")}
+function renderSDlg(err=""){
+ const on=sync&&syncState!=="auth";
+ const steps=`<ol>
+  <li>Sign in to GitHub. A free account is fine.</li>
+  <li><a href="${TOKEN_URL}" target="_blank" rel="noopener">Create a token</a>. That link ticks only the <b>gist</b> box, which is all this needs. Under <b>Expiration</b>, choose a long time so you rarely have to redo this.</li>
+  <li>Press <b>Generate token</b>, copy it, and paste it below.</li>
+  <li>On your other devices, open Commonplace, press <b>Sync</b> (in the menu, or the arrows icon at the top left on a phone) and paste the same token. They find your gist by themselves.</li>
+ </ol>`;
+ const form=`<form id="sform" autocomplete="off"><input id="stok" type="password" placeholder="Paste your GitHub token" aria-label="GitHub token" spellcheck="false"><button class="btn" type="submit">${on?"Use this token":sync?"Resume sync":"Turn on sync"}</button></form>${err?`<p class="bad">${esc(err)}</p>`:""}`;
+ const note=`<p class="note">The token stays in this browser and is only ever sent to GitHub. A secret gist is unlisted rather than private: anyone with its link could read your favourites, but only your token can change them.</p>`;
+ let h;
+ if(on)h=`<h3>Sync across devices</h3><p class="sst">${esc(syncLine())}</p>
+  <p>Your favourites, follows and Discover writers are kept in ${sync.id?`<a href="https://gist.github.com/${encodeURIComponent(sync.id)}" target="_blank" rel="noopener">a secret gist</a>`:"a secret gist"} in your GitHub account. Changes on any device show up on the others the next time they open or return to this page.</p>
+  <div class="srow"><button class="btn" type="button" data-s="now">Sync now</button><button class="btn ghost" type="button" data-s="off">Turn off on this device</button></div>
+  <p class="note">Turning it off only forgets the token here. Your gist and this browser's copy both stay.</p>
+  <details><summary>Use a different token</summary>${form}</details>${note}`;
+ else if(sync)h=`<h3>Sync across devices</h3><p class="bad">Sync is paused: ${esc(syncMsg)}</p><p>Nothing is lost. Your gist is still in your GitHub account, and changes made here are kept and will be merged in. Make a new token and paste it below.</p>${steps}${form}<div class="srow"><button class="btn ghost" type="button" data-s="off">Turn off on this device</button></div>${note}`;
+ else h=`<h3>Sync across devices</h3><p>Keep your favourites, follows and Discover writers the same on all your devices. They're saved to a secret gist, a small file in your own GitHub account. There's no Commonplace server, and nobody else's library mixes with yours.</p>${steps}${form}${note}`;
+ h+=`<h3>Back up</h3><p>Save your library to a file, or load one back in. Loading a backup merges it with what's here; nothing is removed.</p>
+  <div class="srow"><button class="btn ghost" type="button" data-s="export">Export</button><button class="btn ghost" type="button" data-s="import">Import</button></div>
+  <p>Or keep it as a line of text you can paste anywhere: a note, an email, a password manager.</p>
+  <textarea id="btext" placeholder="Paste backup text here to load it" aria-label="Backup text" spellcheck="false" autocomplete="off"></textarea>
+  <div class="srow"><button class="btn ghost" type="button" data-s="copytext">Copy backup text</button><button class="btn ghost" type="button" data-s="loadtext">Load from text</button></div>`;
+ /* keep anything half-typed when the page redraws, e.g. after a background sync */
+ const keep={stok:$("stok")?.value,btext:$("btext")?.value};
+ $("sbody").innerHTML=h;
+ for(const id in keep)if(keep[id]&&$(id))$(id).value=keep[id];
+}
+/* backup text: the library as JSON, compressed where the browser can, then base64. "CP1:" marks compressed, "CP0:" plain */
+async function toB64(bytes){let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(s)}
+const fromB64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function backupText(){
+ const raw=new TextEncoder().encode(JSON.stringify(libData()));
+ if("CompressionStream" in window){
+  try{const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());return "CP1:"+await toB64(z)}catch(e){}
+ }
+ return "CP0:"+await toB64(raw);
+}
+async function readBackupText(t){
+ t=t.replace(/\s+/g,"");
+ const m=/^CP([01]):(.*)$/.exec(t),body=m?m[2]:t;
+ let bytes=fromB64(body);
+ if(m&&m[1]==="1")bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function copyBackupText(){
+ const t=await backupText(),ok=await copyText(t);
+ $("btext").value=t;
+ if(ok)toast(`Backup text copied (${t.length.toLocaleString()} characters)`);
+ else{$("btext").select();toast("Couldn't copy automatically: it's selected below, copy it from there")}
+}
+async function loadBackupText(){
+ const el=$("btext"),t=el.value.trim();
+ if(!t){el.focus();toast("Paste your backup text first");return}
+ try{if(mergeLibrary(await readBackupText(t))){afterLibraryChange();el.value="";toast("Backup loaded and merged");return}}catch(e){console.warn(e)}
+ toast("That text isn't a Commonplace backup");
+}
+function openSDlg(){if(location.hash){history.pushState(null,"",location.pathname+location.search);openedInApp=false}setMode("sync")}
+$("sbody").addEventListener("click",e=>{
+ const b=e.target.closest("[data-s]");if(!b)return;
+ const a=b.dataset.s;
+ if(a==="now")runSync();else if(a==="off")stopSync();else if(a==="export")exportLibrary();else if(a==="import")$("impf").click();
+ else if(a==="copytext")copyBackupText();else if(a==="loadtext")loadBackupText();
+});
+$("sbody").addEventListener("submit",async e=>{
+ e.preventDefault();const t=$("stok"),btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Checking…";
+ await connectSync(t.value);
+});
+/* pick up other devices' changes when you come back to the page, and send yours before you leave */
+document.addEventListener("visibilitychange",()=>{
+ if(!sync||syncState==="auth")return;
+ if(document.hidden){if(syncPending)runSync()}
+ else if(Date.now()-(sync.at||0)>20000)runSync();
+});
+addEventListener("online",()=>{if(sync&&syncState==="retry")runSync()});
+setInterval(()=>{if(sync&&syncState!=="auth"&&!document.hidden)runSync()},5*60000);
 
 /* ---------- fetching ---------- */
 const queue={},fetchedD=new Set(),emptyD=new Set(),urgentD=[];{const L=lists();for(const c of "LPG")queue[c]=shuffle(L[c].slice())}
@@ -752,7 +975,7 @@ async function pump(){
 /* ---------- picking ---------- */
 let mode=["following","favourites"].includes(store.get("cp:mode"))?store.get("cp:mode"):"discover";
 let cat="",waiting=false;
-const S={discover:{round:1,shown:0,recent:[]},following:{round:1,shown:0,recent:[],seen:new Set()},favourites:{round:1,shown:0},profile:{round:1,shown:0,list:null,i:0,ended:false}};
+const S={discover:{round:1,shown:0,recent:[]},following:{round:1,shown:0,recent:[],seen:new Set()},favourites:{round:1,shown:0},profile:{round:1,shown:0,list:null,i:0,ended:false},sync:{},customize:{}};
 function pickD(){
  const st=S.discover;
  let cs=wantCats().filter(c=>buf[c].length);if(!cs.length)return null;
@@ -789,15 +1012,31 @@ function card(it,showSaved){
  const lab=fv?"Remove from favourites":"Add to favourites",href=esc(it.u);
  const poem=it.k==="p";
  const meta=!poem&&it.w?`<span class="w">· ${esc(it.w)}</span>`:"";
- const body=poem?`<p class="ptitle">${esc(it.w)}</p><div class="txt poemtxt">${esc(it.t)}</div>`:`<div class="txt${it.t.length<110?" big":""}">${esc(it.t)}</div>`;
+ const body=poem?`<p class="ptitle">${esc(it.w)}</p><div class="txt poemtxt clamp">${esc(it.t)}</div>`:`<div class="txt${it.t.length<110?" big":""}${it.t.length>150||it.t.includes("\n")?" clamp":""}">${esc(it.t)}</div>`;
  const saved=showSaved&&it.at?`<span class="saved">Saved ${esc(fmtDate(it.at))}</span>`:"";
  const ph=profHref(fa);
  return `<article class="q" data-a="${esc(lc(fa))}" data-b="${esc(lc(canon(it.a)))}"><a class="av-link" href="${ph}" tabindex="-1" aria-hidden="true">${avatar(it.a)}</a><div>
 <div class="hd"><span class="nm"><a class="who-link" href="${ph}" title="See ${esc(it.a)}'s page"><b>${esc(it.a)}</b></a>${meta}</span><span class="cat" style="--c:var(--${it.c})">${NAME[it.c]}</span><button class="fol" type="button" data-a="${esc(fa)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div>
-<a class="body" href="${href}" target="_blank" rel="noopener">${body}</a>
+<a class="body" href="${href}" target="_blank" rel="noopener">${body}</a><button class="more-t" type="button" aria-expanded="false" hidden>Show more</button>
 <div class="bar"><button class="ib fav" type="button" data-k="${k}" aria-pressed="${fv}" aria-label="${lab}" title="${lab}">${ICON("heart")}<span>${fv?"Saved":"Save"}</span></button><button class="ib cpy" type="button" data-k="${k}" aria-label="Copy text" title="Copy text">${ICON("copy")}<span>Copy</span></button><a class="ib" href="${href}" target="_blank" rel="noopener" title="Open on Wikipedia">${ICON("out")}<span>Wikipedia</span></a>${mode==="discover"?`<button class="ib blk" type="button" data-a="${esc(canon(it.a))}" aria-label="Block ${esc(it.a)} from Discover" title="Block ${esc(it.a)} from Discover">${ICON("block")}<span>Block</span></button>`:""}${saved}</div>
 </div></article>`;
 }
+/* long passages show 6 lines; offer "Show more" only where text was actually cut */
+function clampNew(root){
+ if(!root||root.hidden)return;
+ for(const t of root.querySelectorAll(".txt.clamp:not([data-ck])")){
+  if(!t.offsetParent)continue; /* not laid out yet: check when its feed is shown */
+  t.dataset.ck="1";
+  if(t.scrollHeight>t.clientHeight+2)t.closest("article").querySelector(".more-t").hidden=false;
+  else t.classList.remove("clamp");
+ }
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".more-t");if(!b)return;
+ const art=b.closest("article"),t=art.querySelector(".txt"),open=b.getAttribute("aria-expanded")!=="true";
+ t.classList.toggle("clamp",!open);b.setAttribute("aria-expanded",String(open));b.textContent=open?"Show less":"Show more";
+ if(!open&&art.getBoundingClientRect().top<0)art.scrollIntoView({block:"start"});
+});
 const asText=f=>f.k==="p"?`${f.w}\n\n${f.t}\n\n— ${f.a}`:`“${f.t}”\n— ${f.a}${f.w?", "+f.w:""}`;
 const emptyV=`<div class="empty"><h2>Nothing saved yet.</h2><p>Tap the heart on any quote or poem in Discover or Following and it will be kept here.</p></div>`;
 function favList(){
@@ -811,7 +1050,7 @@ function favList(){
 }
 function renderV(){
  const list=favList(),q=$("vq").value.trim();
- feeds.favourites.innerHTML=!favs.length?emptyV:!list.length?`<div class="empty"><h2>No matches.</h2><p>None of your favourites mention “${esc(q)}”.</p></div>`:list.map(f=>card(f,true)).join("");
+ feeds.favourites.innerHTML=!favs.length?emptyV:!list.length?`<div class="empty"><h2>No matches.</h2><p>None of your favourites mention “${esc(q)}”.</p></div>`:list.map(f=>card(f,true)).join("");clampNew(feeds.favourites);
  $("vcopy").disabled=!list.length;status();
 }
 async function copyText(txt){
@@ -826,7 +1065,7 @@ function more(k=8){
   if(!st.list){waitEl.hidden=false;return}
   for(let n=0;n<k&&st.i<st.list.length;n++){html+=card(st.list[st.i++]);st.shown++}
   if(st.i>=st.list.length&&!st.ended){st.ended=true;html+=st.list.length?`<div class="loop">That's everything from ${esc(profile)} on Commonplace.</div>`:`<div class="empty"><h2>No passages yet.</h2><p>Wikiquote and PoetryDB don't have anything under this name. Writers are matched by the name Wikipedia uses, so a fuller name may work better.</p></div>`}
-  if(html)feed.insertAdjacentHTML("beforeend",html);
+  if(html){feed.insertAdjacentHTML("beforeend",html);clampNew(feed)}
   waitEl.hidden=true;status();return;
  }
  if(mode==="following"&&!follows.length){if(!feed.querySelector(".empty"))feed.innerHTML=emptyF;waiting=false;waitEl.hidden=true;status();return}
@@ -849,46 +1088,58 @@ function more(k=8){
   if(!it){waiting=true;break}
   waiting=false;st.shown++;if(mode==="discover")markSeen(it);html+=card(it);
  }
- if(html)feed.insertAdjacentHTML("beforeend",html);
+ if(html){feed.insertAdjacentHTML("beforeend",html);clampNew(feed)}
  const stuck=mode==="following"&&!waiting&&!html&&!feed.querySelector(".q");
  waitEl.textContent=mode==="following"?"Fetching your writers…":"Fetching more from the library…";
  if(stuck){feed.innerHTML=`<div class="empty"><h2>Nothing found yet.</h2><p>None of the writers you follow turned up on Wikiquote or PoetryDB. Try their full name as Wikipedia spells it.</p></div>`}
  waitEl.hidden=!waiting;status();pump();
 }
 let warming=true; /* until the first batch of writers has arrived, so the opening screen is a mix */
-const fill=()=>{if(mode==="favourites")return;if(warming&&mode==="discover"){waitEl.hidden=false;return}let g=0;while(sent.getBoundingClientRect().top<innerHeight+1200&&g++<20){const f=feeds[mode],before=f.childElementCount;more();if(f.childElementCount===before)break}};
+const fill=()=>{if(mode==="favourites"||mode==="sync"||mode==="customize")return;if(warming&&mode==="discover"){waitEl.hidden=false;return}let g=0;while(sent.getBoundingClientRect().top<innerHeight+1200&&g++<20){const f=feeds[mode],before=f.childElementCount;more();if(f.childElementCount===before)break}};
 function status(){
  const live=all.filter(i=>i.src==="live").length,st=S[mode];
- statusEl.textContent=offline?"Offline · built-in quotes":live?"Live · "+live.toLocaleString()+" passages loaded":"Connecting…";
- countEl.textContent=mode==="favourites"?favs.length+" saved":mode==="profile"?(st.list?st.list.length+(st.list.length===1?" passage":" passages"):"Loading…"):st.shown+" read"+(st.round>1?" · round "+st.round:"");
+ statusEl.classList.toggle("off",offline);statusEl.textContent=offline?"Offline · built-in quotes":live?"Live · "+live.toLocaleString()+" passages loaded":"Connecting…";
+ countEl.textContent=mode==="sync"||mode==="customize"?"":mode==="favourites"?favs.length+" saved":mode==="profile"?(st.list?st.list.length+(st.list.length===1?" passage":" passages"):"Loading…"):st.shown+" read"+(st.round>1?" · round "+st.round:"");
  $("fcount").textContent=follows.length?" "+follows.length:"";
  $("vcount").textContent=favs.length?" "+favs.length:"";
 }
 function renderF(){
- const fl=$("flist");
- fl.innerHTML=`<button class="chip" data-n="" aria-pressed="${!fFilter}">All writers</button>`+follows.map(n=>{
-  const note=nothingF.has(lc(n))?"<small>nothing found</small>":!loadedF.has(lc(n))?"<small>loading</small>":"";
-  return `<span class="wr"><button class="chip" data-n="${esc(n)}" aria-pressed="${lc(fFilter)===lc(n)}">${avatar(n)}${esc(n)}${note}</button><button class="x" data-x="${esc(n)}" aria-label="Unfollow ${esc(n)}" title="Unfollow">×</button></span>`}).join("");
+ const k=follows.length;
+ $("fshow").innerHTML=fFilter?`Showing only <b>${esc(fFilter)}</b> <button class="lnk" type="button" data-n="">Show all</button>`:k?`Showing all ${k} writer${k===1?"":"s"} you follow`:"";
+ $("fmanage").textContent=k?`Writers you follow (${k})`:"Writers you follow";
+ if($("fdlg").open)renderFDlg();
  status();
 }
+function renderFDlg(){
+ const q=fold($("ffind").value.trim()),ns=follows.filter(n=>!q||fold(n).includes(q)).sort((a,b)=>a.localeCompare(b));
+ $("flist2").innerHTML=!follows.length?`<p class="none" style="padding:12px 16px">You're not following anyone yet. Add a writer above.</p>`:!ns.length?`<p class="none" style="padding:12px 16px">No matches.</p>`:
+  (follows.length>1&&!q?`<div class="fi"><a href="#" data-n="" onclick="return false"><b>All writers</b></a><button class="btn ghost${fFilter?"":" on"}" type="button" data-n="">${fFilter?"Show all":"Showing"}</button></div>`:"")+
+  ns.map(n=>{
+   const note=nothingF.has(lc(n))?"nothing found":!loadedF.has(lc(n))?"loading":"",on=lc(fFilter)===lc(n);
+   return `<div class="fi"><a href="${profHref(n)}" title="See ${esc(n)}'s page">${avatar(n)}<b>${esc(n)}</b>${note?`<small>${note}</small>`:""}</a><button class="btn ghost${on?" on":""}" type="button" data-n="${esc(n)}" aria-label="Show only ${esc(n)} in Following">${on?"Showing":"Show only"}</button><button class="btn ghost unf" type="button" data-x="${esc(n)}" aria-label="Unfollow ${esc(n)}" title="Unfollow"><span class="t">Unfollow</span><span class="i" aria-hidden="true">×</span></button></div>`}).join("");
+}
+function openFDlg(){$("ffind").value="";renderFDlg();$("fdlg").showModal();$("flist2").scrollTop=0}
 function resetFeed(){feeds[mode].innerHTML="";if(mode==="following"){S.following.seen.clear();S.following.ended=false}window.scrollTo({top:0});fill()}
-const scrollPos={discover:0,following:0,favourites:0,profile:0};
+const scrollPos={discover:0,following:0,favourites:0,profile:0,sync:0,customize:0};
 function setMode(m){
  if(m===mode&&m!=="favourites"&&m!=="profile"&&feeds[m].childElementCount)return;
  if(mode!=="profile")scrollPos[mode]=scrollY;
  if(m!=="profile"){prevMode=m;store.set("cp:mode",m)}
  mode=m;
  for(const t of document.querySelectorAll(".tab"))if(t.dataset.m===m)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");
- $("vtitle").textContent=m==="profile"?profile:{discover:"Discover",following:"Following",favourites:"Favourites"}[m];
+ $("vtitle").textContent=m==="profile"?profile:{discover:"Discover",following:"Following",favourites:"Favourites",sync:"Sync",customize:"Customize"}[m];
  $("back").hidden=m!=="profile";$("editw").hidden=m!=="discover";document.body.classList.toggle("profile-mode",m==="profile");
  for(const k in feeds)feeds[k].hidden=k!==m;
  $("chips").hidden=m!=="discover";$("fbar").hidden=m!=="following";$("vbar").hidden=m!=="favourites";
- waitEl.hidden=true;sent.hidden=m==="favourites";
+ waitEl.hidden=true;sent.hidden=m==="favourites"||m==="sync"||m==="customize";
+ $("msync").toggleAttribute("aria-current",m==="sync");$("mcust").toggleAttribute("aria-current",m==="customize");document.body.classList.toggle("page-mode",m==="sync"||m==="customize");
  renderF();
  if(m==="favourites"){renderV();renderLib();window.scrollTo({top:0})}
+ else if(m==="sync"){renderSDlg();window.scrollTo({top:0})}
+ else if(m==="customize"){renderWDlg();window.scrollTo({top:0})}
  else if(m==="profile")window.scrollTo({top:0});
  else{if(!feeds[m].childElementCount||(m==="following"&&feeds[m].querySelector(".empty")))fill();window.scrollTo({top:scrollPos[m]})}
- status();pump();
+ clampNew(feeds[m]);status();pump();
 }
 
 /* ---------- writer profiles ---------- */
@@ -940,7 +1191,6 @@ async function openProfile(n){
  waitEl.hidden=true;fill();
 }
 function route(){
- if($("wdlg").open)$("wdlg").close();
  const m=/^#writer:(.+)$/.exec(location.hash);
  if(m){let n="";try{n=decodeURIComponent(m[1])}catch(e){}n=n.replace(/\s+/g," ").trim().slice(0,120);if(n){openProfile(n);return}}
  if(mode==="profile")setMode(prevMode);
@@ -956,11 +1206,64 @@ document.addEventListener("click",e=>{
 $("back").addEventListener("click",()=>{if(openedInApp){openedInApp=false;history.back()}else{history.pushState(null,"",location.pathname+location.search);setMode(prevMode)}});
 $("more-sugg").addEventListener("click",renderSugg);
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;for(const x of $("chips").querySelectorAll(".chip"))x.setAttribute("aria-pressed",String(x===b));resetFeed()});
-$("flist").addEventListener("click",e=>{
- const x=e.target.closest(".x");if(x){setFollow(x.dataset.x,false);return}
- const b=e.target.closest(".chip");if(b){fFilter=b.dataset.n;renderF();resetFeed()}
+function showOnly(n){fFilter=n;renderF();if(mode==="following")resetFeed()}
+$("fshow").addEventListener("click",e=>{if(e.target.closest("[data-n]"))showOnly("")});
+$("fmanage").addEventListener("click",openFDlg);
+$("ffind").addEventListener("input",renderFDlg);
+$("fdlg").addEventListener("click",e=>{
+ if(e.target===$("fdlg")||e.target.closest("[data-close]")){$("fdlg").close();return}
+ const x=e.target.closest("[data-x]");if(x){const n=x.dataset.x;setFollow(n,false);toast(`Unfollowed ${n}`,{label:"Undo",fn:()=>setFollow(n,true)});return}
+ const b=e.target.closest("button[data-n]");if(b){showOnly(b.dataset.n);$("fdlg").close();return}
+ if(e.target.closest("a[href^='#writer:']")){$("fdlg").close();openedInApp=true}
 });
-$("addf").addEventListener("submit",e=>{e.preventDefault();const inp=$("addname"),n=inp.value.trim().replace(/\s+/g," ");if(!n)return;inp.value="";if(!isF(n))setFollow(n,true)});
+function followByName(inp){
+ const n=inp.value.trim().replace(/\s+/g," ");if(!n)return;inp.value="";
+ if(isF(n)){toast(`You already follow ${n}`);return}
+ setFollow(n,true);toast(`Following ${n}`);
+}
+/* autocomplete: Discover's writers (and the suggested ones) that you don't follow yet */
+const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function acMatches(q){
+ q=fold(q.trim());if(q.length<2)return [];
+ const L=lists(),seen=new Set(),out=[];
+ for(const c of "LPG")for(const n of [...L[c],...EXTRA[c]]){
+  const k=lo(n);if(seen.has(k)||isF(n)||discState(n)==="hidden")continue;seen.add(k);
+  const f=fold(n),i=f.indexOf(q);if(i<0)continue;
+  out.push({n,c,i,r:i===0?0:/[\s.'-]/.test(f[i-1])?1:2});
+ }
+ return out.sort((a,b)=>a.r-b.r||a.n.localeCompare(b.n)).slice(0,6);
+}
+function attachAC(inp,pick){
+ const box=document.createElement("div");box.className="ac";box.hidden=true;box.id=inp.id+"-ac";box.setAttribute("role","listbox");
+ inp.after(box);inp.setAttribute("role","combobox");inp.setAttribute("aria-autocomplete","list");inp.setAttribute("aria-controls",box.id);inp.setAttribute("aria-expanded","false");
+ let items=[],act=-1;
+ const close=()=>{box.hidden=true;inp.setAttribute("aria-expanded","false");inp.removeAttribute("aria-activedescendant");act=-1};
+ const mark=(n,q)=>{const f=fold(n),i=f.indexOf(fold(q.trim()));return i<0?esc(n):esc(n.slice(0,i))+"<mark>"+esc(n.slice(i,i+q.trim().length))+"</mark>"+esc(n.slice(i+q.trim().length))};
+ const draw=()=>{
+  items=acMatches(inp.value);act=-1;
+  if(!items.length){close();return}
+  box.innerHTML=items.map((x,i)=>`<div role="option" id="${box.id}-${i}" data-i="${i}" aria-selected="false">${avatar(x.n)}<span class="acn">${mark(x.n,inp.value)}</span><small>${NAME[x.c]}</small></div>`).join("");
+  box.hidden=false;inp.setAttribute("aria-expanded","true");
+ };
+ const setAct=i=>{act=i;for(const d of box.children)d.setAttribute("aria-selected",String(+d.dataset.i===act));if(act>=0){inp.setAttribute("aria-activedescendant",box.id+"-"+act);box.children[act].scrollIntoView({block:"nearest"})}};
+ const choose=i=>{inp.value=items[i].n;close();pick()};
+ inp.addEventListener("input",draw);
+ inp.addEventListener("focus",()=>{if(inp.value.trim().length>=2)draw()});
+ inp.addEventListener("blur",()=>setTimeout(close,120));
+ inp.addEventListener("keydown",e=>{
+  if(box.hidden)return;
+  if(e.key==="ArrowDown"){e.preventDefault();setAct((act+1)%items.length)}
+  else if(e.key==="ArrowUp"){e.preventDefault();setAct(act<=0?items.length-1:act-1)}
+  else if(e.key==="Enter"&&act>=0){e.preventDefault();choose(act)}
+  else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close()}
+ });
+ box.addEventListener("mousedown",e=>e.preventDefault()); /* keep focus in the field */
+ box.addEventListener("click",e=>{const d=e.target.closest("[data-i]");if(d)choose(+d.dataset.i)});
+ return close;
+}
+const acClose1=attachAC($("addname"),()=>followByName($("addname"))),acClose2=attachAC($("addname2"),()=>followByName($("addname2")));
+$("addf").addEventListener("submit",e=>{e.preventDefault();acClose1();followByName($("addname"))});
+$("addf2").addEventListener("submit",e=>{e.preventDefault();acClose2();followByName($("addname2"))});
 document.addEventListener("click",async e=>{
  const v=e.target.closest(".fav");if(v){toggleFav(v.dataset.k);return}
  const c=e.target.closest(".cpy");if(c){const it=rendered.get(c.dataset.k);if(it)toast(await copyText(asText(it))?"Copied to clipboard":"Couldn't copy");return}
@@ -975,14 +1278,12 @@ $("vcopy").addEventListener("click",async()=>{
  const txt=list.map(asText).join("\n\n\n");
  const b=$("vcopy"),ok=await copyText(txt);b.textContent=ok?`Copied ${list.length}`:"Copy failed";setTimeout(()=>{b.textContent="Copy all"},2200);
 });
-$("lib").addEventListener("click",e=>{
- const a=e.target.closest("button")?.dataset.l;
- if(a==="link")linkFile();else if(a==="reconnect")reconnectFile();else if(a==="unlink")unlinkFile();
- else if(a==="export")exportLibrary();else if(a==="import")$("impf").click();
-});
+$("msync").addEventListener("click",openSDlg);
+$("mcust").addEventListener("click",()=>openWDlg());
 $("impf").addEventListener("change",async()=>{
  const f=$("impf").files[0];$("impf").value="";if(!f)return;
- try{if(mergeLibrary(JSON.parse(await f.text())))afterLibraryChange()}catch(e){console.warn(e);$("lib").insertAdjacentHTML("beforeend","<span>That file isn't a Commonplace library.</span>")}
+ try{if(mergeLibrary(JSON.parse(await f.text()))){afterLibraryChange();toast("Library imported and merged");return}}catch(e){console.warn(e)}
+ toast("That file isn't a Commonplace library");
 });
 /* another tab of this page changed the library: show it, but never write back (that would clobber the other tab) */
 addEventListener("storage",e=>{
@@ -990,16 +1291,16 @@ addEventListener("storage",e=>{
   if(e.key==="cp:follows"&&e.newValue)follows=JSON.parse(e.newValue).filter(x=>typeof x==="string");
   else if(e.key==="cp:favs"&&e.newValue)favs=JSON.parse(e.newValue).filter(f=>f&&typeof f.t==="string"&&typeof f.a==="string");
   else if(e.key==="cp:src")src=loadSrc(JSON.parse(e.newValue));
+  else if(e.key==="cp:stamps"){const v=JSON.parse(e.newValue);if(v&&typeof v==="object")stamps=v;return}
   else return;
  }catch(err){return}
- afterLibraryChange(false);
+ snap=curItems();afterLibraryChange(false);
 });
 /* ---------- writers to suggest for Discover: ones you follow that it doesn't use yet, then these (all have full Wikiquote pages) ---------- */
 const EXTRA={
 L:["Kurt Vonnegut","Toni Morrison","Gabriel García Márquez","Milan Kundera","Umberto Eco","Louisa May Alcott","Bram Stoker","H. G. Wells","Arthur Conan Doyle","Rudyard Kipling","Maxim Gorky","Nikos Kazantzakis","José Saramago","Ray Bradbury","Harper Lee","J. R. R. Tolkien","C. S. Lewis","Kazuo Ishiguro","Yukio Mishima","Robert Musil","Joseph Heller","Doris Lessing","Henry Miller","Ursula K. Le Guin","Italo Svevo","Knut Hamsun","Sinclair Lewis","Theodore Dreiser","Wilkie Collins","Anthony Trollope","Elizabeth Gaskell","James Fenimore Cooper","Washington Irving"],
 P:["Democritus","Pythagoras","Mencius","Averroes","Maimonides","Abu Hamid al-Ghazali","Giordano Bruno","Denis Diderot","Martin Heidegger","Michel Foucault","Jacques Derrida","Gilles Deleuze","Theodor Adorno","Walter Benjamin","Charles Sanders Peirce","George Santayana","Wilhelm von Humboldt","Henri Bergson","Pierre Teilhard de Chardin","Alan Watts","Jiddu Krishnamurti","Mary Midgley","Thomas Nagel","José Ortega y Gasset","Miguel de Unamuno"],
 G:["Ibn Khaldun","Thomas More","Étienne de La Boétie","Benjamin Franklin","John Adams","Susan B. Anthony","Elizabeth Cady Stanton","Booker T. Washington","Malcolm X","Henry George","Thorstein Veblen","Ludwig von Mises","Milton Friedman","Václav Havel","Raymond Aron","Leo Strauss","Vladimir Lenin","Leon Trotsky","Nelson Mandela","Winston Churchill","Theodore Roosevelt","Jane Addams","Ida B. Wells","Karl Polanyi","Reinhold Niebuhr","Giuseppe Mazzini"]};
-let dsPicks=[];
 /* [name, section or "", you follow them] for every writer Discover doesn't use and you haven't blocked */
 function discCandidates(){
  const out=[],had=new Set();
@@ -1007,20 +1308,6 @@ function discCandidates(){
  for(const c of "LPG")for(const n of EXTRA[c])if(!discState(n)&&!had.has(lo(n))){had.add(lo(n));out.push([n,c,false])}
  return out;
 }
-function renderDiscSugg(more=false){
- const el=$("dsugg");if(!el)return;
- const cand=discCandidates(),ok=new Set(cand.map(x=>lo(x[0])));
- const prev=new Set(dsPicks.map(x=>lo(x[0])));
- dsPicks=more?[]:dsPicks.filter(x=>ok.has(lo(x[0])));
- /* writers you follow first; "Show more" brings ones not just shown */
- const order=[...shuffle(cand.filter(x=>x[2])),...shuffle(cand.filter(x=>!x[2]))];
- if(more)order.sort((a,b)=>prev.has(lo(a[0]))-prev.has(lo(b[0])));
- for(const x of order){if(dsPicks.length>=5)break;if(!dsPicks.some(y=>lo(y[0])===lo(x[0])))dsPicks.push(x)}
- $("more-dsugg").hidden=cand.length<=dsPicks.length;
- el.innerHTML=dsPicks.length?dsPicks.map(([n,c,f])=>`<div class="sg"><a class="av-link" href="${profHref(n)}" tabindex="-1" aria-hidden="true">${avatar(n)}</a><div><a class="who-link" href="${profHref(n)}"><b>${esc(n)}</b></a><small>${f?"You follow them":NAME[c]}</small></div><button class="addd" type="button" data-a="${esc(n)}" data-c="${c}" aria-label="Add ${esc(n)} to Discover"${f?' title="Choose a section"':""}>Add</button></div>`).join(""):`<p>Discover already draws from every writer we'd suggest.</p>`;
-}
-$("dsugg").addEventListener("click",e=>{const b=e.target.closest(".addd");if(!b)return;if(b.dataset.c)addDiscover(b.dataset.a,b.dataset.c);else openWDlg(b.dataset.a)});
-$("more-dsugg").addEventListener("click",()=>renderDiscSugg(true));
 
 /* ---------- editing the Discover writers ---------- */
 function rebuildDiscover(fresh=[]){
@@ -1081,18 +1368,15 @@ function renderWDlg(){
   const ns=L[c].filter(n=>!q||lo(n).includes(q)).sort((a,b)=>a.localeCompare(b));
   h+=`<section><h3>${NAME[c]}<small>${L[c].length}</small></h3>${ns.length?`<div class="wgrid">${ns.map(n=>chip(n,(emptyD.has(lo(n))?'<small class="tag warn">no quotes found</small>':"")+(added.has(lo(n))?'<small class="tag">added</small>':""),`<button class="x" type="button" data-rm="${esc(n)}" aria-label="Remove ${esc(n)} from Discover" title="Remove from Discover">×</button>`)).join("")}</div>`:`<p class="none">${q?"No matches.":"No writers here yet."}</p>`}</section>`;
  }
- if(src.removed.length){
-  const hn=src.removed.filter(n=>!q||lo(n).includes(q));
-  h+=`<section><h3>Hidden from Discover<small>${src.removed.length}</small></h3>${hn.length?`<div class="wgrid">${hn.map(n=>chip(n,"",`<button class="un" type="button" data-un="${esc(n)}" aria-label="Restore ${esc(n)} to Discover">Restore</button>`)).join("")}</div>`:'<p class="none">No matches.</p>'}</section>`;
- }
  const top=$("wlist").scrollTop;$("wlist").innerHTML=h;$("wlist").scrollTop=top;
  $("wreset").disabled=!src.added.length&&!src.removed.length;
 }
 let wsOrder=[],wsAll=false;
 function openWDlg(name=""){
+ if(location.hash){history.pushState(null,"",location.pathname+location.search);openedInApp=false}
  $("wname").value=name;$("wfind").value="";wsOrder=[];wsAll=false;checkWName();
  if(name)$("wcat").value=DEFAULT_CAT.get(lo(name))||src.added.find(x=>lo(x.n)===lo(name))?.c||"L";
- renderWDlg();$("wlist").scrollTop=0;$("wdlg").showModal();(name?$("wcat"):$("wname")).focus();
+ setMode("customize");if(name)$("wcat").focus();
 }
 function updateProfBtn(){
  const b=$("pdisc");if(!b||!profile)return;
@@ -1101,13 +1385,10 @@ function updateProfBtn(){
  b.textContent=s==="hidden"?"Show in Discover":s?"Remove from Discover":"Add to Discover";
  b.title=s==="hidden"?"You hid this writer from Discover":s?`In Discover under ${NAME[s]}`:"Discover doesn't draw from this writer yet";
 }
-function updateWriterUI(){if($("wdlg").open)renderWDlg();updateProfBtn();renderDiscSugg()}
+function updateWriterUI(){if(mode==="customize")renderWDlg();updateProfBtn()}
 $("editw").addEventListener("click",()=>openWDlg());
-$("editw2").addEventListener("click",()=>openWDlg());
-$("wdlg").addEventListener("click",e=>{
- if(e.target===$("wdlg")||e.target.closest("[data-close]")){$("wdlg").close();return}
+feeds.customize.addEventListener("click",e=>{
  const r=e.target.closest("[data-rm]");if(r){removeDiscover(r.dataset.rm);return}
- const u=e.target.closest("[data-un]");if(u){unhide(u.dataset.un);return}
  const g=e.target.closest("[data-sg]");if(g){const n=g.dataset.sg;if(g.dataset.c)addDiscover(n,g.dataset.c);else{$("wname").value=n;$("wcat").value="L";$("wcat").focus()}return}
  if(e.target.closest("[data-all]")){wsAll=true;renderWDlg()}
 });
@@ -1174,7 +1455,7 @@ async function warmStart(){
 }
 warmStart();
 const start=mode;mode="discover";setMode(start);if(start==="discover"&&!feeds.discover.childElementCount)fill();
-renderLib();restoreFile();renderSugg();renderDiscSugg();if(location.hash)route();
+renderLib();renderSugg();if(sync)runSync();if(location.hash)route();
 /* ask the browser not to evict this page's storage when space runs low */
 try{navigator.storage?.persist?.()}catch(e){}
 }
