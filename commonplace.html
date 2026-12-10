@@ -104,15 +104,17 @@ button,input,select{font:inherit;color:inherit}
 .empty p{color:var(--mute);margin:0 0 8px;font-size:15px}
 #sentinel{height:1px}
 .right{display:flex;flex-direction:column;gap:16px;padding:12px 20px 20px 28px;overflow-y:auto}
-.box{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.box{border:1px solid var(--line);border-radius:16px;overflow:hidden;flex:none}
 .box h2{font-size:19px;font-weight:800;margin:0;padding:12px 16px 6px;letter-spacing:-.01em}
 .sg{display:flex;align-items:center;gap:12px;padding:10px 16px}
 .sg:hover{background:var(--hover)}
 .sg>div{flex:1;overflow:hidden}
 .sg b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sg small{color:var(--mute);font-size:13px}
-#more-sugg,#editw2{width:100%;text-align:left;padding:14px 16px;border:0;background:none;color:var(--acc);cursor:pointer;font-size:15px}
-#more-sugg:hover,#editw2:hover{background:var(--hover)}
+#more-sugg,#more-dsugg,#editw2{width:100%;text-align:left;padding:14px 16px;border:0;background:none;color:var(--acc);cursor:pointer;font-size:15px}
+#more-sugg:hover,#more-dsugg:hover,#editw2:hover{background:var(--hover)}
+.addd{min-height:30px;padding:0 14px;font-weight:700;font-size:13px;border-radius:999px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);cursor:pointer;white-space:nowrap;flex:none}
+.addd:hover{opacity:.88}
 .box p{padding:0 16px 14px;margin:0;color:var(--mute);font-size:13px}
 .back{border:0;background:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;margin:-4px 0 -4px -8px;flex:none}
 .back:hover{background:var(--hover2)}
@@ -130,6 +132,8 @@ button,input,select{font:inherit;color:inherit}
 #wadd{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
 #wname,#wfind,#wcat{font-size:16px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--soft);padding:0 14px}
 #wname{flex:1 1 220px}
+#wstat{flex:1 0 100%;margin:0;padding:0 14px;font-size:13px;font-weight:600;color:var(--mute);min-height:18px}
+#wstat.ok{color:var(--ok,#1a8a4a)}#wstat.bad{color:var(--G)}
 #wfind{margin:0 16px 10px}
 #wname:focus,#wfind:focus,#wcat:focus{outline:2px solid var(--acc);outline-offset:0;background:var(--bg)}
 #wlist{flex:1;min-height:0;overflow-y:auto;padding:0 16px 12px;border-top:1px solid var(--line)}
@@ -145,6 +149,8 @@ button,input,select{font:inherit;color:inherit}
 .wchip .x{min-width:28px;min-height:28px}
 .wchip .un{border:0;background:none;color:var(--acc);font-weight:700;cursor:pointer;padding:0 10px;min-height:28px;border-radius:999px;font-size:13px}
 .wchip .un:hover{background:var(--hover2)}
+.wchip .tag.sg{color:var(--mute);font-weight:600}
+.wmore{border:0;background:none;color:var(--acc);font-weight:700;cursor:pointer;padding:8px 0 0;font-size:14px}
 .none{color:var(--mute);font-size:14px;margin:0}
 .dfoot{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
 .who-link{color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:70%}
@@ -170,6 +176,10 @@ button,input,select{font:inherit;color:inherit}
 .bottom{display:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--acc);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.on:has(button){pointer-events:auto}
+#toast button{border:0;background:rgba(255,255,255,.22);color:#fff;font-weight:700;border-radius:999px;padding:4px 12px;margin:-4px -10px -4px 12px;cursor:pointer;font-size:14px}
+#toast button:hover{background:rgba(255,255,255,.34)}
+.blk:hover{color:var(--G);background:color-mix(in srgb,var(--G) 12%,transparent)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:1120px){.app{grid-template-columns:88px minmax(0,620px)}.right{display:none}.left .in{width:auto;align-items:center}.brand span,.left .tab span,.left .tab em,.credit{display:none}.left .tab{padding:12px}}
 @media(max-width:700px){
@@ -202,6 +212,7 @@ button,input,select{font:inherit;color:inherit}
  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0013 4H6.5A2.5 2.5 0 004 6.5V13a2.5 2.5 0 002.5 2.5h2"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol>
  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+ <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></symbol>
 </svg>
 <div class="app">
@@ -246,7 +257,8 @@ button,input,select{font:inherit;color:inherit}
  <div id="sentinel"></div>
 </main>
 <aside class="side right">
- <section class="box"><h2>Writers to follow</h2><div id="sugg"></div><button id="more-sugg" type="button">Show more</button><button id="editw2" type="button">Edit Discover writers</button></section>
+ <section class="box"><h2>Writers to follow</h2><div id="sugg"></div><button id="more-sugg" type="button">Show more</button></section>
+ <section class="box"><h2>Add to Discover</h2><div id="dsugg"></div><button id="more-dsugg" type="button">Show more</button><button id="editw2" type="button">Edit Discover writers</button></section>
  <section class="box"><h2>About</h2><p>Quotes come live from <a href="https://en.wikiquote.org/" target="_blank" rel="noopener">Wikiquote</a> (CC BY-SA), using only its sourced sections, and short poems from <a href="https://poetrydb.org/" target="_blank" rel="noopener">PoetryDB</a>. Portraits come from Wikipedia. Tap any post to read about where it came from. Your follows, favourites and Discover writers are saved in this browser.</p></section>
 </aside>
 </div>
@@ -258,7 +270,7 @@ button,input,select{font:inherit;color:inherit}
 <dialog id="wdlg" aria-labelledby="wdlg-h"><div class="din">
  <div class="dh"><h2 id="wdlg-h">Discover writers</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
  <p class="dsub">Discover draws quotes from these writers' Wikiquote pages. Add anyone Wikiquote has a page for. Removing a writer keeps their quotes and poems out of Discover; you can still follow them.</p>
- <form id="wadd" autocomplete="off"><input id="wname" type="text" placeholder="Writer's name, as Wikipedia spells it" aria-label="Writer's name"><select id="wcat" aria-label="Section"><option value="L">Literature</option><option value="P">Philosophy</option><option value="G">Politics</option></select><button class="btn" type="submit">Add</button></form>
+ <form id="wadd" autocomplete="off"><input id="wname" type="text" placeholder="Writer's name, as Wikipedia spells it" aria-label="Writer's name"><select id="wcat" aria-label="Section"><option value="L">Literature</option><option value="P">Philosophy</option><option value="G">Politics</option></select><button class="btn" type="submit">Add</button><p id="wstat" aria-live="polite"></p></form>
  <input id="wfind" type="search" placeholder="Filter these lists" aria-label="Filter writers" autocomplete="off">
  <div id="wlist"></div>
  <div class="dfoot"><button id="wreset" class="btn ghost" type="button">Reset to defaults</button><button class="btn" type="button" data-close>Done</button></div>
@@ -451,9 +463,11 @@ function lists(){
  for(const x of src.added)if(!hid.has(lo(x.n))&&!DEFAULT_CAT.has(lo(x.n)))o[x.c].push(x.n);
  return o;
 }
-const isHiddenItem=(it,hid)=>hid.has(lo(it.a))||(!!it.f&&hid.has(lo(it.f)));
+/* Wikiquote sometimes returns a fuller name than the list uses ("Boethius" -> "Anicius Manlius Severinus Boethius"): map it back */
+const alias=new Map(Object.entries(store.get("cp:alias")||{}).filter(([k,v])=>typeof v==="string")); /* remembered between visits */const canon=n=>alias.get(lo(n))||n;
+const isHiddenItem=(it,hid)=>hid.has(lo(it.a))||hid.has(lo(canon(it.a)))||(!!it.f&&hid.has(lo(it.f)));
 /* "L"/"P"/"G" when Discover draws from them, "hidden" when you removed them, "" otherwise */
-function discState(n){const k=lo(n);if(hiddenSet().has(k))return "hidden";const L=lists();for(const c of "LPG")if(L[c].some(x=>lo(x)===k))return c;return ""}
+function discState(n){const k=lo(canon(n));if(hiddenSet().has(k))return "hidden";const L=lists();for(const c of "LPG")if(L[c].some(x=>lo(x)===k))return c;return ""}
 const catOf=n=>{const s=discState(n);return s&&s!=="hidden"?s:DEFAULT_CAT.get(lo(n))||src.added.find(x=>lo(x.n)===lo(n))?.c||"X"};
 
 /* ---------- avatars: Wikipedia portrait where there is one, coloured initials otherwise ---------- */
@@ -496,8 +510,11 @@ function renderSugg(){
  el.innerHTML=pool.map(([c,n])=>`<div class="sg"><a class="av-link" href="${profHref(n)}" tabindex="-1" aria-hidden="true">${avatar(n)}</a><div><a class="who-link" href="${profHref(n)}"><b>${esc(n)}</b></a><small>${NAME[c]}</small></div><button class="fol" type="button" data-a="${esc(n)}" aria-pressed="false">Follow</button></div>`).join("");
 }
 let toastTimer=0;
-function toast(msg){const t=$("toast"),d=$("wdlg"),home=d.open?d:document.body;if(t.parentElement!==home)home.append(t); /* stay above the editor when it is open */
- t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),1800)}
+function toast(msg,act){const t=$("toast"),d=$("wdlg"),home=d.open?d:document.body;if(t.parentElement!==home)home.append(t); /* stay above the editor when it is open */
+ t.textContent=msg;
+ /* an optional action, such as Undo, keeps the message up long enough to use it */
+ if(act){const b=document.createElement("button");b.type="button";b.textContent=act.label;b.onclick=()=>{t.classList.remove("on");act.fn()};t.append(b)}
+ t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),act?5000:1800)}
 const ICON=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 /* item: {k:"q"|"p", c:cat, t:text, a:author shown, w:work or poem title, u:link, src:"live"|"seed", f:followed name it was loaded for} */
@@ -505,7 +522,19 @@ const all=[];const buf={L:[],P:[],G:[],V:[],X:[]};const known=new Map();
 function add(it,toBuf=true){const k=keyOf(it.t);if(!k)return;const had=known.get(k);if(had){if(it.f&&!had.f)had.f=it.f;return}known.set(k,it);all.push(it);if(toBuf)buf[it.c].push(it)}
 const seedItems=Q.map(([c,t,a,w,u])=>({k:"q",c,t,a,w,u:"https://en.wikipedia.org/wiki/"+u,src:"seed"}))
  .concat(POEMS.map(([w,a,t])=>({k:"p",c:"V",t,a,w,u:poemLink(w,a),src:"seed"})));
-{const hid=hiddenSet();shuffle(seedItems).forEach(it=>add(it,!isHiddenItem(it,hid)))}
+/* the built-in quotes are only a fallback for when the live sources can't be reached */
+let seedsUsed=false;
+function useSeeds(){if(seedsUsed)return;seedsUsed=true;const hid=hiddenSet();shuffle(seedItems).forEach(it=>add(it,!isHiddenItem(it,hid)));if(mode==="discover")fill()}
+/* passages you've already read in Discover, kept between visits so a cached page doesn't serve the same ones again */
+const hkey=t=>{const k=keyOf(t);let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+let seenList=(store.get("cp:seen")||[]).filter(x=>typeof x==="string");
+const seenD=new Set(seenList);let seenTimer=0;
+const unseen=it=>!seenD.has(hkey(it.t));
+function markSeen(it){
+ const h=hkey(it.t);if(seenD.has(h))return;seenD.add(h);seenList.push(h);
+ if(seenList.length>6000)for(const x of seenList.splice(0,seenList.length-6000))seenD.delete(x);
+ clearTimeout(seenTimer);seenTimer=setTimeout(()=>store.set("cp:seen",seenList),1000);
+}
 
 /* ---------- following state ---------- */
 let follows=(store.get("cp:follows")||[]).filter(x=>typeof x==="string");
@@ -516,11 +545,20 @@ const matches=(it,n)=>lc(it.a)===lc(n)||(it.f&&lc(it.f)===lc(n));
 const loadedF=new Set(),nothingF=new Set();
 let fFilter="";
 function setFollow(n,on){
- if(on&&!isF(n)){follows.push(n);S.following.ended=false;feeds.following.querySelector(".loop:last-child")?.remove()}
- if(!on){follows=follows.filter(f=>lc(f)!==lc(n));if(lc(fFilter)===lc(n))fFilter=""}
+ if(on&&!isF(n)){
+  follows.push(n);S.following.ended=false;feeds.following.querySelector(".loop:last-child")?.remove();
+  /* anything already loaded for them joins Discover too */
+  const hid=hiddenSet(),inBuf=new Set(Object.values(buf).flat().map(x=>keyOf(x.t)));
+  for(const x of all)if(matches(x,n)&&!isHiddenItem(x,hid)&&!inBuf.has(keyOf(x.t))&&unseen(x))buf[x.c].push(x);
+ }
+ if(!on){
+  follows=follows.filter(f=>lc(f)!==lc(n));if(lc(fFilter)===lc(n))fFilter="";
+  /* writers Discover doesn't otherwise draw from leave it when unfollowed */
+  if(!["L","P","G"].includes(discState(n)))for(const c in buf)buf[c]=buf[c].filter(x=>!(x.k==="q"&&matches(x,n)));
+ }
  saveLibrary();
  for(const b of document.querySelectorAll(".fol"))if(lc(b.dataset.a)===lc(n)){b.setAttribute("aria-pressed",String(on));b.textContent=on?"Following":"Follow"}
- renderF();pump();
+ renderF();pump();renderDiscSugg();
  if(mode==="following"){if(!on&&!follows.length)resetFeed();else fill()}
 }
 
@@ -663,8 +701,11 @@ async function fetchDiscoverPage(c,name){
  let items;
  try{items=await getWQ(title,c)}catch(e){queue[c].unshift(title);throw e}
  fetchedD.add(lo(title));
+ if(items[0]&&lo(items[0].a)!==lo(title)&&alias.get(lo(items[0].a))!==title){alias.set(lo(items[0].a),title);store.set("cp:alias",Object.fromEntries(alias))}
  const hid=hiddenSet();
- items.forEach((it,i)=>add({...it,c},i<30&&!isHiddenItem(it,hid)));
+ /* up to 30 passages you haven't read yet, picked afresh each time (the page itself may come from the cache) */
+ const fresh=shuffle(items.filter(unseen)),old=items.filter(x=>!unseen(x));
+ fresh.forEach((it,i)=>add({...it,c},i<30&&!isHiddenItem(it,hid)));old.forEach(it=>add({...it,c},false));
  if(!items.length){emptyD.add(lo(title));if(src.added.some(x=>lo(x.n)===lo(title)))toast(`Wikiquote has no quotes under “${title}”`);updateWriterUI()}
 }
 async function fetchPoems(){
@@ -673,35 +714,36 @@ async function fetchPoems(){
   if(!sonnetPool){const r=await fetch("https://poetrydb.org/linecount/14");if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();let s=0;sonnetPool=shuffle(Array.isArray(j)?j:[]).filter(p=>!/Shakespeare/.test(p.author)||s++<25)}
   arr=sonnetPool.splice(0,12);
  }else{const r=await fetch("https://poetrydb.org/random/30");if(!r.ok)throw new Error("HTTP "+r.status);arr=await r.json();if(!Array.isArray(arr))arr=[]}
- const hid=hiddenSet();for(const p of arr){const it=poemItem(p,22);if(it)add(it,!isHiddenItem(it,hid))}
+ const hid=hiddenSet();for(const p of arr){const it=poemItem(p,22);if(it)add(it,!isHiddenItem(it,hid)&&unseen(it))}
 }
 /* a followed writer: their whole Wikiquote page plus any poems PoetryDB has */
 async function loadFollowed(n){
  let reached=false;
- try{const items=await getWQ(n,catOf(n));reached=true;items.forEach(it=>add({...it,f:n},false))}catch(e){console.warn(e)}
- try{const r=await fetch("https://poetrydb.org/author/"+encodeURIComponent(n));reached=true;if(r.ok){const j=await r.json();if(Array.isArray(j))for(const p of j){const it=poemItem(p,40);if(it){it.f=n;add(it,false)}}}}catch(e){console.warn(e)}
+ const toD=isF(n),hid=hiddenSet(),inD=it=>toD&&!isHiddenItem(it,hid)&&unseen(it); /* followed writers feed Discover as well */
+ try{const items=await getWQ(n,catOf(n));reached=true;items.forEach(it=>add({...it,f:n},inD(it)))}catch(e){console.warn(e)}
+ try{const r=await fetch("https://poetrydb.org/author/"+encodeURIComponent(n));reached=true;if(r.ok){const j=await r.json();if(Array.isArray(j))for(const p of j){const it=poemItem(p,40);if(it){it.f=n;add(it,inD(it))}}}}catch(e){console.warn(e)}
  if(!reached)throw new Error("offline");
  loadedF.add(lc(n));
  if(!all.some(it=>matches(it,n)))nothingF.add(lc(n));
  renderF();
 }
-const wantCats=()=>cat?[cat]:["L","P","G","V"];
+const wantCats=()=>cat?[cat]:["L","P","G","V","X"]; /* X: followed writers outside the three lists */
 async function pump(){
  if(busy)return;
  let job=null;
  const pendingF=follows.find(n=>!loadedF.has(lc(n)));
- if(mode==="following"&&pendingF)job=()=>loadFollowed(pendingF);
+ if(pendingF&&mode!=="favourites")job=()=>loadFollowed(pendingF); /* followed writers first: Following needs them, and Discover mixes them in */
  else if(urgentD.length){const [c,n]=urgentD.shift();job=()=>fetchDiscoverPage(c,n)} /* a writer you just added: fetch them now */
  else if(mode==="discover"){
   const authors=c=>new Set(buf[c].map(x=>x.a)).size;
-  const need=wantCats().filter(c=>(buf[c].length<(c==="V"?12:30)||authors(c)<(c==="V"?6:8))&&(c==="V"||queue[c].length));
+  const need=wantCats().filter(c=>c!=="X"&&(buf[c].length<(c==="V"?12:30)||authors(c)<(c==="V"?6:8))&&(c==="V"||queue[c].length));
   if(need.length){const c=need.sort((x,y)=>authors(x)-authors(y))[0];job=c==="V"?fetchPoems:()=>fetchDiscoverPage(c)}
  }
  if(!job&&pendingF)job=()=>loadFollowed(pendingF); /* warm followed writers in the background */
  if(!job)return;
  busy=true;
  try{await job();failStreak=0;offline=false}
- catch(e){failStreak++;if(failStreak>=3)offline=true;console.warn("fetch failed",e)}
+ catch(e){failStreak++;if(failStreak>=3){offline=true;useSeeds()}console.warn("fetch failed",e)}
  finally{busy=false}
  status();if(waiting)fill();
  setTimeout(pump,offline?20000:failStreak?4000:350);
@@ -712,16 +754,20 @@ let mode=["following","favourites"].includes(store.get("cp:mode"))?store.get("cp
 let cat="",waiting=false;
 const S={discover:{round:1,shown:0,recent:[]},following:{round:1,shown:0,recent:[],seen:new Set()},favourites:{round:1,shown:0},profile:{round:1,shown:0,list:null,i:0,ended:false}};
 function pickD(){
- const st=S.discover;let cs=wantCats();
- if(!cat){const q=cs.filter(c=>c!=="V"&&buf[c].length);const v=buf.V.length&&Math.random()<.2;cs=v||!q.length?(buf.V.length?["V"]:q):q}
- cs=cs.filter(c=>buf[c].length);if(!cs.length)return null;
- const b=buf[cs[Math.floor(Math.random()*cs.length)]];
- const fresh=b.map((x,i)=>i).filter(i=>!st.recent.includes(b[i].a));
- const from=fresh.length?fresh:b.map((x,i)=>i);
- const it=b.splice(from[Math.floor(Math.random()*from.length)],1)[0];
- st.recent.push(it.a);if(st.recent.length>10)st.recent.shift();return it;
+ const st=S.discover;
+ let cs=wantCats().filter(c=>buf[c].length);if(!cs.length)return null;
+ if(!cat&&cs.length>1){const q=cs.filter(c=>c!=="V");if(q.length)cs=cs.includes("V")&&Math.random()<.5/(Math.max(1,q.filter(c=>c!=="X").length)+.5)?["V"]:q} /* poetry counts as half a category: slower to read */
+ /* choose a writer first, so no one floods the feed; writers you follow count double */
+ const by=new Map();
+ for(const c of cs)buf[c].forEach((x,i)=>{const n=lc(x.f&&isF(x.f)?x.f:x.a);if(!by.has(n))by.set(n,[]);by.get(n).push([c,i])});
+ let names=[...by.keys()].filter(n=>!st.recent.includes(n));if(!names.length)names=[...by.keys()];
+ const w=names.map(n=>isF(n)?2:1);let r=Math.random()*w.reduce((a,b)=>a+b,0),j=0;
+ while(j<names.length-1&&(r-=w[j])>0)j++;
+ const opts=by.get(names[j]),[c,i]=opts[Math.floor(Math.random()*opts.length)];
+ const it=buf[c].splice(i,1)[0];
+ st.recent.push(names[j]);if(st.recent.length>10)st.recent.shift();return it;
 }
-const exhaustedD=()=>wantCats().every(c=>!buf[c].length&&(c==="V"?offline:(!queue[c].length||offline)));
+const exhaustedD=()=>wantCats().every(c=>!buf[c].length&&(c==="X"||(c==="V"?offline:(!queue[c].length||offline))));
 const fPool=()=>all.filter(it=>(fFilter?matches(it,fFilter):follows.some(n=>matches(it,n)))&&!S.following.seen.has(keyOf(it.t)));
 function pickF(){
  const st=S.following,pool=fPool();if(!pool.length)return null;
@@ -746,10 +792,10 @@ function card(it,showSaved){
  const body=poem?`<p class="ptitle">${esc(it.w)}</p><div class="txt poemtxt">${esc(it.t)}</div>`:`<div class="txt${it.t.length<110?" big":""}">${esc(it.t)}</div>`;
  const saved=showSaved&&it.at?`<span class="saved">Saved ${esc(fmtDate(it.at))}</span>`:"";
  const ph=profHref(fa);
- return `<article class="q" data-a="${esc(lc(fa))}" data-b="${esc(lc(it.a))}"><a class="av-link" href="${ph}" tabindex="-1" aria-hidden="true">${avatar(it.a)}</a><div>
+ return `<article class="q" data-a="${esc(lc(fa))}" data-b="${esc(lc(canon(it.a)))}"><a class="av-link" href="${ph}" tabindex="-1" aria-hidden="true">${avatar(it.a)}</a><div>
 <div class="hd"><span class="nm"><a class="who-link" href="${ph}" title="See ${esc(it.a)}'s page"><b>${esc(it.a)}</b></a>${meta}</span><span class="cat" style="--c:var(--${it.c})">${NAME[it.c]}</span><button class="fol" type="button" data-a="${esc(fa)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div>
 <a class="body" href="${href}" target="_blank" rel="noopener">${body}</a>
-<div class="bar"><button class="ib fav" type="button" data-k="${k}" aria-pressed="${fv}" aria-label="${lab}" title="${lab}">${ICON("heart")}<span>${fv?"Saved":"Save"}</span></button><button class="ib cpy" type="button" data-k="${k}" aria-label="Copy text" title="Copy text">${ICON("copy")}<span>Copy</span></button><a class="ib" href="${href}" target="_blank" rel="noopener" title="Open on Wikipedia">${ICON("out")}<span>Wikipedia</span></a>${saved}</div>
+<div class="bar"><button class="ib fav" type="button" data-k="${k}" aria-pressed="${fv}" aria-label="${lab}" title="${lab}">${ICON("heart")}<span>${fv?"Saved":"Save"}</span></button><button class="ib cpy" type="button" data-k="${k}" aria-label="Copy text" title="Copy text">${ICON("copy")}<span>Copy</span></button><a class="ib" href="${href}" target="_blank" rel="noopener" title="Open on Wikipedia">${ICON("out")}<span>Wikipedia</span></a>${mode==="discover"?`<button class="ib blk" type="button" data-a="${esc(canon(it.a))}" aria-label="Block ${esc(it.a)} from Discover" title="Block ${esc(it.a)} from Discover">${ICON("block")}<span>Block</span></button>`:""}${saved}</div>
 </div></article>`;
 }
 const asText=f=>f.k==="p"?`${f.w}\n\n${f.t}\n\n— ${f.a}`:`“${f.t}”\n— ${f.a}${f.w?", "+f.w:""}`;
@@ -801,7 +847,7 @@ function more(k=8){
    it=mode==="discover"?pickD():pickF();
   }
   if(!it){waiting=true;break}
-  waiting=false;st.shown++;html+=card(it);
+  waiting=false;st.shown++;if(mode==="discover")markSeen(it);html+=card(it);
  }
  if(html)feed.insertAdjacentHTML("beforeend",html);
  const stuck=mode==="following"&&!waiting&&!html&&!feed.querySelector(".q");
@@ -809,7 +855,8 @@ function more(k=8){
  if(stuck){feed.innerHTML=`<div class="empty"><h2>Nothing found yet.</h2><p>None of the writers you follow turned up on Wikiquote or PoetryDB. Try their full name as Wikipedia spells it.</p></div>`}
  waitEl.hidden=!waiting;status();pump();
 }
-const fill=()=>{if(mode==="favourites")return;let g=0;while(sent.getBoundingClientRect().top<innerHeight+1200&&g++<20){const f=feeds[mode],before=f.childElementCount;more();if(f.childElementCount===before)break}};
+let warming=true; /* until the first batch of writers has arrived, so the opening screen is a mix */
+const fill=()=>{if(mode==="favourites")return;if(warming&&mode==="discover"){waitEl.hidden=false;return}let g=0;while(sent.getBoundingClientRect().top<innerHeight+1200&&g++<20){const f=feeds[mode],before=f.childElementCount;more();if(f.childElementCount===before)break}};
 function status(){
  const live=all.filter(i=>i.src==="live").length,st=S[mode];
  statusEl.textContent=offline?"Offline · built-in quotes":live?"Live · "+live.toLocaleString()+" passages loaded":"Connecting…";
@@ -917,6 +964,7 @@ $("addf").addEventListener("submit",e=>{e.preventDefault();const inp=$("addname"
 document.addEventListener("click",async e=>{
  const v=e.target.closest(".fav");if(v){toggleFav(v.dataset.k);return}
  const c=e.target.closest(".cpy");if(c){const it=rendered.get(c.dataset.k);if(it)toast(await copyText(asText(it))?"Copied to clipboard":"Couldn't copy");return}
+ const x=e.target.closest(".blk");if(x){removeDiscover(x.dataset.a);return}
  const b=e.target.closest(".fol");if(b){const on=b.getAttribute("aria-pressed")!=="true";setFollow(b.dataset.a,on);toast(on?"Following "+b.dataset.a:"Unfollowed "+b.dataset.a)}
 });
 $("vq").addEventListener("input",renderV);
@@ -946,6 +994,34 @@ addEventListener("storage",e=>{
  }catch(err){return}
  afterLibraryChange(false);
 });
+/* ---------- writers to suggest for Discover: ones you follow that it doesn't use yet, then these (all have full Wikiquote pages) ---------- */
+const EXTRA={
+L:["Kurt Vonnegut","Toni Morrison","Gabriel García Márquez","Milan Kundera","Umberto Eco","Louisa May Alcott","Bram Stoker","H. G. Wells","Arthur Conan Doyle","Rudyard Kipling","Maxim Gorky","Nikos Kazantzakis","José Saramago","Ray Bradbury","Harper Lee","J. R. R. Tolkien","C. S. Lewis","Kazuo Ishiguro","Yukio Mishima","Robert Musil","Joseph Heller","Doris Lessing","Henry Miller","Ursula K. Le Guin","Italo Svevo","Knut Hamsun","Sinclair Lewis","Theodore Dreiser","Wilkie Collins","Anthony Trollope","Elizabeth Gaskell","James Fenimore Cooper","Washington Irving"],
+P:["Democritus","Pythagoras","Mencius","Averroes","Maimonides","Abu Hamid al-Ghazali","Giordano Bruno","Denis Diderot","Martin Heidegger","Michel Foucault","Jacques Derrida","Gilles Deleuze","Theodor Adorno","Walter Benjamin","Charles Sanders Peirce","George Santayana","Wilhelm von Humboldt","Henri Bergson","Pierre Teilhard de Chardin","Alan Watts","Jiddu Krishnamurti","Mary Midgley","Thomas Nagel","José Ortega y Gasset","Miguel de Unamuno"],
+G:["Ibn Khaldun","Thomas More","Étienne de La Boétie","Benjamin Franklin","John Adams","Susan B. Anthony","Elizabeth Cady Stanton","Booker T. Washington","Malcolm X","Henry George","Thorstein Veblen","Ludwig von Mises","Milton Friedman","Václav Havel","Raymond Aron","Leo Strauss","Vladimir Lenin","Leon Trotsky","Nelson Mandela","Winston Churchill","Theodore Roosevelt","Jane Addams","Ida B. Wells","Karl Polanyi","Reinhold Niebuhr","Giuseppe Mazzini"]};
+let dsPicks=[];
+/* [name, section or "", you follow them] for every writer Discover doesn't use and you haven't blocked */
+function discCandidates(){
+ const out=[],had=new Set();
+ for(const n of follows)if(!discState(n)&&!had.has(lo(n))){had.add(lo(n));out.push([n,"",true])}
+ for(const c of "LPG")for(const n of EXTRA[c])if(!discState(n)&&!had.has(lo(n))){had.add(lo(n));out.push([n,c,false])}
+ return out;
+}
+function renderDiscSugg(more=false){
+ const el=$("dsugg");if(!el)return;
+ const cand=discCandidates(),ok=new Set(cand.map(x=>lo(x[0])));
+ const prev=new Set(dsPicks.map(x=>lo(x[0])));
+ dsPicks=more?[]:dsPicks.filter(x=>ok.has(lo(x[0])));
+ /* writers you follow first; "Show more" brings ones not just shown */
+ const order=[...shuffle(cand.filter(x=>x[2])),...shuffle(cand.filter(x=>!x[2]))];
+ if(more)order.sort((a,b)=>prev.has(lo(a[0]))-prev.has(lo(b[0])));
+ for(const x of order){if(dsPicks.length>=5)break;if(!dsPicks.some(y=>lo(y[0])===lo(x[0])))dsPicks.push(x)}
+ $("more-dsugg").hidden=cand.length<=dsPicks.length;
+ el.innerHTML=dsPicks.length?dsPicks.map(([n,c,f])=>`<div class="sg"><a class="av-link" href="${profHref(n)}" tabindex="-1" aria-hidden="true">${avatar(n)}</a><div><a class="who-link" href="${profHref(n)}"><b>${esc(n)}</b></a><small>${f?"You follow them":NAME[c]}</small></div><button class="addd" type="button" data-a="${esc(n)}" data-c="${c}" aria-label="Add ${esc(n)} to Discover"${f?' title="Choose a section"':""}>Add</button></div>`).join(""):`<p>Discover already draws from every writer we'd suggest.</p>`;
+}
+$("dsugg").addEventListener("click",e=>{const b=e.target.closest(".addd");if(!b)return;if(b.dataset.c)addDiscover(b.dataset.a,b.dataset.c);else openWDlg(b.dataset.a)});
+$("more-dsugg").addEventListener("click",()=>renderDiscSugg(true));
+
 /* ---------- editing the Discover writers ---------- */
 function rebuildDiscover(fresh=[]){
  const L=lists(),hid=hiddenSet(),fr=new Set(fresh.map(lo));
@@ -977,7 +1053,7 @@ function addDiscover(n,c){
 }
 function removeDiscover(n){
  if(!src.removed.some(r=>lo(r)===lo(n)))src.removed.push(n);
- saveLibrary();rebuildDiscover();updateWriterUI();toast(`${n} won't appear in Discover`);
+ saveLibrary();rebuildDiscover();updateWriterUI();toast(`Blocked ${n} from Discover`,{label:"Undo",fn:()=>unhide(n)});
 }
 function unhide(n){
  src.removed=src.removed.filter(r=>lo(r)!==lo(n));
@@ -991,6 +1067,16 @@ function renderWDlg(){
  const q=lo($("wfind").value.trim()),L=lists(),added=new Set(src.added.map(x=>lo(x.n)));
  const chip=(n,extra,btn)=>`<span class="wchip">${avatar(n)}<a href="${profHref(n)}" title="See ${esc(n)}'s page">${esc(n)}</a>${extra}${btn}</span>`;
  let h="";
+ /* writers Discover doesn't use yet: the same suggestions as the sidebar, so they're on phones too */
+ const cand=discCandidates(),ok=new Set(cand.map(x=>lo(x[0])));
+ wsOrder=wsOrder.filter(x=>ok.has(lo(x[0])));
+ const sn=new Set(wsOrder.map(x=>lo(x[0])));
+ for(const x of [...shuffle(cand.filter(x=>x[2]&&!sn.has(lo(x[0])))),...shuffle(cand.filter(x=>!x[2]&&!sn.has(lo(x[0]))))])wsOrder.push(x);
+ wsOrder.sort((a,b)=>b[2]-a[2]);
+ if(wsOrder.length){
+  const m=wsOrder.filter(([n])=>!q||lo(n).includes(q)),show=q||wsAll?m:m.slice(0,8);
+  h+=`<section><h3>Suggested<small>${wsOrder.length}</small></h3>${show.length?`<div class="wgrid">${show.map(([n,c,f])=>chip(n,`<small class="tag sg">${f?"you follow":NAME[c]}</small>`,`<button class="un" type="button" data-sg="${esc(n)}" data-c="${c}" aria-label="Add ${esc(n)} to Discover"${f?' title="Choose a section"':""}>Add</button>`)).join("")}</div>${show.length<m.length?`<button class="un wmore" type="button" data-all>Show all ${m.length}</button>`:""}`:'<p class="none">No matches.</p>'}</section>`;
+ }
  for(const c of "LPG"){
   const ns=L[c].filter(n=>!q||lo(n).includes(q)).sort((a,b)=>a.localeCompare(b));
   h+=`<section><h3>${NAME[c]}<small>${L[c].length}</small></h3>${ns.length?`<div class="wgrid">${ns.map(n=>chip(n,(emptyD.has(lo(n))?'<small class="tag warn">no quotes found</small>':"")+(added.has(lo(n))?'<small class="tag">added</small>':""),`<button class="x" type="button" data-rm="${esc(n)}" aria-label="Remove ${esc(n)} from Discover" title="Remove from Discover">×</button>`)).join("")}</div>`:`<p class="none">${q?"No matches.":"No writers here yet."}</p>`}</section>`;
@@ -1002,8 +1088,9 @@ function renderWDlg(){
  const top=$("wlist").scrollTop;$("wlist").innerHTML=h;$("wlist").scrollTop=top;
  $("wreset").disabled=!src.added.length&&!src.removed.length;
 }
+let wsOrder=[],wsAll=false;
 function openWDlg(name=""){
- $("wname").value=name;$("wfind").value="";
+ $("wname").value=name;$("wfind").value="";wsOrder=[];wsAll=false;checkWName();
  if(name)$("wcat").value=DEFAULT_CAT.get(lo(name))||src.added.find(x=>lo(x.n)===lo(name))?.c||"L";
  renderWDlg();$("wlist").scrollTop=0;$("wdlg").showModal();(name?$("wcat"):$("wname")).focus();
 }
@@ -1014,15 +1101,52 @@ function updateProfBtn(){
  b.textContent=s==="hidden"?"Show in Discover":s?"Remove from Discover":"Add to Discover";
  b.title=s==="hidden"?"You hid this writer from Discover":s?`In Discover under ${NAME[s]}`:"Discover doesn't draw from this writer yet";
 }
-function updateWriterUI(){if($("wdlg").open)renderWDlg();updateProfBtn()}
+function updateWriterUI(){if($("wdlg").open)renderWDlg();updateProfBtn();renderDiscSugg()}
 $("editw").addEventListener("click",()=>openWDlg());
 $("editw2").addEventListener("click",()=>openWDlg());
 $("wdlg").addEventListener("click",e=>{
  if(e.target===$("wdlg")||e.target.closest("[data-close]")){$("wdlg").close();return}
  const r=e.target.closest("[data-rm]");if(r){removeDiscover(r.dataset.rm);return}
  const u=e.target.closest("[data-un]");if(u){unhide(u.dataset.un);return}
+ const g=e.target.closest("[data-sg]");if(g){const n=g.dataset.sg;if(g.dataset.c)addDiscover(n,g.dataset.c);else{$("wname").value=n;$("wcat").value="L";$("wcat").focus()}return}
+ if(e.target.closest("[data-all]")){wsAll=true;renderWDlg()}
 });
-$("wadd").addEventListener("submit",e=>{e.preventDefault();const n=cleanName($("wname").value);if(!n){$("wname").focus();return}addDiscover(n,$("wcat").value);$("wname").value=""});
+/* live check that the name has a Wikiquote page, so you know an add will work */
+const wqCheck=new Map();let wsTimer=0,wsSeq=0;
+const titleCase=n=>n.replace(/(^|[\s.'-])(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+function lookupWQ(n){
+ if(wqCheck.has(lo(n)))return wqCheck.get(lo(n));
+ const tries=[...new Set([n,titleCase(n)])];
+ const p=fetch("https://en.wikiquote.org/w/api.php?action=query&prop=info|pageprops&ppprop=disambiguation&redirects=1&formatversion=2&format=json&origin=*&titles="+encodeURIComponent(tries.join("|")))
+  .then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+   const pg=(j.query?.pages||[]).filter(x=>!x.missing&&!x.invalid&&x.ns===0);
+   const hit=pg.find(x=>!x.pageprops||!("disambiguation" in x.pageprops));
+   return hit?{title:hit.title,len:hit.length}:pg.length?{dis:pg[0].title}:{};
+  });
+ wqCheck.set(lo(n),p);p.catch(()=>wqCheck.delete(lo(n)));return p;
+}
+function setWStat(cls,msg){const el=$("wstat");el.className=cls;el.textContent=msg}
+function checkWName(){
+ clearTimeout(wsTimer);const n=cleanName($("wname").value),seq=++wsSeq;
+ if(n.length<3){setWStat("","");return}
+ const st=discState(n);
+ if(st&&st!=="hidden"){setWStat("ok",`✓ Already in ${NAME[st]}`);return}
+ setWStat("","Checking Wikiquote…");
+ wsTimer=setTimeout(()=>lookupWQ(n).then(r=>{
+  if(seq!==wsSeq)return;
+  const hid=st==="hidden"?" (adding brings them back)":"";
+  if(r.title){const st2=lo(r.title)!==lo(n)&&discState(r.title);
+   if(st2&&st2!=="hidden")setWStat("ok",`✓ Already in ${NAME[st2]} as ${r.title}`);
+   else setWStat("ok",`✓ Found${r.title!==n?` as ${r.title}`:""} on Wikiquote${r.len<5000?", but the page is short, so expect few quotes":""}${hid}`)}
+  else if(r.dis)setWStat("bad",`✗ "${r.dis}" is a list of several people. Try a fuller name`);
+  else setWStat("bad","✗ No Wikiquote page by that name");
+ },()=>{if(seq===wsSeq)setWStat("","Couldn't reach Wikiquote to check")}),450);
+}
+$("wname").addEventListener("input",checkWName);
+$("wadd").addEventListener("submit",async e=>{e.preventDefault();let n=cleanName($("wname").value);if(!n){$("wname").focus();return}
+ /* use Wikiquote's own spelling when we already know it */
+ const r=wqCheck.get(lo(n));if(r){const v=await r.catch(()=>({}));if(v.title&&cleanName($("wname").value)===n)n=v.title}
+ addDiscover(n,$("wcat").value);$("wname").value="";checkWName()});
 $("wfind").addEventListener("input",renderWDlg);
 let resetArm=0;
 $("wreset").addEventListener("click",()=>{
@@ -1032,7 +1156,7 @@ $("wreset").addEventListener("click",()=>{
 });
 feeds.profile.addEventListener("click",e=>{
  const b=e.target.closest("#pdisc");if(!b)return;
- if(b.dataset.s==="in")removeDiscover(profile);else if(b.dataset.s==="hidden")unhide(profile);else openWDlg(profile);
+ if(b.dataset.s==="in")removeDiscover(canon(profile));else if(b.dataset.s==="hidden")unhide(canon(profile));else openWDlg(profile);
 });
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))fill()},{rootMargin:"1200px 0px"});
 io.observe(sent);
@@ -1040,8 +1164,17 @@ const nearEnd=()=>sent.getBoundingClientRect().top<innerHeight+600;
 addEventListener("scroll",()=>{if(nearEnd())fill()},{passive:true});
 /* safety net: if a load finished without anything noticing, keep the feed topped up */
 const watchdog=setInterval(()=>{if(!document.hidden&&nearEnd())fill()},1500);
+/* start with a few writers and poems fetched side by side, so the first screen is quick and new every visit */
+async function warmStart(){
+ const jobs=["L","P","G"].map(c=>fetchDiscoverPage(c)).concat([fetchPoems()]);
+ const res=await Promise.race([Promise.allSettled(jobs),new Promise(r=>setTimeout(()=>r(null),5000))]);
+ warming=false;
+ if(res&&res.every(r=>r.status==="rejected")){offline=true;useSeeds()}
+ status();if(mode==="discover")fill();
+}
+warmStart();
 const start=mode;mode="discover";setMode(start);if(start==="discover"&&!feeds.discover.childElementCount)fill();
-renderLib();restoreFile();renderSugg();if(location.hash)route();
+renderLib();restoreFile();renderSugg();renderDiscSugg();if(location.hash)route();
 /* ask the browser not to evict this page's storage when space runs low */
 try{navigator.storage?.persist?.()}catch(e){}
 }
