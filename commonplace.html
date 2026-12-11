@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Social-feed layout: nav rail | timeline | sidebar. Own palette and marks. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0f1419,#e7e9ea);--mute:light-dark(#5b6470,#8b949e);--line:light-dark(#e6e8eb,#232a33);--hover:light-dark(rgba(15,20,25,.03),rgba(255,255,255,.03));--hover2:light-dark(rgba(15,20,25,.07),rgba(255,255,255,.08));--soft:light-dark(#f2f4f6,#161b22);--acc:light-dark(#2f5bea,#7b93ff);--heart:light-dark(#e0245e,#ff5c8a);--L:light-dark(#17855a,#5fd39c);--P:light-dark(#2f5bea,#8ea2ff);--G:light-dark(#d4431f,#ff8a6e);--V:light-dark(#b0287a,#ff8fcf);--X:light-dark(#5b6470,#8b949e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0f1419,#e7e9ea);--mute:light-dark(#5b6470,#8b949e);--line:light-dark(#e6e8eb,#232a33);--hover:light-dark(rgba(15,20,25,.03),rgba(255,255,255,.03));--hover2:light-dark(rgba(15,20,25,.07),rgba(255,255,255,.08));--soft:light-dark(#f2f4f6,#161b22);--acc:light-dark(#2f5bea,#7b93ff);--heart:light-dark(#e0245e,#ff5c8a);--L:light-dark(#17855a,#5fd39c);--P:light-dark(#2f5bea,#8ea2ff);--G:light-dark(#d4431f,#ff8a6e);--V:light-dark(#b0287a,#ff8fcf);--T:light-dark(#a35f00,#f2b84b);--X:light-dark(#5b6470,#8b949e)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:140px}
@@ -219,7 +219,12 @@ button,input,select{font:inherit;color:inherit}
 .who-link{color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:70%}
 .who-link:hover b{text-decoration:underline}
 .nm .who-link b{max-width:none}
-.av-link{display:block;height:fit-content;border-radius:50%}
+.av-link{display:block;height:fit-content;border-radius:50%;position:relative}
+.gring{display:none;position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);pointer-events:none;overflow:visible}
+.gring text{fill:#06283d;font:800 15px system-ui,sans-serif;letter-spacing:1.4px}
+.guest>.gring{display:block}
+.pav{position:relative;border-radius:50%}
+.pav .gring{inset:0;width:100%;height:100%}
 .av-link:hover .av{filter:brightness(.92)}
 .prof{border-bottom:1px solid var(--line)}
 .banner{height:150px;background:linear-gradient(135deg,hsl(var(--h) 55% 45%),hsl(calc(var(--h) + 50) 55% 28%))}
@@ -284,6 +289,7 @@ button,input,select{font:inherit;color:inherit}
  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 005.3 7.2L4 8.6M4 4v4.6h4.6M4.5 15a8 8 0 0014.2 1.8l1.3-1.4M20 20v-4.6h-4.6"/></symbol>
  <symbol id="i-custom" viewBox="0 0 24 24"><path d="M4 20L14.5 9.5M12.5 7.5l4 4M17 2.5v3M15.5 4h3M20.5 8v2.5M19.2 9.2h2.6M8 3.5v2M7 4.5h2"/></symbol>
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+ <defs><path id="gpath" d="M9.59 64.71A43 43 0 0 0 90.41 64.71"/></defs>
  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></symbol>
  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></symbol>
 </svg>
@@ -514,7 +520,7 @@ L:["Jane Austen","Leo Tolstoy","Charles Dickens","F. Scott Fitzgerald","Herman M
 P:["Socrates","Plato","Aristotle","Marcus Aurelius","Epictetus","Seneca the Younger","Heraclitus","Confucius","Laozi","Zhuangzi","René Descartes","Blaise Pascal","Baruch Spinoza","David Hume","John Locke","Immanuel Kant","Friedrich Nietzsche","Søren Kierkegaard","Ludwig Wittgenstein","Jean-Paul Sartre","Simone de Beauvoir","Bertrand Russell","Francis Bacon","Michel de Montaigne","Ralph Waldo Emerson","Henry David Thoreau","Arthur Schopenhauer","Simone Weil","Georg Wilhelm Friedrich Hegel","William James","John Dewey","Epicurus","Lucretius","Diogenes of Sinope","Gottfried Wilhelm Leibniz","George Berkeley","Iris Murdoch","Boethius","Augustine of Hippo","Thomas Aquinas","Desiderius Erasmus","Plutarch","Albert Schweitzer","Alfred North Whitehead","Karl Popper","Ludwig Feuerbach","Martin Buber","Erich Fromm"],
 G:["Hannah Arendt","Niccolò Machiavelli","Thomas Hobbes","Jean-Jacques Rousseau","Montesquieu","Adam Smith","Edmund Burke","Thomas Paine","James Madison","Alexander Hamilton","Thomas Jefferson","Mary Wollstonecraft","Alexis de Tocqueville","John Stuart Mill","Karl Marx","Friedrich Engels","Frederick Douglass","Antonio Gramsci","Max Weber","Rosa Luxemburg","Isaiah Berlin","Martin Luther King Jr.","James Baldwin","Thucydides","Cicero","John Dalberg-Acton, 1st Baron Acton","Friedrich Hayek","John Maynard Keynes","Abraham Lincoln","Edward Gibbon","W. E. B. Du Bois","Emma Goldman","Peter Kropotkin","Pierre-Joseph Proudhon","Benjamin Constant","John Rawls","Walter Lippmann","Joseph Schumpeter","Mikhail Bakunin","Mahatma Gandhi","Simón Bolívar","Frantz Fanon","Carl von Clausewitz","Sun Tzu","Polybius","Algernon Sidney"]
 };
-const NAME={L:"Literature",P:"Philosophy",G:"Politics",V:"Poetry",X:"Quotes"};
+const NAME={L:"Literature",P:"Philosophy",G:"Politics",V:"Poetry",X:"Quotes",T:"Theme"};
 const UA={"Api-User-Agent":"Commonplace-reader/1.0 (standalone quote page)"};
 const $=id=>document.getElementById(id);
 const feeds={discover:$("feedD"),following:$("feedF"),favourites:$("feedV"),profile:$("feedA"),sync:$("feedS"),customize:$("feedC")};
@@ -599,7 +605,7 @@ function toast(msg,act){const t=$("toast"),home=document.querySelector("dialog[o
 const ICON=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 /* item: {k:"q"|"p", c:cat, t:text, a:author shown, w:work or poem title, u:link, src:"live"|"seed", f:followed name it was loaded for} */
-const all=[];const buf={L:[],P:[],G:[],V:[],X:[]};const known=new Map();
+const all=[];const buf={L:[],P:[],G:[],V:[],X:[],T:[]};const known=new Map();
 function add(it,toBuf=true){const k=keyOf(it.t);if(!k)return;const had=known.get(k);if(had){if(it.f&&!had.f)had.f=it.f;return}known.set(k,it);all.push(it);if(toBuf)buf[it.c].push(it)}
 const seedItems=Q.map(([c,t,a,w,u])=>({k:"q",c,t,a,w,u:"https://en.wikipedia.org/wiki/"+u,src:"seed"}))
  .concat(POEMS.map(([w,a,t])=>({k:"p",c:"V",t,a,w,u:poemLink(w,a),src:"seed"})));
@@ -621,12 +627,37 @@ function markSeen(it){
 let follows=(store.get("cp:follows")||[]).filter(x=>typeof x==="string");
 const lc=s=>s.toLowerCase();
 const isF=n=>!!n&&follows.some(f=>lc(f)===lc(n));
+/* guests: writers a theme brought in who aren't in Discover (and you don't follow). Saving one of their quotes
+   or following them adds them to Discover. p is their Wikiquote page when the credit uses another name */
+const notInD=(n,p)=>!discState(n)&&!(p&&discState(p));
+const isGuest=(n,p)=>!!n&&notInD(n,p)&&!isF(n)&&!(p&&isF(p));
+const pageOf=n=>all.find(x=>x.p&&lc(x.a)===lc(n))?.p||"";
+/* a writer's page shows the frame only for someone a theme brought in */
+const guestPage=n=>all.some(x=>x.c==="T"&&(lc(x.a)===lc(n)||lc(x.p||"")===lc(n)))&&isGuest(n,pageOf(n));
+const CAT_WORDS=[["L",/novel|poet|writer|author|playwright|dramatist|essayist|satirist|critic|lyricist|screenwriter|journalist|humorist/],
+ ["P",/philosoph|theolog|psycholog|mystic|spiritual|religio|monk|saint|guru|sociolog|scientist|physicist|mathematic|psychiatr|historian|scholar|teacher|astronomer|biologist|naturalist|sage/],
+ ["G",/politic|president|prime minister|statesman|activist|revolution|lawyer|jurist|diplomat|economist|monarch|king|queen|emperor|general|soldier|military|senator|judge|reformer|founding father|leader|civil rights/]];
+/* which section a new writer goes in: whichever kind of word comes first in their Wikipedia description */
+function guessCat(desc){let best="L",at=1e9;for(const [c,re] of CAT_WORDS){const m=re.exec(lc(desc||""));if(m&&m.index<at){at=m.index;best=c}}return best}
+async function adoptGuest(n,p){
+ if(!notInD(n,p))return;
+ const name=p||n;let c="L";
+ try{c=guessCat((await getBio(name))?.description)}catch(e){}
+ if(notInD(n,p))addDiscover(name,c,`${name} joins Discover under ${NAME[c]}`);
+}
+const GRING=`<svg class="gring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#5cc2ef" stroke-width="6"/><path d="M14.29 63A38 38 0 0 0 85.71 63" fill="none" stroke="#5cc2ef" stroke-width="24"/><text><textPath href="#gpath" startOffset="50%" text-anchor="middle">GUEST</textPath></text></svg>`;
+const GTITLE="Guest: not in your Discover writers. Save one of their quotes or follow them to add them";
+function refreshGuests(){
+ for(const a of document.querySelectorAll(".av-link[data-ga]")){const g=isGuest(a.dataset.ga,a.dataset.gp);a.classList.toggle("guest",g);if(g)a.title=GTITLE;else a.removeAttribute("title")}
+ const pv=feeds.profile?.querySelector(".pav");if(pv&&profile){const g=guestPage(profile);pv.classList.toggle("guest",g);pv.title=g?GTITLE:""}
+}
 const fName=it=>it.f&&isF(it.f)?it.f:it.a;
 const matches=(it,n)=>lc(it.a)===lc(n)||(it.f&&lc(it.f)===lc(n));
 const loadedF=new Set(),nothingF=new Set();
 let fFilter="";
 function setFollow(n,on){
  if(on&&!isF(n)){
+  const p=pageOf(n);if(isGuest(n,p))adoptGuest(n,p); /* following a guest adds them to Discover */
   follows.push(n);S.following.ended=false;feeds.following.querySelector(".loop:last-child")?.remove();
   /* anything already loaded for them joins Discover too */
   const hid=hiddenSet(),inBuf=new Set(Object.values(buf).flat().map(x=>keyOf(x.t)));
@@ -639,7 +670,7 @@ function setFollow(n,on){
  }
  saveLibrary();
  for(const b of document.querySelectorAll(".fol"))if(lc(b.dataset.a)===lc(n)){b.setAttribute("aria-pressed",String(on));b.textContent=on?"Following":"Follow"}
- renderF();pump();if(mode==="customize")renderWDlg();
+ renderF();pump();if(mode==="customize")renderWDlg();refreshGuests();
  if(mode==="following"){if(!on&&!follows.length)resetFeed();else fill()}
 }
 
@@ -651,7 +682,7 @@ function setFavBtn(b,on){b.setAttribute("aria-pressed",String(on));b.setAttribut
 function toggleFav(k){
  const i=favs.findIndex(f=>keyOf(f.t)===k);let on;
  if(i>=0){favs.splice(i,1);on=false}
- else{const it=rendered.get(k)||known.get(k);if(!it)return;favs.push({k:it.k,c:it.c,t:it.t,a:it.a,w:it.w||"",u:it.u,at:Date.now()});on=true}
+ else{const it=rendered.get(k)||known.get(k);if(!it)return;favs.push({k:it.k,c:it.c,t:it.t,a:it.a,w:it.w||"",u:it.u,at:Date.now(),...(it.th?{th:it.th}:{})});on=true;if(isGuest(it.a,it.p))adoptGuest(it.a,it.p)}
  favSet=new Set(favs.map(f=>keyOf(f.t)));saveLibrary();
  for(const b of document.querySelectorAll(".fav"))if(b.dataset.k===k)setFavBtn(b,on);
  status();toast(on?"Added to favourites":"Removed from favourites");
@@ -692,7 +723,7 @@ function mergeLibrary(d){
  const fv=Array.isArray(d.favourites)?d.favourites.filter(f=>f&&typeof f.t==="string"&&typeof f.a==="string"):[];
  for(const n of fl)if(!isF(n))follows.push(n.trim());
  for(const f of fv){const k=keyOf(f.t);if(!k||favSet.has(k))continue;favSet.add(k);
-  favs.push({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||Date.now()})}
+  favs.push({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||Date.now(),...(typeof f.th==="string"?{th:f.th.slice(0,80)}:{})})}
  const ds=loadSrc(d.discover);
  for(const x of ds.added)if(!src.added.some(y=>lo(y.n)===lo(x.n)))src.added.push(x);
  for(const n of ds.removed)if(!src.removed.some(r=>lo(r)===lo(n)))src.removed.push(n);
@@ -743,7 +774,7 @@ async function findGist(){
  for(let p=1;p<=10;p++){const l=await gh(`/gists?per_page=100&page=${p}`);const g=l.find(x=>x.files&&x.files[SYNCF]);if(g)return g.id;if(l.length<100)break}
  return null;
 }
-const cleanFav=f=>({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||0});
+const cleanFav=f=>({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||0,...(typeof f.th==="string"?{th:f.th.slice(0,80)}:{})});
 /* merge the gist's copy into this one; returns whether this device and the gist each need updating */
 function mergeSync(d){
  const rf=Array.isArray(d.follows)?d.follows.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim()):[];
@@ -938,6 +969,71 @@ async function getWQ(title,c){
  store.set(ck,{at:Date.now(),items});return items;
 }
 const poemItem=(p,max)=>{const n=+p.linecount||p.lines.length;if(n<4||n>max||p.lines.some(l=>l.length>95))return null;const t=p.lines.join("\n").replace(/\n{3,}/g,"\n\n").trim();return t?{k:"p",c:"V",t,a:p.author,w:p.title,u:poemLink(p.title,p.author),src:"live"}:null};
+/* ---------- today's themes ---------- */
+/* three of Wikiquote's theme pages a day, the same all day: the date seeds the pick */
+let themes=[],themeQ=null;
+function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+ return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+async function pickThemes(){
+ /* the list of theme pages, kept a week. Only the bigger ones (over 20 KB): small pages hold a handful of quotes */
+ let list=store.get("cp5:themes");
+ if(!list||Date.now()-list.at>7*864e5){
+  const pages=[];let cont="";
+  for(let n=0;n<6;n++){
+   const r=await fetch("https://en.wikiquote.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Themes&gcmlimit=500&gcmnamespace=0&prop=info&format=json&formatversion=2&origin=*"+cont,{headers:UA});
+   if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();pages.push(...(j.query?.pages||[]));
+   if(!j.continue)break;cont=Object.entries(j.continue).map(([k,v])=>"&"+k+"="+encodeURIComponent(v)).join("");
+  }
+  list={at:Date.now(),titles:pages.filter(p=>p.length>20000&&!/quotation|misquot/i.test(p.title)).map(p=>p.title).sort()};
+  if(list.titles.length>=3)store.set("cp5:themes",list);
+ }
+ const rnd=seeded(today()),t=list.titles.slice();
+ for(let i=t.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[t[i],t[j]]=[t[j],t[i]]}
+ themes=t.slice(0,3);themeQ=themes.slice();
+}
+function parseTheme(html,theme){
+ const doc=new DOMParser().parseFromString(html,"text/html");
+ const root=doc.querySelector(".mw-parser-output")||doc.body;
+ const out=[];let skip=false;
+ for(const el of root.children){
+  if(el.classList.contains("mw-heading")||/^H[234]$/.test(el.tagName)){
+   const h=/^H/.test(el.tagName)?el:el.querySelector("h2,h3,h4");
+   if(h&&h.tagName==="H2"){const t=h.textContent.replace(/\[edit\]/,"").trim();skip=SKIP.test(t)||/^contents$/i.test(t)}
+   continue}
+  if(skip||el.tagName!=="UL")continue;
+  for(const li of el.children){
+   if(li.tagName!=="LI")continue;
+   /* the quote, then a nested line naming who said it: keep only quotes credited to a person with a page */
+   const cl=li.cloneNode(true),sub=cl.querySelector(":scope > ul, :scope > dl");if(!sub)continue;
+   const at=sub.querySelector("li,dd")||sub;
+   const a=[...at.querySelectorAll('a[href^="/wiki/"]')].find(x=>!decodeURIComponent(x.getAttribute("href").slice(6)).includes(":"));
+   const author=a?a.textContent.replace(/\s+/g," ").trim():"";if(!author||author.length>60)continue;
+   const work=(at.querySelector("i")?.textContent||"").replace(/\s+/g," ").trim();
+   sub.remove();
+   cl.querySelectorAll("sup,.reference,style,.mw-editsection").forEach(x=>x.remove());
+   cl.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));
+   const t=cl.textContent.replace(/[ \t ]+/g," ").replace(/ *\n */g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+   if(t.length<40||t.length>420)continue;
+   const EN=/\b(the|and|of|to|is|that|it|we|be|not|for|with|as|he|you|was|are|have|this|my|they)\b/gi;
+   const words=t.split(/\s+/),fw=(t.match(EN)||[]).length,fw0=(words.slice(0,15).join(" ").match(EN)||[]).length;
+   if(fw<3||fw/words.length<.1||fw0<2)continue;
+   const pg=(a.getAttribute("title")||"").trim();
+   out.push({k:"q",c:"T",th:theme,t,a:author,...(pg&&lo(pg)!==lo(author)?{p:pg}:{}),w:work.slice(0,90),u:search(pg||author),src:"live"});
+  }
+ }
+ return out;
+}
+async function fetchTheme(title){
+ const ck="cp5:wqt:"+lc(title);let items=store.get(ck)?.items;
+ if(!items||Date.now()-store.get(ck).at>7*864e5){
+  const r=await fetch("https://en.wikiquote.org/w/api.php?action=parse&prop=text&redirects=1&formatversion=2&format=json&origin=*&page="+encodeURIComponent(title),{headers:UA});
+  if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();
+  items=j.error?[]:parseTheme(j.parse.text,title);store.set(ck,{at:Date.now(),items});
+ }
+ themeQ.shift();
+ const hid=hiddenSet();for(const it of shuffle(items.filter(unseen)))add(it,!isHiddenItem(it,hid));
+}
 async function fetchDiscoverPage(c,name){
  let title;
  if(name){const i=queue[c].findIndex(n=>lo(n)===lo(name));if(i<0)return;title=queue[c].splice(i,1)[0]}
@@ -950,7 +1046,7 @@ async function fetchDiscoverPage(c,name){
  const hid=hiddenSet();
  /* up to 30 passages you haven't read yet, picked afresh each time (the page itself may come from the cache) */
  const fresh=shuffle(items.filter(unseen)),old=items.filter(x=>!unseen(x));
- fresh.forEach((it,i)=>add({...it,c},i<30&&!isHiddenItem(it,hid)));old.forEach(it=>add({...it,c},false));
+ fresh.forEach((it,i)=>add({...it,c},(i<30||!isLongD(it))&&!isHiddenItem(it,hid))); /* every short one too: Discover leans on them */old.forEach(it=>add({...it,c},false));
  if(!items.length){emptyD.add(lo(title));if(src.added.some(x=>lo(x.n)===lo(title)))toast(`Wikiquote has no quotes under “${title}”`);updateWriterUI()}
 }
 async function fetchPoems(){
@@ -972,16 +1068,20 @@ async function loadFollowed(n){
  if(!all.some(it=>matches(it,n)))nothingF.add(lc(n));
  renderF();
 }
-const wantCats=()=>cat?[cat]:["L","P","G","V","X"]; /* X: followed writers outside the three lists */
+const wantCats=()=>cat?[cat]:["L","P","G","V","X","T"]; /* X: followed writers outside the three lists. T: today's themes */
+const hasQ=c=>c!=="V"&&c!=="X"&&c!=="T"; /* sections that fetch writer by writer */
 async function pump(){
  if(busy)return;
  let job=null;
  const pendingF=follows.find(n=>!loadedF.has(lc(n)));
  if(pendingF&&mode!=="favourites")job=()=>loadFollowed(pendingF); /* followed writers first: Following needs them, and Discover mixes them in */
  else if(urgentD.length){const [c,n]=urgentD.shift();job=()=>fetchDiscoverPage(c,n)} /* a writer you just added: fetch them now */
+ else if(mode==="discover"&&!cat&&(!themeQ||themeQ.length))job=themeQ?()=>fetchTheme(themeQ[0]):pickThemes; /* today's themes fill most of For you */
  else if(mode==="discover"){
   const authors=c=>new Set(buf[c].map(x=>x.a)).size;
-  const need=wantCats().filter(c=>c!=="X"&&(buf[c].length<(c==="V"?12:30)||authors(c)<(c==="V"?6:8))&&(c==="V"||queue[c].length));
+  /* also fetch when the feed you're looking at has too few different writers to keep them apart */
+  const few=fewD();
+  const need=wantCats().filter(c=>(c==="V"||hasQ(c))&&(few||(c!=="V"&&shortFewD())||buf[c].length<(c==="V"?12:30)||authors(c)<(c==="V"?12:8))&&(c==="V"||queue[c].length));
   if(need.length){const c=need.sort((x,y)=>authors(x)-authors(y))[0];job=c==="V"?fetchPoems:()=>fetchDiscoverPage(c)}
  }
  if(!job&&pendingF)job=()=>loadFollowed(pendingF); /* warm followed writers in the background */
@@ -997,32 +1097,84 @@ async function pump(){
 /* ---------- picking ---------- */
 let mode=["following","favourites"].includes(store.get("cp:mode"))?store.get("cp:mode"):"discover";
 let cat="",waiting=false;
-const S={discover:{round:1,shown:0,recent:[]},following:{round:1,shown:0,recent:[],seen:new Set()},favourites:{round:1,shown:0},profile:{round:1,shown:0,list:null,i:0,ended:false},sync:{},customize:{}};
+const S={discover:{round:1,shown:0,recent:[],len:[],th:[]},following:{round:1,shown:0,recent:[],seen:new Set()},favourites:{round:1,shown:0},profile:{round:1,shown:0,list:null,i:0,ended:false},sync:{},customize:{}};
+/* writers shown in the last few cards sit out. The window shrinks when few writers are on hand,
+   so there is always someone else to pick: the same writer only repeats if they're the only one */
+function spread(names,recent,max){
+ const k=Math.min(max,names.length-1);if(k<=0)return names;
+ const out=new Set(recent.slice(-k));return names.filter(n=>!out.has(n));
+}
+const nameD=x=>lc(x.f&&isF(x.f)?x.f:x.a);
+const canFetchD=()=>!offline&&wantCats().some(c=>c==="V"||(hasQ(c)&&queue[c].length));
+/* too few different writers on hand to keep them apart: pump fetches more, and pickD may wait for it */
+const fewD=()=>new Set(wantCats().flatMap(c=>buf[c].map(nameD))).size<12;
+/* roughly how many lines a passage takes in the feed at its current width (short quotes use the larger type) */
+let cplW=0,cplV=70;
+function linesOf(it){
+ const w=$("feedD").clientWidth;if(w&&w!==cplW){cplW=w;cplV=Math.max(26,(w-90)/8.2)}
+ const per=it.k==="q"&&it.t.length<110?cplV*.76:cplV;
+ return it.t.split("\n").reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/per)),0);
+}
+const isLongD=it=>it.k==="p"||linesOf(it)>3;
+const canFetchQ=()=>!offline&&wantCats().some(c=>hasQ(c)&&queue[c].length);
+/* too few different writers with short passages on hand (phones fit fewer words in three lines):
+   pump fetches more pages, and pickD may wait for them. Both use this same test, so a wait always has a fetch behind it */
+const shortFewD=()=>{if(cat==="V")return false;const ns=new Set();for(const c of wantCats())if(c!=="V")for(const x of buf[c])if(!isLongD(x))ns.add(nameD(x));return ns.size<6};
 function pickD(){
  const st=S.discover;
+ /* keep at least two short passages (3 lines or less) for every long one. Poems always count as long;
+    the Poetry tab has nothing else, so it's left alone */
+ const longs=st.len.filter(Boolean).length,wantShort=cat!=="V"&&2*(longs+1)>st.len.length-longs;
  let cs=wantCats().filter(c=>buf[c].length);if(!cs.length)return null;
- if(!cat&&cs.length>1){const q=cs.filter(c=>c!=="V");if(q.length)cs=cs.includes("V")&&Math.random()<.5/(Math.max(1,q.filter(c=>c!=="X").length)+.5)?["V"]:q} /* poetry counts as half a category: slower to read */
+ if(wantShort&&cs.some(c=>c!=="V"))cs=cs.filter(c=>c!=="V");
+ /* today's themes make up about a quarter of For you while unread ones last: under 20%, a theme comes next; 30% or more, something else; otherwise 1 in 4.
+    The other choice stays as a fallback when the first has nothing suitable */
+ let sets=[cs];const withT=cs.includes("T");
+ if(withT){
+  const rest=cs.filter(c=>c!=="T"),n=st.th.length,share=n?st.th.filter(Boolean).length/n:.25;
+  const wantT=share<.2||(share<.3&&Math.random()<.25);
+  sets=(wantT?[["T"],rest]:[rest,["T"]]).filter(x=>x.length);
+ }
+ sets=sets.map(cs=>{
+  if(cat||cs.length<2||cs.includes("T"))return cs;
+  const q=cs.filter(c=>c!=="V");if(!q.length)return cs;
+  return cs.includes("V")&&Math.random()<.5/(Math.max(1,q.filter(c=>c!=="X").length)+.5)?["V"]:q; /* poetry counts as half a category: slower to read */
+ });
  /* choose a writer first, so no one floods the feed; writers you follow count double */
- const by=new Map();
- for(const c of cs)buf[c].forEach((x,i)=>{const n=lc(x.f&&isF(x.f)?x.f:x.a);if(!by.has(n))by.set(n,[]);by.get(n).push([c,i])});
- let names=[...by.keys()].filter(n=>!st.recent.includes(n));if(!names.length)names=[...by.keys()];
+ const group=(cs,ok)=>{const by=new Map();for(const c of cs)buf[c].forEach((x,i)=>{if(!ok(x))return;const n=nameD(x);if(!by.has(n))by.set(n,[]);by.get(n).push([c,i])});return by};
+ const near=n=>st.recent.slice(-3).includes(n);
+ let by=null,names=null;
+ if(wantShort){
+  for(const cs of sets){const b=group(cs,x=>!isLongD(x)),ns=spread([...b.keys()],st.recent,10);if(b.size&&!ns.every(near)){by=b;names=ns;break}}
+  /* no short passage from someone not just shown: wait if more pages are coming, else a long one from a fresh writer beats a repeat */
+  if(!by&&shortFewD()&&canFetchQ())return null;
+ }
+ if(!by)for(const cs of sets){const b=group(cs,()=>true);if(!b.size)continue;const ns=spread([...b.keys()],st.recent,10);if(!by||!ns.every(near)){by=b;names=ns}if(!ns.every(near))break}
  const w=names.map(n=>isF(n)?2:1);let r=Math.random()*w.reduce((a,b)=>a+b,0),j=0;
  while(j<names.length-1&&(r-=w[j])>0)j++;
+ /* this writer was in the last three cards and more writers are on the way: wait for them */
+ if(near(names[j])&&fewD()&&canFetchD())return null;
  const opts=by.get(names[j]),[c,i]=opts[Math.floor(Math.random()*opts.length)];
  const it=buf[c].splice(i,1)[0];
- st.recent.push(names[j]);if(st.recent.length>10)st.recent.shift();return it;
+ st.recent.push(names[j]);if(st.recent.length>12)st.recent.shift();
+ st.len.push(isLongD(it));if(st.len.length>30)st.len.shift();
+ if(withT){st.th.push(it.c==="T");if(st.th.length>20)st.th.shift()} /* only counts cards where a theme quote was on hand */
+ return it;
 }
-const exhaustedD=()=>wantCats().every(c=>!buf[c].length&&(c==="X"||(c==="V"?offline:(!queue[c].length||offline))));
+const exhaustedD=()=>wantCats().every(c=>!buf[c].length&&(c==="X"||(c==="T"?offline||!!themeQ&&!themeQ.length:c==="V"?offline:(!queue[c].length||offline))));
 const fPool=()=>all.filter(it=>(fFilter?matches(it,fFilter):follows.some(n=>matches(it,n)))&&!S.following.seen.has(keyOf(it.t)));
 function pickF(){
  const st=S.following,pool=fPool();if(!pool.length)return null;
  const by=new Map();for(const it of pool){const n=lc(fName(it));if(!by.has(n))by.set(n,[]);by.get(n).push(it)}
- let names=[...by.keys()].filter(n=>!st.recent.includes(n));if(!names.length)names=[...by.keys()];
+ const names=spread([...by.keys()],st.recent,6);
+ /* writers you follow are still loading: wait for them rather than show someone from the last two cards again */
+ const loading=!fFilter&&!offline&&follows.some(n=>!loadedF.has(lc(n)));
+ if(loading&&names.length&&names.every(n=>st.recent.slice(-2).includes(n)))return null;
  const arr=by.get(names[Math.floor(Math.random()*names.length)]);
  /* prefer quotes and poems shown less, mixing kinds */
  const it=arr[Math.floor(Math.random()*arr.length)];
  st.seen.add(keyOf(it.t));st.recent.push(lc(fName(it)));
- const lim=Math.min(3,Math.max(0,(fFilter?1:follows.length)-1));while(st.recent.length>lim)st.recent.shift();
+ while(st.recent.length>10)st.recent.shift();
  return it;
 }
 const exhaustedF=()=>(fFilter?[fFilter]:follows).every(n=>loadedF.has(lc(n))||offline);
@@ -1037,8 +1189,9 @@ function card(it,showSaved){
  const body=poem?`<p class="ptitle">${esc(it.w)}</p><div class="txt poemtxt clamp">${esc(it.t)}</div>`:`<div class="txt${it.t.length<110?" big":""}${it.t.length>150||it.t.includes("\n")?" clamp":""}">${esc(it.t)}</div>`;
  const saved=showSaved&&it.at?`<span class="saved">Saved ${esc(fmtDate(it.at))}</span>`:"";
  const ph=profHref(fa);
- return `<article class="q" data-a="${esc(lc(fa))}" data-b="${esc(lc(canon(it.a)))}"><a class="av-link" href="${ph}" tabindex="-1" aria-hidden="true">${avatar(it.a)}</a><div>
-<div class="hd"><span class="nm"><a class="who-link" href="${ph}" title="See ${esc(it.a)}'s page"><b>${esc(it.a)}</b></a>${meta}</span><span class="cat" style="--c:var(--${it.c})">${NAME[it.c]}</span><button class="fol" type="button" data-a="${esc(fa)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div>
+ const q=it.k==="q",g=q&&isGuest(it.a,it.p); /* poems come from PoetryDB, which has no writer list, so poets are never guests */
+ return `<article class="q" data-a="${esc(lc(fa))}" data-b="${esc(lc(canon(it.a)))}"><a class="av-link${g?" guest":""}"${q?` data-ga="${esc(it.a)}" data-gp="${esc(it.p||"")}"`:""}${g?` title="${GTITLE}"`:""} href="${ph}" tabindex="-1" aria-hidden="true">${avatar(it.a)}${GRING}</a><div>
+<div class="hd"><span class="nm"><a class="who-link" href="${ph}" title="See ${esc(it.a)}'s page"><b>${esc(it.a)}</b></a>${meta}</span><span class="cat" style="--c:var(--${it.c})"${it.th?' title="Today\'s theme"':""}>${it.th?esc(it.th):NAME[it.c]}</span><button class="fol" type="button" data-a="${esc(fa)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div>
 <a class="body" href="${href}" target="_blank" rel="noopener">${body}</a><button class="more-t" type="button" aria-expanded="false" hidden>Show more</button>
 <div class="bar"><button class="ib fav" type="button" data-k="${k}" aria-pressed="${fv}" aria-label="${lab}" title="${lab}">${ICON("heart")}<span>${fv?"Saved":"Save"}</span></button><button class="ib cpy" type="button" data-k="${k}" aria-label="Copy text" title="Copy text">${ICON("copy")}<span>Copy</span></button><a class="ib" href="${href}" target="_blank" rel="noopener" title="Open on Wikipedia">${ICON("out")}<span>Wikipedia</span></a>${mode==="discover"?`<button class="ib blk" type="button" data-a="${esc(canon(it.a))}" aria-label="Block ${esc(it.a)} from Discover" title="Block ${esc(it.a)} from Discover">${ICON("block")}<span>Block</span></button>`:""}${saved}</div>
 </div></article>`;
@@ -1184,7 +1337,7 @@ function profHead(n){
  return `<section class="prof">
 <div class="banner" style="--h:${hue(n)}"></div>
 <div class="pmain">
-<div class="ptop"><div class="pav">${avatar(n)}</div><div class="pacts"><button class="btn ghost" id="pdisc" type="button"></button><a class="btn ghost" id="pwiki" href="${esc(search(n))}" target="_blank" rel="noopener">${ICON("out")}Wikipedia</a><button class="fol" type="button" data-a="${esc(n)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div></div>
+<div class="ptop"><div class="pav${guestPage(n)?" guest":""}">${avatar(n)}${GRING}</div><div class="pacts"><button class="btn ghost" id="pdisc" type="button"></button><a class="btn ghost" id="pwiki" href="${esc(search(n))}" target="_blank" rel="noopener">${ICON("out")}Wikipedia</a><button class="fol" type="button" data-a="${esc(n)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div></div>
 <h2 class="pname">${esc(n)}</h2>
 <p class="pdesc" id="pdesc"></p>
 <p class="pext" id="pext">Looking them up on Wikipedia…</p>
@@ -1203,7 +1356,7 @@ async function openProfile(n){
   if(!s){d.textContent="";x.textContent="Wikipedia doesn't have a single article under this name.";return}
   d.textContent=s.description;x.textContent=s.extract||"";
   if(s.url)w.href=s.url;
-  const av=feeds.profile.querySelector(".pav .av");if(s.img&&av)av.innerHTML=`<img src="${esc(s.img)}" alt="">`;
+  const av=feeds.profile.querySelector(".pav .av");refreshGuests();if(s.img&&av)av.innerHTML=`<img src="${esc(s.img)}" alt="">`;
  }).catch(()=>{if(tok===profToken)$("pext").textContent="Couldn't reach Wikipedia just now."});
  if(!loadedF.has(lc(n))){try{await loadFollowed(n)}catch(e){console.warn(e)}}
  if(tok!==profToken)return;
@@ -1357,13 +1510,13 @@ function rebuildDiscover(fresh=[]){
  if(fr.size){
   /* writers you just added or restored: anything already loaded for them goes straight into Discover */
   const inBuf=new Set(Object.values(buf).flat().map(x=>keyOf(x.t)));
-  for(const x of all)if((fr.has(lo(x.a))||(x.f&&fr.has(lo(x.f))))&&!isHiddenItem(x,hid)&&!inBuf.has(keyOf(x.t))){if(x.k==="q")x.c=catOf(x.f||x.a);buf[x.c].push(x)}
+  for(const x of all)if((fr.has(lo(x.a))||(x.f&&fr.has(lo(x.f))))&&!isHiddenItem(x,hid)&&!inBuf.has(keyOf(x.t))){if(x.k==="q"&&x.c!=="T")x.c=catOf(x.f||x.a);buf[x.c].push(x)}
  }
  for(const el of feeds.discover.querySelectorAll("article.q"))if(hid.has(el.dataset.a)||hid.has(el.dataset.b))el.remove();
  S.discover.recent=S.discover.recent.filter(a=>!hid.has(lo(a)));
  renderSugg();pump();if(mode==="discover")fill();
 }
-function addDiscover(n,c){
+function addDiscover(n,c,note){
  n=cleanName(n);if(!n)return;
  const k=lo(n),st=discState(n);
  if(st&&st!=="hidden"){toast(`${n} is already in ${NAME[st]}`);return}
@@ -1371,7 +1524,7 @@ function addDiscover(n,c){
  const dc=DEFAULT_CAT.get(k);let msg;
  if(dc){n=SOURCES[dc].find(x=>lo(x)===k);msg=dc!==c?`${n} is back in ${NAME[dc]}, their usual section`:`${n} is back in Discover`}
  else{const ex=src.added.find(x=>lo(x.n)===k);if(ex)ex.c=c;else src.added.push({n,c});emptyD.delete(k);msg=`Added ${n} to ${NAME[c]}`}
- saveLibrary();rebuildDiscover([n]);updateWriterUI();toast(msg);
+ saveLibrary();rebuildDiscover([n]);updateWriterUI();toast(note||msg);
 }
 function removeDiscover(n){
  if(!src.removed.some(r=>lo(r)===lo(n)))src.removed.push(n);
@@ -1420,7 +1573,7 @@ function updateProfBtn(){
  b.textContent=s==="hidden"?"Show in Discover":s?"Remove from Discover":"Add to Discover";
  b.title=s==="hidden"?"You hid this writer from Discover":s?`In Discover under ${NAME[s]}`:"Discover doesn't draw from this writer yet";
 }
-function updateWriterUI(){if(mode==="customize")renderWDlg();updateProfBtn()}
+function updateWriterUI(){if(mode==="customize")renderWDlg();updateProfBtn();refreshGuests()}
 feeds.customize.addEventListener("click",e=>{
  const r=e.target.closest("[data-rm]");if(r){removeDiscover(r.dataset.rm);return}
  const g=e.target.closest("[data-sg]");if(g){const n=g.dataset.sg;if(g.dataset.c)addDiscover(n,g.dataset.c);else{$("wname").value=n;$("wcat").value="L";$("wcat").focus()}return}
