@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0f1419,#e7e9ea);--mute:light-dark(#5b6470,#8b949e);--line:light-dark(#e6e8eb,#232a33);--hover:light-dark(rgba(15,20,25,.03),rgba(255,255,255,.03));--hover2:light-dark(rgba(15,20,25,.07),rgba(255,255,255,.08));--soft:light-dark(#f2f4f6,#161b22);--acc:light-dark(#2f5bea,#7b93ff);--heart:light-dark(#e0245e,#ff5c8a);--L:light-dark(#17855a,#5fd39c);--P:light-dark(#2f5bea,#8ea2ff);--G:light-dark(#d4431f,#ff8a6e);--V:light-dark(#b0287a,#ff8fcf);--T:light-dark(#a35f00,#f2b84b);--X:light-dark(#5b6470,#8b949e)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:140px}
+html{scroll-padding-top:140px;overscroll-behavior-y:contain} /* no browser pull-to-refresh: the page has its own */
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:270px minmax(0,620px) 350px;justify-content:center;min-height:100vh}
@@ -43,6 +43,13 @@ button,input,select{font:inherit;color:inherit}
 .credit{margin-top:auto;font-size:13px;color:var(--mute);padding:12px 16px 16px}
 .credit a,.box a{color:inherit}
 .col{border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh}
+#ptr{height:0;overflow:hidden;display:flex;justify-content:center;align-items:center;color:var(--mute)}
+#ptr.go{transition:height .28s cubic-bezier(.2,.8,.2,1)}
+#ptr svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;flex:none}
+#ptr line{visibility:hidden}
+#ptr line.on,#ptr.spin line{visibility:visible}
+#ptr.spin svg{animation:ptrspin .8s steps(12) infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
 .head{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .htop{display:flex;align-items:center;gap:12px;padding:12px 16px 8px}
 .htop h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;flex:1}
@@ -328,6 +335,7 @@ button,input,select{font:inherit;color:inherit}
    </div>
   </div>
  </header>
+ <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(0 12 12)" opacity="1.00"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(30 12 12)" opacity="0.93"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(60 12 12)" opacity="0.86"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(90 12 12)" opacity="0.79"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(120 12 12)" opacity="0.72"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(150 12 12)" opacity="0.65"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(180 12 12)" opacity="0.58"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(210 12 12)" opacity="0.51"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(240 12 12)" opacity="0.44"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(270 12 12)" opacity="0.37"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(300 12 12)" opacity="0.30"/><line x1="12" y1="2.5" x2="12" y2="7" transform="rotate(330 12 12)" opacity="0.23"/></svg></div>
  <div id="feedD"></div>
  <div id="feedF" hidden></div>
  <div id="feedV" hidden></div>
@@ -1626,6 +1634,46 @@ feeds.profile.addEventListener("click",e=>{
  const b=e.target.closest("#pdisc");if(!b)return;
  if(b.dataset.s==="in")removeDiscover(canon(profile));else if(b.dataset.s==="hidden")unhide(canon(profile));else openWDlg(profile);
 });
+/* ---------- pull to refresh: at the top of a feed, drag down and let go ---------- */
+{
+ const ptr=$("ptr"),ticks=[...ptr.querySelectorAll("line")],GO=72,MAX=120;
+ let y0=null,x0=0,d=0,busy=false,armed=false;
+ const can=()=>["discover","following","favourites","profile"].includes(mode)&&!busy&&!document.querySelector("dialog[open]");
+ function show(h,anim){
+  ptr.classList.toggle("go",!!anim);ptr.style.height=h+"px";
+  /* the spinner's spokes appear one by one as you pull, like iOS */
+  const n=Math.min(12,Math.floor(h/GO*12));ticks.forEach((t,i)=>t.classList.toggle("on",i<n));
+ }
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ async function refresh(){
+  busy=true;ptr.classList.add("spin");show(56,true);
+  const work=(async()=>{
+   if(sync&&syncState!=="auth")await Promise.race([runSync(),wait(6000)]); /* pick up changes from your other devices first */
+   if(mode==="favourites")renderV();
+   else if(mode==="profile")openProfile(profile);
+   else resetFeed();
+  })();
+  await Promise.all([work.catch(e=>console.warn(e)),wait(650)]);
+  ptr.classList.remove("spin");show(0,true);busy=false;
+ }
+ document.addEventListener("touchstart",e=>{
+  y0=null;if(e.touches.length!==1||scrollY>0||!can())return;
+  y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0;armed=false;
+ },{passive:true});
+ document.addEventListener("touchmove",e=>{
+  if(y0===null)return;
+  const dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
+  if(!d&&dy<=4&&Math.abs(dx)<=4)return; /* not moved enough to tell yet */
+  if(!d&&(dy<=0||Math.abs(dx)>dy)){y0=null;return} /* scrolling up, or swiping sideways (the section chips) */
+  if(scrollY>0){y0=null;if(d)show(0,true);d=0;return}
+  e.preventDefault();
+  d=Math.max(0,Math.min(MAX,dy*.5)); /* resistance, so it feels like stretching */
+  show(d);
+  if(d>=GO&&!armed){armed=true;navigator.vibrate?.(8)}else if(d<GO)armed=false;
+ },{passive:false});
+ const end=()=>{if(y0===null)return;y0=null;if(d>=GO)refresh();else if(d)show(0,true);d=0};
+ document.addEventListener("touchend",end);document.addEventListener("touchcancel",()=>{if(y0!==null){y0=null;show(0,true);d=0}});
+}
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))fill()},{rootMargin:"1200px 0px"});
 io.observe(sent);
 const nearEnd=()=>sent.getBoundingClientRect().top<innerHeight+600;
