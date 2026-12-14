@@ -135,6 +135,25 @@ button,input,select{font:inherit;color:inherit}
 .fav[aria-pressed=true] svg{fill:currentColor}
 @media(prefers-reduced-motion:no-preference){.fav[aria-pressed=true] svg{animation:pop .3s ease}}
 @keyframes pop{50%{transform:scale(1.3)}}
+.note[hidden]{display:none}
+.note.has{color:var(--acc)}
+.note.has svg{fill:color-mix(in srgb,var(--acc) 20%,transparent)}
+.npanel{margin:6px 0 10px;display:grid;gap:8px}
+.npanel textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;font:inherit;font-size:15px;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.npanel textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}
+.nrow{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.nrow .ndel{margin-right:auto}
+.rs{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--heart);margin:0 0 4px}
+.rs svg{width:15px;height:15px;fill:currentColor;flex:none}
+.rs span{color:var(--mute);font-weight:400}
+#tday{display:flex;gap:6px;align-items:center;padding:8px 16px 10px;overflow-x:auto;scrollbar-width:none;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+#tday::-webkit-scrollbar{display:none}
+#tday[hidden]{display:none}
+#tday b{font-weight:600;white-space:nowrap;margin-right:2px}
+.tpill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.tpill i{width:7px;height:7px;border-radius:50%;background:var(--T);flex:none}
+.tpill:hover{background:var(--hover2)}
+.tpill[aria-pressed=true]{border-color:var(--T);background:color-mix(in srgb,var(--T) 16%,transparent);font-weight:600}
 .saved{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
 .loop,.wait{text-align:center;font-size:14px;color:var(--mute);padding:22px 16px;border-bottom:1px solid var(--line)}
 .wait{border:0}
@@ -290,6 +309,8 @@ button,input,select{font:inherit;color:inherit}
  <symbol id="i-discover" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol>
  <symbol id="i-following" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.6 19.5c.8-3.5 3.3-5.3 6.4-5.3s5.6 1.8 6.4 5.3"/><path d="M16 4.6a3.4 3.4 0 010 6.6M18.2 14.6c1.7.8 2.8 2.4 3.3 4.9"/></symbol>
  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.6-9.4-9.3C1.3 7.9 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.7 3.4 4.4 6.7-1.8 4.7-9.4 9.3-9.4 9.3z"/></symbol>
+ <symbol id="i-note" viewBox="0 0 24 24"><path d="M5.5 4h13A1.5 1.5 0 0120 5.5V14l-6 6H5.5A1.5 1.5 0 014 18.5v-13A1.5 1.5 0 015.5 4z"/><path d="M14 20v-4.5a1.5 1.5 0 011.5-1.5H20M8 9h8M8 12.5h4"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 8 12 3.5 16.5 8M6 11.5H5.5A1.5 1.5 0 004 13v6a1.5 1.5 0 001.5 1.5h13A1.5 1.5 0 0020 19v-6a1.5 1.5 0 00-1.5-1.5H18"/></symbol>
  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0013 4H6.5A2.5 2.5 0 004 6.5V13a2.5 2.5 0 002.5 2.5h2"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol>
  <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
@@ -323,6 +344,7 @@ button,input,select{font:inherit;color:inherit}
    <button class="chip" data-c="G" aria-pressed="false"><i></i>Politics</button>
    <button class="chip" data-c="V" aria-pressed="false"><i></i>Poetry</button>
   </div>
+  <div id="tday" hidden></div>
   <div id="fbar" class="sub" hidden>
    <form id="addf" autocomplete="off"><span class="acw"><input id="addname" type="text" placeholder="Follow a writer by name" aria-label="Writer's name"></span><button class="btn" type="submit">Follow</button></form>
    <div class="fctl"><span id="fshow"></span><button id="fmanage" class="btn ghost" type="button">Writers you follow</button></div>
@@ -686,14 +708,46 @@ function setFollow(n,on){
 let favs=(store.get("cp:favs")||[]).filter(f=>f&&typeof f.t==="string"&&typeof f.a==="string");
 let favSet=new Set(favs.map(f=>keyOf(f.t)));
 const rendered=new Map(); /* key -> item for every card on screen, so a heart can be re-ticked */
-function setFavBtn(b,on){b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Remove from favourites":"Add to favourites");b.title=on?"Remove from favourites":"Add to favourites";const s=b.querySelector("span");if(s)s.textContent=on?"Saved":"Save"}
+/* notes on favourites: one per saved quote, kept with it (so it syncs) as nt */
+const favOf=k=>favs.find(f=>keyOf(f.t)===k);
+function noteState(k){const n=favOf(k)?.nt||"";return {has:!!n,lab:n?"Your note (tap to read or edit)":"Add a note"}}
+function noteBtn(k,fv){const s=noteState(k);return `<button class="ib note${s.has?" has":""}" type="button" data-k="${k}" aria-label="${s.lab}" title="${s.lab}"${fv?"":" hidden"}>${ICON("note")}<span>Note</span></button>`}
+function markNotes(k){
+ const s=noteState(k),on=favSet.has(k);
+ for(const b of document.querySelectorAll(".note"))if(b.dataset.k===k){b.hidden=!on;b.classList.toggle("has",s.has);b.title=s.lab;b.setAttribute("aria-label",s.lab);if(!on)b.closest(".q")?.querySelector(".npanel")?.remove()}
+}
+function openNote(btn){
+ const art=btn.closest(".q"),k=btn.dataset.k,open=art.querySelector(".npanel");
+ if(open){open.remove();return}
+ const f=favOf(k);if(!f)return;
+ art.querySelector(".bar").insertAdjacentHTML("afterend",`<div class="npanel"><textarea maxlength="2000" placeholder="Why this one matters to you…" aria-label="Your note"></textarea><div class="nrow">${f.nt?'<button class="btn ghost ndel" type="button">Delete note</button>':""}<button class="btn ghost ncancel" type="button">Cancel</button><button class="btn nsave" type="button">Save note</button></div></div>`);
+ const p=art.querySelector(".npanel"),ta=p.querySelector("textarea");ta.value=f.nt||"";ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+ const done=v=>{
+  const g=favOf(k);
+  if(g&&v!==null){
+   v=v.trim().slice(0,2000);
+   /* a fresh copy, not an edit in place: sync spots changes by comparing with the last snapshot, which holds the old object */
+   const nf={...g};if(v)nf.nt=v;else delete nf.nt;favs[favs.indexOf(g)]=nf;
+   saveLibrary();toast(v?"Note saved":"Note deleted");
+  }
+  p.remove();markNotes(k);
+ };
+ p.querySelector(".nsave").onclick=()=>done(ta.value);
+ p.querySelector(".ncancel").onclick=()=>done(null);
+ const del=p.querySelector(".ndel");if(del)del.onclick=()=>done("");
+ ta.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();done(null)}else if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();done(ta.value)}});
+}
+function setFavBtn(b,on){b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Remove from favourites":"Add to favourites");b.title=on?"Remove from favourites":"Add to favourites";const s=b.querySelector("span");if(s)s.textContent=on?"Saved":"Save";markNotes(b.dataset.k)}
 function toggleFav(k){
  const i=favs.findIndex(f=>keyOf(f.t)===k);let on;
- if(i>=0){favs.splice(i,1);on=false}
+ let gone=null;
+ if(i>=0){gone=favs.splice(i,1)[0];on=false}
  else{const it=rendered.get(k)||known.get(k);if(!it)return;favs.push({k:it.k,c:it.c,t:it.t,a:it.a,w:it.w||"",u:it.u,at:Date.now(),...(it.th?{th:it.th}:{})});on=true;if(isGuest(it.a,it.p))adoptGuest(it.a,it.p)}
  favSet=new Set(favs.map(f=>keyOf(f.t)));saveLibrary();
  for(const b of document.querySelectorAll(".fav"))if(b.dataset.k===k)setFavBtn(b,on);
- status();toast(on?"Added to favourites":"Removed from favourites");
+ status();
+ if(gone?.nt)toast("Removed from favourites, with your note",{label:"Undo",fn:()=>{if(favSet.has(k))return;favs.push(gone);favSet=new Set(favs.map(f=>keyOf(f.t)));saveLibrary();for(const b of document.querySelectorAll(".fav"))if(b.dataset.k===k)setFavBtn(b,true);if(mode==="favourites")renderV();status()}});
+ else toast(on?"Added to favourites":"Removed from favourites");
 }
 
 /* ---------- change times: when two devices' libraries meet, the later change to each item wins ---------- */
@@ -708,7 +762,7 @@ function libItems(fl,fv,ds){
  return m;
 }
 const curItems=()=>libItems(follows,favs,src);
-const sig=v=>typeof v==="string"?v:v.n?v.n+"|"+v.c:v.t;
+const sig=v=>typeof v==="string"?v:v.n?v.n+"|"+v.c:v.t+(v.nt?"\u0001"+v.nt:""); /* a favourite's note counts, so an edited note syncs */
 let snap=curItems();
 function stampChanges(){
  const now=Date.now(),cur=curItems();let ch=false;
@@ -731,7 +785,7 @@ function mergeLibrary(d){
  const fv=Array.isArray(d.favourites)?d.favourites.filter(f=>f&&typeof f.t==="string"&&typeof f.a==="string"):[];
  for(const n of fl)if(!isF(n))follows.push(n.trim());
  for(const f of fv){const k=keyOf(f.t);if(!k||favSet.has(k))continue;favSet.add(k);
-  favs.push({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||Date.now(),...(typeof f.th==="string"?{th:f.th.slice(0,80)}:{})})}
+  favs.push({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||Date.now(),...(typeof f.th==="string"?{th:f.th.slice(0,80)}:{}),...(typeof f.nt==="string"&&f.nt.trim()?{nt:f.nt.slice(0,2000)}:{})})}
  const ds=loadSrc(d.discover);
  for(const x of ds.added)if(!src.added.some(y=>lo(y.n)===lo(x.n)))src.added.push(x);
  for(const n of ds.removed)if(!src.removed.some(r=>lo(r)===lo(n)))src.removed.push(n);
@@ -782,7 +836,7 @@ async function findGist(){
  for(let p=1;p<=10;p++){const l=await gh(`/gists?per_page=100&page=${p}`);const g=l.find(x=>x.files&&x.files[SYNCF]);if(g)return g.id;if(l.length<100)break}
  return null;
 }
-const cleanFav=f=>({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||0,...(typeof f.th==="string"?{th:f.th.slice(0,80)}:{})});
+const cleanFav=f=>({k:f.k==="p"?"p":"q",c:NAME[f.c]?f.c:"X",t:f.t,a:f.a,w:typeof f.w==="string"?f.w:"",u:okWP(f.u)||search(f.a),at:+f.at||0,...(typeof f.th==="string"?{th:f.th.slice(0,80)}:{}),...(typeof f.nt==="string"&&f.nt.trim()?{nt:f.nt.slice(0,2000)}:{})});
 /* merge the gist's copy into this one; returns whether this device and the gist each need updating */
 function mergeSync(d){
  const rf=Array.isArray(d.follows)?d.follows.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim()):[];
@@ -979,7 +1033,12 @@ async function getWQ(title,c){
 const poemItem=(p,max)=>{const n=+p.linecount||p.lines.length;if(n<4||n>max||p.lines.some(l=>l.length>95))return null;const t=p.lines.join("\n").replace(/\n{3,}/g,"\n\n").trim();return t?{k:"p",c:"V",t,a:p.author,w:p.title,u:poemLink(p.title,p.author),src:"live"}:null};
 /* ---------- today's themes ---------- */
 /* three of Wikiquote's theme pages a day, the same all day: the date seeds the pick */
-let themes=[],themeQ=null;
+let themes=[],themeQ=null,thSel=""; /* thSel: the theme picked from the line under the tabs (cat is then "T") */
+function renderThemes(){
+ const el=$("tday");if(!themes.length){el.hidden=true;return}
+ el.innerHTML=`<b>Today's themes</b>`+themes.map(t=>`<button class="tpill" type="button" data-th="${esc(t)}" aria-pressed="${t===thSel}"><i></i>${esc(t)}</button>`).join("");
+ el.hidden=mode!=="discover";
+}
 function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
  return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
@@ -998,7 +1057,7 @@ async function pickThemes(){
  }
  const rnd=seeded(today()),t=list.titles.slice();
  for(let i=t.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[t[i],t[j]]=[t[j],t[i]]}
- themes=t.slice(0,3);themeQ=themes.slice();
+ themes=t.slice(0,3);themeQ=themes.slice();renderThemes();
 }
 function parseTheme(html,theme){
  const doc=new DOMParser().parseFromString(html,"text/html");
@@ -1084,7 +1143,7 @@ async function pump(){
  const pendingF=follows.find(n=>!loadedF.has(lc(n)));
  if(pendingF&&mode!=="favourites")job=()=>loadFollowed(pendingF); /* followed writers first: Following needs them, and Discover mixes them in */
  else if(urgentD.length){const [c,n]=urgentD.shift();job=()=>fetchDiscoverPage(c,n)} /* a writer you just added: fetch them now */
- else if(mode==="discover"&&!cat&&(!themeQ||themeQ.length))job=themeQ?()=>fetchTheme(themeQ[0]):pickThemes; /* today's themes fill most of For you */
+ else if(mode==="discover"&&(!cat||cat==="T")&&(!themeQ||themeQ.length))job=themeQ?()=>fetchTheme(themeQ[0]):pickThemes; /* today's themes fill most of For you */
  else if(mode==="discover"){
   const authors=c=>new Set(buf[c].map(x=>x.a)).size;
   /* also fetch when the feed you're looking at has too few different writers to keep them apart */
@@ -1105,7 +1164,7 @@ async function pump(){
 /* ---------- picking ---------- */
 let mode=["following","favourites"].includes(store.get("cp:mode"))?store.get("cp:mode"):"discover";
 let cat="",waiting=false;
-const S={discover:{round:1,shown:0,recent:[],len:[],th:[]},following:{round:1,shown:0,recent:[],seen:new Set()},favourites:{round:1,shown:0},profile:{round:1,shown:0,list:null,i:0,ended:false},sync:{},customize:{}};
+const S={discover:{round:1,shown:0,recent:[],len:[],th:[],sinceRs:14},following:{round:1,shown:0,recent:[],seen:new Set()},favourites:{round:1,shown:0},profile:{round:1,shown:0,list:null,i:0,ended:false},sync:{},customize:{}};
 /* writers shown in the last few cards sit out. The window shrinks when few writers are on hand,
    so there is always someone else to pick: the same writer only repeats if they're the only one */
 function spread(names,recent,max){
@@ -1137,7 +1196,7 @@ function pickD(){
  if(wantShort&&cs.some(c=>c!=="V"))cs=cs.filter(c=>c!=="V");
  /* today's themes make up about a quarter of For you while unread ones last: under 20%, a theme comes next; 30% or more, something else; otherwise 1 in 4.
     The other choice stays as a fallback when the first has nothing suitable */
- let sets=[cs];const withT=cs.includes("T");
+ let sets=[cs];const withT=!cat&&cs.includes("T");
  if(withT){
   const rest=cs.filter(c=>c!=="T"),n=st.th.length,share=n?st.th.filter(Boolean).length/n:.25;
   const wantT=share<.2||(share<.3&&Math.random()<.25);
@@ -1149,7 +1208,7 @@ function pickD(){
   return cs.includes("V")&&Math.random()<.5/(Math.max(1,q.filter(c=>c!=="X").length)+.5)?["V"]:q; /* poetry counts as half a category: slower to read */
  });
  /* choose a writer first, so no one floods the feed; writers you follow count double */
- const group=(cs,ok)=>{const by=new Map();for(const c of cs)buf[c].forEach((x,i)=>{if(!ok(x))return;const n=nameD(x);if(!by.has(n))by.set(n,[]);by.get(n).push([c,i])});return by};
+ const group=(cs,ok)=>{const by=new Map();for(const c of cs)buf[c].forEach((x,i)=>{if(!ok(x)||thSel&&x.th!==thSel)return;const n=nameD(x);if(!by.has(n))by.set(n,[]);by.get(n).push([c,i])});return by};
  const near=n=>st.recent.slice(-3).includes(n);
  let by=null,names=null;
  if(wantShort){
@@ -1158,6 +1217,7 @@ function pickD(){
   if(!by&&shortFewD()&&canFetchQ())return null;
  }
  if(!by)for(const cs of sets){const b=group(cs,()=>true);if(!b.size)continue;const ns=spread([...b.keys()],st.recent,10);if(!by||!ns.every(near)){by=b;names=ns}if(!ns.every(near))break}
+ if(!by)return null;
  const w=names.map(n=>isF(n)?2:1);let r=Math.random()*w.reduce((a,b)=>a+b,0),j=0;
  while(j<names.length-1&&(r-=w[j])>0)j++;
  /* this writer was in the last three cards and more writers are on the way: wait for them */
@@ -1169,7 +1229,7 @@ function pickD(){
  if(withT){st.th.push(it.c==="T");if(st.th.length>20)st.th.shift()} /* only counts cards where a theme quote was on hand */
  return it;
 }
-const exhaustedD=()=>wantCats().every(c=>!buf[c].length&&(c==="X"||(c==="T"?offline||!!themeQ&&!themeQ.length:c==="V"?offline:(!queue[c].length||offline))));
+const exhaustedD=()=>wantCats().every(c=>!(c==="T"&&thSel?buf.T.some(x=>x.th===thSel):buf[c].length)&&(c==="X"||(c==="T"?offline||!!themeQ&&!themeQ.length:c==="V"?offline:(!queue[c].length||offline))));
 const fPool=()=>all.filter(it=>(fFilter?matches(it,fFilter):follows.some(n=>matches(it,n)))&&!S.following.seen.has(keyOf(it.t)));
 function pickF(){
  const st=S.following,pool=fPool();if(!pool.length)return null;
@@ -1189,7 +1249,7 @@ const exhaustedF=()=>(fFilter?[fFilter]:follows).every(n=>loadedF.has(lc(n))||of
 
 /* ---------- rendering ---------- */
 const fmtDate=t=>new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
-function card(it,showSaved){
+function card(it,showSaved,resurfaced){
  const fa=fName(it),on=isF(fa),k=keyOf(it.t),fv=favSet.has(k);rendered.set(k,it);
  const lab=fv?"Remove from favourites":"Add to favourites",href=esc(it.u);
  const poem=it.k==="p";
@@ -1199,9 +1259,9 @@ function card(it,showSaved){
  const ph=profHref(fa);
  const q=it.k==="q",g=q&&isGuest(it.a,it.p); /* poems come from PoetryDB, which has no writer list, so poets are never guests */
  return `<article class="q" data-a="${esc(lc(fa))}" data-b="${esc(lc(canon(it.a)))}"><a class="av-link${g?" guest":""}"${q?` data-ga="${esc(it.a)}" data-gp="${esc(it.p||"")}"`:""}${g?` title="${GTITLE}"`:""} href="${ph}" tabindex="-1" aria-hidden="true">${avatar(it.a)}${GRING}</a><div>
-<div class="hd"><span class="nm"><a class="who-link" href="${ph}" title="See ${esc(it.a)}'s page"><b>${esc(it.a)}</b></a>${meta}</span><span class="cat" style="--c:var(--${it.c})"${it.th?' title="Today\'s theme"':""}>${it.th?esc(it.th):NAME[it.c]}</span><button class="fol" type="button" data-a="${esc(fa)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div>
+${resurfaced?`<div class="rs">${ICON("heart")}From your favourites<span>· saved ${esc(fmtDate(it.at))}</span></div>`:""}<div class="hd"><span class="nm"><a class="who-link" href="${ph}" title="See ${esc(it.a)}'s page"><b>${esc(it.a)}</b></a>${meta}</span><span class="cat" style="--c:var(--${it.c})"${it.th?' title="Today\'s theme"':""}>${it.th?esc(it.th):NAME[it.c]}</span><button class="fol" type="button" data-a="${esc(fa)}" aria-pressed="${on}">${on?"Following":"Follow"}</button></div>
 <a class="body" href="${href}" target="_blank" rel="noopener">${body}</a><button class="more-t" type="button" aria-expanded="false" hidden>Show more</button>
-<div class="bar"><button class="ib fav" type="button" data-k="${k}" aria-pressed="${fv}" aria-label="${lab}" title="${lab}">${ICON("heart")}<span>${fv?"Saved":"Save"}</span></button><button class="ib cpy" type="button" data-k="${k}" aria-label="Copy text" title="Copy text">${ICON("copy")}<span>Copy</span></button><a class="ib" href="${href}" target="_blank" rel="noopener" title="Open on Wikipedia">${ICON("out")}<span>Wikipedia</span></a>${mode==="discover"?`<button class="ib blk" type="button" data-a="${esc(canon(it.a))}" aria-label="Block ${esc(it.a)} from Discover" title="Block ${esc(it.a)} from Discover">${ICON("block")}<span>Block</span></button>`:""}${saved}</div>
+<div class="bar"><button class="ib fav" type="button" data-k="${k}" aria-pressed="${fv}" aria-label="${lab}" title="${lab}">${ICON("heart")}<span>${fv?"Saved":"Save"}</span></button>${noteBtn(k,fv)}<button class="ib cpy" type="button" data-k="${k}" aria-label="Copy text" title="Copy text">${ICON("copy")}<span>Copy</span></button><button class="ib shr" type="button" data-k="${k}" aria-label="Share as an image" title="Share as an image">${ICON("share")}<span>Share</span></button><a class="ib" href="${href}" target="_blank" rel="noopener" title="Open on Wikipedia">${ICON("out")}<span>Wikipedia</span></a>${mode==="discover"?`<button class="ib blk" type="button" data-a="${esc(canon(it.a))}" aria-label="Block ${esc(it.a)} from Discover" title="Block ${esc(it.a)} from Discover">${ICON("block")}<span>Block</span></button>`:""}${saved}</div>
 </div></article>`;
 }
 /* long passages show 6 lines; offer "Show more" only where text was actually cut */
@@ -1225,7 +1285,7 @@ const emptyV=`<div class="empty"><h2>Nothing saved yet.</h2><p>Tap the heart on 
 function favList(){
  const q=lc($("vq").value.trim()),sort=$("vsort").value;
  let list=favs.slice();
- if(q)list=list.filter(f=>lc(f.t+" "+f.a+" "+(f.w||"")).includes(q));
+ if(q)list=list.filter(f=>lc(f.t+" "+f.a+" "+(f.w||"")+" "+(f.nt||"")).includes(q));
  if(sort==="old")list.sort((a,b)=>a.at-b.at);
  else if(sort==="author")list.sort((a,b)=>a.a.localeCompare(b.a)||b.at-a.at);
  else list.sort((a,b)=>b.at-a.at);
@@ -1254,9 +1314,11 @@ function more(k=8){
  if(mode==="following"&&!follows.length){if(!feed.querySelector(".empty"))feed.innerHTML=emptyF;waiting=false;waitEl.hidden=true;status();return}
  feed.querySelector(".empty")?.remove();
  for(let n=0;n<k;n++){
-  let it=mode==="discover"?pickD():pickF();
+  let rs=false,it=null;
+  if(mode==="discover"&&!cat&&st.sinceRs>=30){it=resurface();rs=!!it} /* about 1 card in 30: something you saved a while ago */
+  if(!it)it=mode==="discover"?pickD():pickF();
   if(!it&&(mode==="discover"?exhaustedD():exhaustedF())){
-   const any=mode==="discover"?all.some(x=>!cat||x.c===cat):fPool().length||all.some(x=>fFilter?matches(x,fFilter):follows.some(f=>matches(x,f)));
+   const any=mode==="discover"?all.some(x=>(!cat||x.c===cat)&&(!thSel||x.th===thSel)):fPool().length||all.some(x=>fFilter?matches(x,fFilter):follows.some(f=>matches(x,f)));
    if(!any)break;
    /* a handful of quotes shouldn't loop forever: end the Following feed instead */
    if(mode==="following"&&all.filter(x=>fFilter?matches(x,fFilter):follows.some(f=>matches(x,f))).length<30){
@@ -1264,18 +1326,28 @@ function more(k=8){
     break;
    }
    st.round++;
-   if(mode==="discover"){const hid=hiddenSet();for(const x of shuffle(all.slice()))if((!cat||x.c===cat)&&!isHiddenItem(x,hid))buf[x.c].push(x)}else st.seen.clear();
+   if(mode==="discover"){const hid=hiddenSet();for(const x of shuffle(all.slice()))if((!cat||x.c===cat)&&(!thSel||x.th===thSel)&&!isHiddenItem(x,hid))buf[x.c].push(x)}else st.seen.clear();
    html+=`<div class="loop">You've read everything loaded here. Shuffling for round ${st.round}.</div>`;
    it=mode==="discover"?pickD():pickF();
   }
   if(!it){waiting=true;break}
-  waiting=false;st.shown++;if(mode==="discover")markSeen(it);html+=card(it);
+  waiting=false;st.shown++;if(mode==="discover"&&!rs)markSeen(it);html+=card(it,false,rs);
+  if(mode==="discover")st.sinceRs=rs?0:st.sinceRs+1;
  }
  if(html){feed.insertAdjacentHTML("beforeend",html);clampNew(feed)}
  const stuck=mode==="following"&&!waiting&&!html&&!feed.querySelector(".q");
  waitEl.textContent=mode==="following"?"Fetching your writers…":"Fetching more from the library…";
  if(stuck){feed.innerHTML=`<div class="empty"><h2>Nothing found yet.</h2><p>None of the writers you follow turned up on Wikiquote or PoetryDB. Try their full name as Wikipedia spells it.</p></div>`}
  waitEl.hidden=!waiting;status();pump();
+}
+/* a favourite saved at least 3 days ago, not brought back in the last 30 days, by someone not in the last few cards */
+function resurface(){
+ const now=Date.now(),log=store.get("cp:rs")||{},near=S.discover.recent.slice(-3);
+ const pool=favs.filter(f=>now-(+f.at||0)>3*864e5&&now-(log[hkey(f.t)]||0)>30*864e5&&!near.includes(lc(f.a)));
+ if(!pool.length)return null;
+ const f=pool[Math.floor(Math.random()*pool.length)];
+ log[hkey(f.t)]=now;for(const k in log)if(now-log[k]>60*864e5)delete log[k];store.set("cp:rs",log);
+ S.discover.recent.push(lc(f.a));return f;
 }
 let warming=true; /* until the first batch of writers has arrived, so the opening screen is a mix */
 const fill=()=>{if(mode==="favourites"||mode==="sync"||mode==="customize")return;if(warming&&mode==="discover"){waitEl.hidden=false;return}let g=0;while(sent.getBoundingClientRect().top<innerHeight+1200&&g++<20){const f=feeds[mode],before=f.childElementCount;more();if(f.childElementCount===before)break}};
@@ -1313,7 +1385,7 @@ function setMode(m){
  $("vtitle").textContent=m==="profile"?profile:{discover:"Discover",following:"Following",favourites:"Favourites",sync:"Sync",customize:"Customize"}[m];
  $("back").hidden=m!=="profile";document.body.classList.toggle("profile-mode",m==="profile");
  for(const k in feeds)feeds[k].hidden=k!==m;
- $("chips").hidden=m!=="discover";$("fbar").hidden=m!=="following";$("vbar").hidden=m!=="favourites";
+ $("chips").hidden=m!=="discover";$("tday").hidden=m!=="discover"||!themes.length;$("fbar").hidden=m!=="following";$("vbar").hidden=m!=="favourites";
  waitEl.hidden=true;sent.hidden=m==="favourites"||m==="sync"||m==="customize";
  for(const b of $("mpop").children)b.toggleAttribute("aria-current",b.dataset.go===m);document.body.classList.toggle("page-mode",m==="sync"||m==="customize");
  renderF();
@@ -1388,7 +1460,14 @@ document.addEventListener("click",e=>{
 });
 $("back").addEventListener("click",()=>{if(openedInApp){openedInApp=false;history.back()}else{history.pushState(null,"",location.pathname+location.search);setMode(prevMode)}});
 $("more-sugg").addEventListener("click",renderSugg);
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;for(const x of $("chips").querySelectorAll(".chip"))x.setAttribute("aria-pressed",String(x===b));resetFeed()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;thSel="";renderThemes();for(const x of $("chips").querySelectorAll(".chip"))x.setAttribute("aria-pressed",String(x===b));resetFeed()});
+/* a theme from today's line: just that theme's quotes; tap it again to go back to For you */
+$("tday").addEventListener("click",e=>{
+ const b=e.target.closest(".tpill");if(!b)return;
+ thSel=thSel===b.dataset.th?"":b.dataset.th;cat=thSel?"T":"";
+ for(const x of $("chips").querySelectorAll(".chip"))x.setAttribute("aria-pressed",String(!thSel&&x.dataset.c===""));
+ renderThemes();resetFeed();
+});
 function showOnly(n){fFilter=n;renderF();if(mode==="following")resetFeed()}
 $("fshow").addEventListener("click",e=>{if(e.target.closest("[data-n]"))showOnly("")});
 $("fmanage").addEventListener("click",openFDlg);
@@ -1451,6 +1530,8 @@ document.addEventListener("click",async e=>{
  const v=e.target.closest(".fav");if(v){toggleFav(v.dataset.k);return}
  const c=e.target.closest(".cpy");if(c){const it=rendered.get(c.dataset.k);if(it)toast(await copyText(asText(it))?"Copied to clipboard":"Couldn't copy");return}
  const x=e.target.closest(".blk");if(x){removeDiscover(x.dataset.a);return}
+ const nb=e.target.closest(".note");if(nb){openNote(nb);return}
+ const sh=e.target.closest(".shr");if(sh){const it=rendered.get(sh.dataset.k);if(it)shareImage(it);return}
  const b=e.target.closest(".fol");if(b){const on=b.getAttribute("aria-pressed")!=="true";setFollow(b.dataset.a,on);toast(on?"Following "+b.dataset.a:"Unfollowed "+b.dataset.a)}
 });
 $("vq").addEventListener("input",renderV);
@@ -1458,7 +1539,7 @@ $("vsort").value=store.get("cp:vsort")||"new";
 $("vsort").addEventListener("change",()=>{store.set("cp:vsort",$("vsort").value);renderV()});
 $("vcopy").addEventListener("click",async()=>{
  const list=favList();if(!list.length)return;
- const txt=list.map(asText).join("\n\n\n");
+ const txt=list.map(f=>asText(f)+(f.nt?"\n\nNote: "+f.nt:"")).join("\n\n\n");
  const b=$("vcopy"),ok=await copyText(txt);b.textContent=ok?`Copied ${list.length}`:"Copy failed";setTimeout(()=>{b.textContent="Copy all"},2200);
 });
 /* phone menu: Sync and Customize */
@@ -1634,6 +1715,48 @@ feeds.profile.addEventListener("click",e=>{
  const b=e.target.closest("#pdisc");if(!b)return;
  if(b.dataset.s==="in")removeDiscover(canon(profile));else if(b.dataset.s==="hidden")unhide(canon(profile));else openWDlg(profile);
 });
+/* ---------- share a quote as a picture: drawn on a canvas in the page's own colours ---------- */
+async function shareImage(it){
+ const W=1080,P=88,maxW=W-2*P,wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const css=getComputedStyle(document.body),fam=css.fontFamily;
+ const col=v=>{const d=document.createElement("i");d.style.color=v;document.body.append(d);const c=getComputedStyle(d).color;d.remove();return c};
+ const bg=css.backgroundColor,ink=css.color,mute=col("var(--mute)"),acc=col("var(--acc)");
+ const c=document.createElement("canvas"),x=c.getContext("2d"),poem=it.k==="p";
+ const wrap=(txt,font)=>{x.font=font;const out=[];for(const para of txt.split("\n")){if(!para.trim()){out.push("");continue}let line="";for(const w of para.split(/\s+/)){const t=line?line+" "+w:w;if(line&&x.measureText(t).width>maxW){out.push(line);line=w}else line=t}out.push(line)}return out};
+ /* type size by length; shrink until it fits a tall phone-friendly image */
+ let fs=poem?40:it.t.length<=110?66:it.t.length<=220?56:it.t.length<=320?48:42,font,lines,lh;
+ for(;;){font=`${poem?400:500} ${fs}px ${fam}`;lines=wrap(it.t,font);lh=Math.round(fs*1.38);if(lines.length*lh<=1250||fs<=26)break;fs-=4}
+ const tFont=`700 ${Math.round(fs*1.05)}px ${fam}`,tLines=poem&&it.w?wrap(it.w,tFont):[],tLh=Math.round(fs*1.3);
+ const AV=92,titleH=tLines.length?tLines.length*tLh+20:0,qTop=P+104,authY=qTop+titleH+lines.length*lh+44,brandY=authY+AV+64;
+ c.width=W;c.height=Math.max(Math.round(W*.8),brandY+40+P);
+ x.fillStyle=bg;x.fillRect(0,0,W,c.height);x.textBaseline="top";
+ x.fillStyle=acc;x.font="700 160px Georgia,serif";x.fillText("“",P-8,P-28);
+ let y=qTop;
+ if(titleH){x.fillStyle=ink;x.font=tFont;for(const l of tLines){x.fillText(l,P,y);y+=tLh}y+=20}
+ x.fillStyle=ink;x.font=font;for(const l of lines){x.fillText(l,P,y);y+=lh}
+ /* the writer's photo when Wikipedia allows it to be drawn, else their initials */
+ x.save();x.beginPath();x.arc(P+AV/2,authY+AV/2,AV/2,0,Math.PI*2);x.clip();
+ let drew=false;const u=avCache[it.a];
+ if(u){try{const img=new Image();img.crossOrigin="anonymous";img.src=u;await Promise.race([img.decode(),wait(1500).then(()=>{throw 0})]);const s=Math.max(AV/img.width,AV/img.height);x.drawImage(img,P+(AV-img.width*s)/2,authY+(AV-img.height*s)/2,img.width*s,img.height*s);drew=true}catch(e){}}
+ if(!drew){x.fillStyle=`hsl(${hue(it.a)} 52% 44%)`;x.fillRect(P,authY,AV,AV);x.fillStyle="#fff";x.font=`700 34px ${fam}`;x.textAlign="center";x.textBaseline="middle";x.fillText(initials(it.a),P+AV/2,authY+AV/2+2);x.textAlign="left";x.textBaseline="top"}
+ x.restore();
+ const tx=P+AV+26,tw=W-P-tx;
+ x.fillStyle=ink;x.font=`700 36px ${fam}`;x.fillText(it.a,tx,authY+(poem||!it.w?28:8),tw);
+ if(!poem&&it.w){x.fillStyle=mute;x.font=`400 28px ${fam}`;x.fillText(it.w,tx,authY+54,tw)}
+ x.fillStyle=acc;x.beginPath();x.roundRect(P,brandY,40,40,11);x.fill();
+ x.fillStyle="#fff";x.font="700 40px Georgia,serif";x.fillText("“",P+9,brandY+4);
+ x.fillStyle=mute;x.font=`600 26px ${fam}`;x.fillText("Commonplace",P+54,brandY+7);
+ const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob){toast("Couldn't make the image");return}
+ const name=(it.a.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").toLowerCase()||"quote")+"-quote.png",file=new File([blob],name,{type:"image/png"});
+ const save=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Image saved")};
+ const share=()=>navigator.share({files:[file],title:it.a}).catch(e=>{if(e.name==="NotAllowedError")save()});
+ /* phones get the share sheet; computers get a download */
+ if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){
+  try{await navigator.share({files:[file],title:it.a})}
+  catch(e){if(e.name==="NotAllowedError")toast("Image ready",{label:"Share",fn:share}); /* the tap ran out while drawing: one more tap shares it */}
+ }else save();
+}
+
 /* ---------- pull to refresh: at the top of a feed, drag down and let go ---------- */
 {
  const ptr=$("ptr"),ticks=[...ptr.querySelectorAll("line")],GO=72,MAX=120;
