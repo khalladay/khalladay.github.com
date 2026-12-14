@@ -120,7 +120,6 @@ button,input,select{font:inherit;color:inherit}
 .fol:hover{opacity:.88}
 .body{display:block;color:inherit;text-decoration:none;margin-top:1px;border-radius:6px}
 .txt{font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
-.txt.big{font-size:21px;line-height:1.35;font-weight:500;letter-spacing:-.012em}
 .ptitle{margin:0 0 6px;font-weight:700;font-size:15px}
 .txt.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
 .more-t{border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;padding:4px 0 0;cursor:pointer;display:block}
@@ -285,7 +284,6 @@ button,input,select{font:inherit;color:inherit}
  .bottom .tab svg{width:24px;height:24px}
  .q{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:12px 12px 2px}
  .av{width:40px;height:40px}
- .txt.big{font-size:19px}
  .banner{height:110px}
  .ptop{margin-top:-46px}
  .pav .av{width:92px;height:92px;font-size:30px}
@@ -983,12 +981,13 @@ function parseWQ(html,c,author){
 /* all quotes on one Wikiquote page, cached for a week */
 async function getWQ(title,c){
  const ck="cp5:wq:"+lc(title),hit=store.get(ck);
- if(hit&&Date.now()-hit.at<7*864e5)return hit.items;
- const url="https://en.wikiquote.org/w/api.php?action=parse&prop=text&redirects=1&formatversion=2&format=json&origin=*&page="+encodeURIComponent(title);
+ if(hit&&hit.v===2&&Date.now()-hit.at<7*864e5)return hit.items; /* v2: copies cached before disambiguation pages were skipped are fetched again */
+ const url="https://en.wikiquote.org/w/api.php?action=parse&prop=text|properties&redirects=1&formatversion=2&format=json&origin=*&page="+encodeURIComponent(title);
  const r=await fetch(url,{headers:UA});if(!r.ok)throw new Error("HTTP "+r.status);
  const j=await r.json();
- const items=j.error?[]:parseWQ(j.parse.text,c,j.parse.title||title);
- store.set(ck,{at:Date.now(),items});return items;
+ /* a disambiguation page (e.g. "Seneca") lists other pages as bullets, which would read as quotes */
+ const items=j.error||j.parse.properties?.disambiguation!==undefined?[]:parseWQ(j.parse.text,c,j.parse.title||title);
+ store.set(ck,{v:2,at:Date.now(),items});return items;
 }
 const poemItem=(p,max)=>{const n=+p.linecount||p.lines.length;if(n<4||n>max||p.lines.some(l=>l.length>95))return null;const t=p.lines.join("\n").replace(/\n{3,}/g,"\n\n").trim();return t?{k:"p",c:"V",t,a:p.author,w:p.title,u:poemLink(p.title,p.author),src:"live"}:null};
 /* ---------- today's themes ---------- */
@@ -1139,7 +1138,7 @@ const fewD=()=>new Set(wantCats().flatMap(c=>buf[c].map(nameD))).size<12;
 let cplW=0,cplV=70;
 function linesOf(it){
  const w=$("feedD").clientWidth;if(w&&w!==cplW){cplW=w;cplV=Math.max(26,(w-90)/8.2)}
- const per=it.k==="q"&&it.t.length<110?cplV*.76:cplV;
+ const per=cplV;
  return it.t.split("\n").reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/per)),0);
 }
 const isLongD=it=>it.k==="p"||linesOf(it)>3;
@@ -1214,7 +1213,7 @@ function card(it,showSaved,resurfaced){
  const lab=fv?"Remove from favourites":"Add to favourites",href=esc(it.u);
  const poem=it.k==="p";
  const meta=!poem&&it.w?`<span class="w">· ${esc(it.w)}</span>`:"";
- const body=poem?`<p class="ptitle">${esc(it.w)}</p><div class="txt poemtxt clamp">${esc(it.t)}</div>`:`<div class="txt${it.t.length<110?" big":""}${it.t.length>150||it.t.includes("\n")?" clamp":""}">${esc(it.t)}</div>`;
+ const body=poem?`<p class="ptitle">${esc(it.w)}</p><div class="txt poemtxt clamp">${esc(it.t)}</div>`:`<div class="txt${it.t.length>150||it.t.includes("\n")?" clamp":""}">${esc(it.t)}</div>`;
  const saved=showSaved&&it.at?`<span class="saved">Saved ${esc(fmtDate(it.at))}</span>`:"";
  const ph=profHref(fa);
  const q=it.k==="q",g=q&&isGuest(it.a,it.p); /* poems come from PoetryDB, which has no writer list, so poets are never guests */
